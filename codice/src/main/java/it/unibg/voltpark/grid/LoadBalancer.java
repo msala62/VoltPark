@@ -8,34 +8,38 @@ package it.unibg.voltpark.grid;
 import java.util.*;
 import java.time.*;
 
-
 import it.unibg.voltpark.model.Colonnina;
 import it.unibg.voltpark.model.GridEventListener;
 // ----------- << imports@AAAAAPCL0000018= >>
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 // ----------- >>
 
 // ----------- << class.annotations@AAAAAPCL0000018= >>
+/**
+ * Motore centrale di Smart Grid Load Balancing (Observer + Context dello Strategy Pattern).
+ */
 // ----------- >>
 public class LoadBalancer implements GridEventListener {
     // ----------- << attribute.annotations@AAAAAPAT0000051= >>
     // ----------- >>
-    private static double POTENZA_MASSIMA_DEFAULT_KW;
+    public static final double POTENZA_MASSIMA_DEFAULT_KW = 60.0;
 
     // ----------- << attribute.annotations@AAAAAPAT0000052= >>
     // ----------- >>
-    private static double SOGLIA_MINIMA_DEFAULT_KW;
+    public static final double SOGLIA_MINIMA_DEFAULT_KW = 3.7;
 
     // ----------- << attribute.annotations@AAAAAPAT0000053= >>
     // ----------- >>
-    private static double SOGLIA_MINIMA_MIN_KW;
+    public static final double SOGLIA_MINIMA_MIN_KW = 1.5;
 
     // ----------- << attribute.annotations@AAAAAPAT0000054= >>
     // ----------- >>
-    private static double SOGLIA_MINIMA_MAX_KW;
+    public static final double SOGLIA_MINIMA_MAX_KW = 11.0;
 
     // ----------- << attribute.annotations@AAAAAPAT0000055= >>
     // ----------- >>
-    private List<Colonnina> colonnine;
+    private final List<Colonnina> colonnine = new ArrayList<>();
 
     // ----------- << attribute.annotations@AAAAAPAT0000056= >>
     // ----------- >>
@@ -49,43 +53,16 @@ public class LoadBalancer implements GridEventListener {
     // ----------- >>
     private double sogliaMinimaKw;
 
-    private List<Colonnina> getColonnine() {
-        return colonnine;
-    }
-
-    private LoadBalancingStrategy getStrategia() {
-        return strategia;
-    }
-
-    private double getPotenzaMassimaKw() {
-        return potenzaMassimaKw;
-    }
-
-    private double getSogliaMinimaKw() {
-        return sogliaMinimaKw;
-    }
-
-    private void setStrategia(LoadBalancingStrategy strategia) {
-        this.strategia = strategia;
-    }
-
-    private void setPotenzaMassimaKw(double potenzaMassimaKw) {
-        this.potenzaMassimaKw = potenzaMassimaKw;
-    }
-
-    private void setSogliaMinimaKw(double sogliaMinimaKw) {
-        this.sogliaMinimaKw = sogliaMinimaKw;
-    }
-
     // ----------- << method.annotations@AAAAAPOP0000059= >>
     // ----------- >>
     public LoadBalancer() {
     // ----------- << method.body@AAAAAPOP0000059= >>
+        this(new EqualSplitStrategy(), POTENZA_MASSIMA_DEFAULT_KW, SOGLIA_MINIMA_DEFAULT_KW);
     // ----------- >>
     }
     /**
-    * @param strategia 
-    * @param potenzaMassimaKw 
+    * @param strategia
+    * @param potenzaMassimaKw
     * @param sogliaMinimaKw
     */
 
@@ -93,6 +70,13 @@ public class LoadBalancer implements GridEventListener {
     // ----------- >>
     public LoadBalancer(LoadBalancingStrategy strategia, double potenzaMassimaKw, double sogliaMinimaKw) {
     // ----------- << method.body@AAAAAPOP0000060= >>
+        if (strategia == null) {
+            throw new IllegalArgumentException("La strategia di bilanciamento non puo' essere nulla.");
+        }
+        validaParametriRete(potenzaMassimaKw, sogliaMinimaKw);
+        this.strategia = strategia;
+        this.potenzaMassimaKw = potenzaMassimaKw;
+        this.sogliaMinimaKw = sogliaMinimaKw;
     // ----------- >>
     }
     /**
@@ -103,10 +87,18 @@ public class LoadBalancer implements GridEventListener {
     // ----------- >>
     public void registraColonnina(Colonnina colonnina) {
     // ----------- << method.body@AAAAAPOP0000064= >>
+        if (colonnina == null) {
+            throw new IllegalArgumentException("La colonnina da registrare non puo' essere nulla.");
+        }
+        if (!colonnine.contains(colonnina)) {
+            colonnine.add(colonnina);
+            colonnina.addGridEventListener(this);
+            logger.info("Colonnina {} registrata nel LoadBalancer.", colonnina.getIdColonnina());
+        }
     // ----------- >>
     }
     /**
-    * @param idColonnina 
+    * @param idColonnina
     * @param motivo
     */
 
@@ -115,12 +107,45 @@ public class LoadBalancer implements GridEventListener {
     // ----------- >>
     public void onGridStateChanged(String idColonnina, String motivo) {
     // ----------- << method.body@AAAAAPOP0000067= >>
+        logger.info("Evento rete ricevuto da Colonnina {} (stato={}): avvio ribilanciamento.",
+                idColonnina, motivo);
+        ribilancia();
     // ----------- >>
     }
     // ----------- << method.annotations@AAAAAPOP0000071= >>
     // ----------- >>
     public void ribilancia() {
     // ----------- << method.body@AAAAAPOP0000071= >>
+        List<Colonnina> richiedenti = colonnine.stream()
+                .filter(Colonnina::richiedePotenza)
+                .toList();
+
+        if (richiedenti.isEmpty()) {
+            logger.info("Ribilanciamento [{}]: nessuna colonnina richiedente potenza (0.0 / {} kW).",
+                    strategia.getNomeStrategia(), potenzaMassimaKw);
+            return;
+        }
+
+        Map<Colonnina, Double> allocazioni = strategia.calcolaAllocazioni(
+                richiedenti, potenzaMassimaKw, sogliaMinimaKw);
+
+        for (Colonnina colonnina : richiedenti) {
+            double kw = allocazioni.getOrDefault(colonnina, 0.0);
+            if (kw + EPSILON < sogliaMinimaKw) {
+                colonnina.getStatoCorrente().sospendiPerSovraccarico(colonnina);
+            } else {
+                double kwEffettivi = Math.min(kw, Colonnina.POTENZA_MASSIMA_NOMINALE_KW);
+                colonnina.getStatoCorrente().riprendiErogazione(colonnina, kwEffettivi);
+            }
+        }
+
+        logger.info("Ribilanciamento [{}] completato: {} / {} kW allocati ({} attive, {} sospese, Pmin={} kW).",
+                strategia.getNomeStrategia(),
+                String.format(Locale.ROOT, "%.2f", getPotenzaTotaleAllocataKw()),
+                potenzaMassimaKw,
+                getNumeroColonnineInErogazione(),
+                getNumeroColonnineSospese(),
+                sogliaMinimaKw);
     // ----------- >>
     }
     /**
@@ -131,6 +156,13 @@ public class LoadBalancer implements GridEventListener {
     // ----------- >>
     public void setStrategia(LoadBalancingStrategy nuovaStrategia) {
     // ----------- << method.body@AAAAAPOP0000073= >>
+        if (nuovaStrategia == null) {
+            throw new IllegalArgumentException("La strategia di bilanciamento non puo' essere nulla.");
+        }
+        logger.info("Cambio strategia LoadBalancer: {} -> {}",
+                this.strategia.getNomeStrategia(), nuovaStrategia.getNomeStrategia());
+        this.strategia = nuovaStrategia;
+        ribilancia();
     // ----------- >>
     }
     /**
@@ -141,6 +173,11 @@ public class LoadBalancer implements GridEventListener {
     // ----------- >>
     public void setPotenzaMassimaKw(double nuovaPotenzaMassimaKw) {
     // ----------- << method.body@AAAAAPOP0000076= >>
+        validaParametriRete(nuovaPotenzaMassimaKw, this.sogliaMinimaKw);
+        logger.info("Aggiornamento Pmax rete: {} kW -> {} kW",
+                this.potenzaMassimaKw, nuovaPotenzaMassimaKw);
+        this.potenzaMassimaKw = nuovaPotenzaMassimaKw;
+        ribilancia();
     // ----------- >>
     }
     /**
@@ -151,10 +188,15 @@ public class LoadBalancer implements GridEventListener {
     // ----------- >>
     public void setSogliaMinimaKw(double nuovaSogliaMinimaKw) {
     // ----------- << method.body@AAAAAPOP0000079= >>
+        validaParametriRete(this.potenzaMassimaKw, nuovaSogliaMinimaKw);
+        logger.info("Aggiornamento Pmin rete: {} kW -> {} kW",
+                this.sogliaMinimaKw, nuovaSogliaMinimaKw);
+        this.sogliaMinimaKw = nuovaSogliaMinimaKw;
+        ribilancia();
     // ----------- >>
     }
     /**
-    * @param pMax 
+    * @param pMax
     * @param pMin
     */
 
@@ -162,56 +204,82 @@ public class LoadBalancer implements GridEventListener {
     // ----------- >>
     private static void validaParametriRete(double pMax, double pMin) {
     // ----------- << method.body@AAAAAPOP0000082= >>
+        if (Double.isNaN(pMin) || Double.isInfinite(pMin)
+                || pMin < SOGLIA_MINIMA_MIN_KW || pMin > SOGLIA_MINIMA_MAX_KW) {
+            throw new IllegalArgumentException(
+                    "La soglia minima Pmin deve essere compresa tra "
+                            + SOGLIA_MINIMA_MIN_KW + " e " + SOGLIA_MINIMA_MAX_KW + " kW.");
+        }
+        if (Double.isNaN(pMax) || Double.isInfinite(pMax) || pMax < pMin) {
+            throw new IllegalArgumentException(
+                    "La potenza massima Pmax deve essere maggiore o uguale a Pmin (" + pMin + " kW).");
+        }
     // ----------- >>
     }
     // ----------- << method.annotations@AAAAAPOP0000086= >>
     // ----------- >>
     public double getPotenzaMassimaKw() {
     // ----------- << method.body@AAAAAPOP0000086= >>
+        return potenzaMassimaKw;
     // ----------- >>
     }
     // ----------- << method.annotations@AAAAAPOP0000088= >>
     // ----------- >>
     public double getSogliaMinimaKw() {
     // ----------- << method.body@AAAAAPOP0000088= >>
+        return sogliaMinimaKw;
     // ----------- >>
     }
     // ----------- << method.annotations@AAAAAPOP0000090= >>
     // ----------- >>
     public LoadBalancingStrategy getStrategia() {
     // ----------- << method.body@AAAAAPOP0000090= >>
+        return strategia;
     // ----------- >>
     }
     // ----------- << method.annotations@AAAAAPOP0000092= >>
     // ----------- >>
     public List<Colonnina> getColonnineRegistrate() {
     // ----------- << method.body@AAAAAPOP0000092= >>
+        return Collections.unmodifiableList(colonnine);
     // ----------- >>
     }
     // ----------- << method.annotations@AAAAAPOP0000094= >>
     // ----------- >>
     public double getPotenzaTotaleAllocataKw() {
     // ----------- << method.body@AAAAAPOP0000094= >>
+        return colonnine.stream()
+                .mapToDouble(Colonnina::getPotenzaAllocataKw)
+                .sum();
     // ----------- >>
     }
     // ----------- << method.annotations@AAAAAPOP0000096= >>
     // ----------- >>
     public double getPotenzaDisponibileKw() {
     // ----------- << method.body@AAAAAPOP0000096= >>
+        return Math.max(0.0, potenzaMassimaKw - getPotenzaTotaleAllocataKw());
     // ----------- >>
     }
     // ----------- << method.annotations@AAAAAPOP0000098= >>
     // ----------- >>
     public long getNumeroColonnineInErogazione() {
     // ----------- << method.body@AAAAAPOP0000098= >>
+        return colonnine.stream()
+                .filter(c -> "IN_EROGAZIONE".equals(c.getStatoCorrente().getNomeStato()))
+                .count();
     // ----------- >>
     }
     // ----------- << method.annotations@AAAAAPOP0000100= >>
     // ----------- >>
     public long getNumeroColonnineSospese() {
     // ----------- << method.body@AAAAAPOP0000100= >>
+        return colonnine.stream()
+                .filter(c -> "SOSPESA_PER_SOVRACCARICO".equals(c.getStatoCorrente().getNomeStato()))
+                .count();
     // ----------- >>
     }
 // ----------- << class.extras@AAAAAPCL0000018= >>
+    private static final Logger logger = LogManager.getLogger(LoadBalancer.class);
+    private static final double EPSILON = 1e-9;
 // ----------- >>
 }

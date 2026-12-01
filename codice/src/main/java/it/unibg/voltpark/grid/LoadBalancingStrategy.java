@@ -8,18 +8,21 @@ package it.unibg.voltpark.grid;
 import java.util.*;
 import java.time.*;
 
-
-
 // ----------- << imports@AAAAAPIF0000014= >>
+import it.unibg.voltpark.model.Colonnina;
 // ----------- >>
 
 // ----------- << class.annotations@AAAAAPIF0000014= >>
+/**
+ * Interfaccia dello Strategy Pattern per gli algoritmi di Smart Grid Load Balancing.
+ */
 // ----------- >>
 public interface LoadBalancingStrategy {
     /**
-    * @param colonnineRichiedenti 
-    * @param potenzaMassimaKw 
-    * @param sogliaMinimaKw
+    * @param colonnineRichiedenti elenco delle colonnine che richiedono potenza
+    * @param potenzaMassimaKw tetto massimo complessivo della rete (kW)
+    * @param sogliaMinimaKw soglia minima tecnica garantita per colonnina attiva (kW)
+    * @return mappa colonnina -> potenza allocata in kW (0.0 se sospesa)
     */
 
     // ----------- << method.annotations@AAAAAPOP0000023= >>

@@ -8,17 +8,20 @@ package it.unibg.voltpark.grid;
 import java.util.*;
 import java.time.*;
 
-
-
 // ----------- << imports@AAAAAPCL0000017= >>
+import it.unibg.voltpark.model.Colonnina;
 // ----------- >>
 
 // ----------- << class.annotations@AAAAAPCL0000017= >>
+/**
+ * Strategia First Come First Served (FCFS): serve le colonnine in ordine cronologico
+ * di avvio fino a 22 kW finche' il residuo rispetta la soglia minima Pmin.
+ */
 // ----------- >>
 public class FCFSStrategy implements LoadBalancingStrategy {
     /**
-    * @param colonnineRichiedenti 
-    * @param potenzaMassimaKw 
+    * @param colonnineRichiedenti
+    * @param potenzaMassimaKw
     * @param sogliaMinimaKw
     */
 
@@ -27,6 +30,31 @@ public class FCFSStrategy implements LoadBalancingStrategy {
     // ----------- >>
     public Map<Colonnina, Double> calcolaAllocazioni(List<Colonnina> colonnineRichiedenti, double potenzaMassimaKw, double sogliaMinimaKw) {
     // ----------- << method.body@AAAAAPOP0000044= >>
+        if (sogliaMinimaKw <= 0.0 || Double.isNaN(sogliaMinimaKw) || Double.isInfinite(sogliaMinimaKw)) {
+            throw new IllegalArgumentException("La soglia minima deve essere strettamente positiva.");
+        }
+        if (colonnineRichiedenti == null || colonnineRichiedenti.isEmpty()) {
+            return Map.of();
+        }
+
+        List<Colonnina> ordinate = colonnineRichiedenti.stream()
+                .sorted(ORDINE_ARRIVO)
+                .toList();
+
+        Map<Colonnina, Double> allocazioni = new LinkedHashMap<>();
+        double potenzaResidua = Math.max(0.0, potenzaMassimaKw);
+
+        for (Colonnina c : ordinate) {
+            if (potenzaResidua + EPSILON >= sogliaMinimaKw) {
+                double assegnata = Math.min(Colonnina.POTENZA_MASSIMA_NOMINALE_KW, potenzaResidua);
+                allocazioni.put(c, assegnata);
+                potenzaResidua = Math.max(0.0, potenzaResidua - assegnata);
+            } else {
+                allocazioni.put(c, 0.0);
+            }
+        }
+
+        return allocazioni;
     // ----------- >>
     }
     @Override
@@ -34,8 +62,13 @@ public class FCFSStrategy implements LoadBalancingStrategy {
     // ----------- >>
     public String getNomeStrategia() {
     // ----------- << method.body@AAAAAPOP0000049= >>
+        return "FCFS";
     // ----------- >>
     }
 // ----------- << class.extras@AAAAAPCL0000017= >>
+    private static final double EPSILON = 1e-9;
+    private static final Comparator<Colonnina> ORDINE_ARRIVO = Comparator
+            .comparing(Colonnina::getTimestampAvvioRicarica, Comparator.nullsLast(Comparator.naturalOrder()))
+            .thenComparing(Colonnina::getIdColonnina);
 // ----------- >>
 }
