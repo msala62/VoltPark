@@ -1,0 +1,453 @@
+% !TEX program = pdflatex
+% ==============================================================================
+% VoltPark - Documento 2: Gestione del progetto
+% Corso di Ingegneria del Software - A.A. 2026/27 (Universita' degli Studi di Bergamo)
+% Contenuti: Software Life Cycle (Cap. 3), Configuration Management (Cap. 4),
+%            People Management and Team Organization (Cap. 5)
+% ==============================================================================
+\documentclass[11pt,a4paper]{article}
+
+% --- Codifica, lingua e tipografia ---
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[italian]{babel}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{csquotes}
+
+% --- Impaginazione ---
+\usepackage[
+  top=2.4cm,
+  bottom=2.4cm,
+  left=2.3cm,
+  right=2.3cm,
+  headheight=15pt
+]{geometry}
+\usepackage{parskip}
+\usepackage{setspace}
+\setstretch{1.08}
+
+% --- Palette colori VoltPark ---
+\usepackage[table]{xcolor}
+\definecolor{vpNavy}{HTML}{123456}
+\definecolor{vpTeal}{HTML}{0E7C7B}
+\definecolor{vpIce}{HTML}{F2F7FA}
+\definecolor{vpGray}{HTML}{4A5568}
+\definecolor{vpLightGray}{HTML}{CBD5E1}
+\definecolor{vpAmber}{HTML}{B45309}
+\definecolor{vpAmberBg}{HTML}{FFFBEB}
+\definecolor{vpGreen}{HTML}{166534}
+\definecolor{vpGreenBg}{HTML}{F0FDF4}
+
+% --- Tabelle, didascalie, liste, box, header/footer ---
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{caption}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{lastpage}
+\usepackage{titlesec}
+\usepackage[most]{tcolorbox}
+\usepackage[pdfencoding=auto]{hyperref}
+
+% Elimina gli spazi bianchi tra \rowcolor e le righe di booktabs
+\setlength{\aboverulesep}{0pt}
+\setlength{\belowrulesep}{0pt}
+\setlength{\extrarowheight}{2.5pt}
+
+% Didascalie coerenti con la palette del documento
+\captionsetup{
+  font=small,
+  labelfont={bf, color=vpNavy},
+  skip=6pt
+}
+
+% --- Grafica vettoriale (TikZ) ---
+\usepackage{graphicx}
+\usepackage{tikz}
+\usetikzlibrary{shapes.geometric, arrows.meta, positioning}
+
+% --- Collegamenti ipertestuali ---
+\hypersetup{
+  colorlinks=true,
+  linkcolor=vpNavy,
+  urlcolor=vpTeal,
+  citecolor=vpNavy,
+  pdftitle={VoltPark - Documento 2: Gestione del progetto},
+  pdfauthor={Matteo Sala, Niccolo' Angotti, Davide Donini}
+}
+
+% --- Stile dei titoli ---
+\titleformat{\section}
+  {\Large\bfseries\color{vpNavy}}
+  {\thesection.}{0.5em}{}[\vspace{-0.35em}{\color{vpTeal}\titlerule[1pt]}]
+\titleformat{\subsection}
+  {\large\bfseries\color{vpNavy}}
+  {\thesubsection}{0.5em}{}
+\titleformat{\subsubsection}
+  {\normalsize\bfseries\color{vpTeal}}
+  {\thesubsubsection}{0.5em}{}
+
+% --- Intestazione e pie' di pagina ---
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\textcolor{vpGray}{\textsc{VoltPark} -- Documento 2: Gestione del progetto}}
+\fancyhead[R]{\small\textcolor{vpGray}{Ingegneria del Software, A.A. 2026/27}}
+\fancyfoot[L]{\small\textcolor{vpGray}{M.\,Sala, N.\,Angotti, D.\,Donini}}
+\fancyfoot[R]{\small\textcolor{vpGray}{Pagina \thepage\ di \pageref{LastPage}}}
+\renewcommand{\headrulewidth}{0.5pt}
+\renewcommand{\footrulewidth}{0.4pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{vpLightGray}\leaders\hrule height \headrulewidth\hfill}}
+\renewcommand{\footrule}{\hbox to\headwidth{\color{vpLightGray}\leaders\hrule height \footrulewidth\hfill}}
+
+% --- Box di nota ---
+\newtcolorbox{vpNote}[1]{
+  colback=vpIce,
+  colframe=vpTeal,
+  fonttitle=\small\bfseries\color{white},
+  coltitle=white,
+  colbacktitle=vpTeal,
+  title=#1,
+  boxrule=0.7pt,
+  arc=2.5pt,
+  left=8pt, right=8pt, top=6pt, bottom=6pt
+}
+
+% --- Macro utili ---
+\newcommand{\code}[1]{\texttt{\small\color{vpNavy}#1}}
+\newcommand{\stato}[2]{\colorbox{#1}{\textcolor{white}{\scriptsize\bfseries\,#2\,}}}
+
+\begin{document}
+
+% ==============================================================================
+% COPERTINA COMPATTA E CRONOLOGIA VERSIONI
+% ==============================================================================
+\thispagestyle{empty}
+
+\begin{tcolorbox}[
+  colback=vpNavy,
+  colframe=vpNavy,
+  arc=3pt,
+  left=14pt, right=14pt, top=14pt, bottom=14pt
+]
+  {\small\color{vpLightGray}\textsc{Universit\`a degli Studi di Bergamo -- Corso di Ingegneria del Software (A.A. 2026/27)}}\\[5pt]
+  {\LARGE\bfseries\color{white} VoltPark -- Documento 2: Gestione del progetto}\\[5pt]
+  {\normalsize\color{vpLightGray} Software Life Cycle, Configuration Management, People Management e Team Organization}
+\end{tcolorbox}
+
+\vspace{0.35cm}
+
+\begin{tcolorbox}[
+  colback=vpIce,
+  colframe=vpLightGray,
+  arc=2.5pt,
+  left=10pt, right=10pt, top=6pt, bottom=6pt
+]
+\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\linewidth}{@{}>{\bfseries\color{vpNavy}}l X >{\bfseries\color{vpNavy}}l X@{}}
+  Progetto: & VoltPark (Smart Parking \& EV Charging) & Versione: & 0.9.0 \\
+  Autori: & M.\,Sala, N.\,Angotti, D.\,Donini & Data: & 04/12/2026 \\
+  Docenti: & Prof.\,A.\,Gargantini, Dott.ssa S.\,Bonfanti & Repository: & \code{github.com/msala62/VoltPark} \\
+\end{tabularx}
+\end{tcolorbox}
+
+\vspace{0.35cm}
+
+\subsection*{Cronologia delle versioni}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\textwidth}{@{}l l l X@{}}
+  \toprule
+  \rowcolor{vpIce}
+  \textbf{Versione} & \textbf{Data} & \textbf{Autore} & \textbf{Descrizione delle modifiche} \\
+  \midrule
+  0.9.0 & 04/12/2026 & M.\,Sala & Prima stesura completa delle sezioni su ciclo di vita, gestione della configurazione e organizzazione del team (aggiornata a met\`a TB2). \\
+  1.0.0 & \textit{in corso} & M.\,Sala & Aggiornamento finale con i consuntivi di TB3 e TB4 e le statistiche definitive di GitHub prima della consegna ($T - 5$ giorni). \\
+  \bottomrule
+\end{tabularx}
+
+\vspace{0.4cm}
+\tableofcontents
+\newpage
+
+% ==============================================================================
+% SEZIONE 1 - SOFTWARE LIFE CYCLE (Capitolo 3)
+% ==============================================================================
+\section{Software Life Cycle}
+
+In questa sezione riportiamo il processo di sviluppo seguito concretamente per VoltPark, il modo in cui abbiamo integrato la generazione di codice da modello UML e le differenze riscontrate finora rispetto a quanto avevamo previsto nel \emph{Project Plan} (Documento 1, v1.0.0).
+
+\subsection{Processo seguito e organizzazione dei timebox}
+
+Per rispettare la ripartizione indicata nel corso (almeno il 70\% del tempo dedicato ad analisi, modellazione e progettazione e circa il 30\% a implementazione e test), abbiamo lavorato con un processo iterativo-incrementale basato su \emph{timeboxing}, diviso in quattro iterazioni da due settimane ciascuna.
+
+L'approccio combina due attivit\`a distinte:
+\begin{itemize}[leftmargin=1.5em, itemsep=3pt]
+  \item \textbf{Forward engineering MDA sul backend (\code{VP\_core\_db}):} i diagrammi UML vengono modellati in StarUML v5 e gli scheletri delle classi Java vengono generati tramite l'estensione Rebel 2.4.1; in seguito completiamo manualmente i corpi dei metodi e scriviamo i test JUnit 5.
+  \item \textbf{Prototipazione incrementale sul frontend (\code{VP\_web}):} l'interfaccia web viene realizzata con Vaadin 24 e Spring Boot come unica schermata operativa (\emph{VoltPark Control Room}), appoggiata a \code{VoltParkFacade}.
+\end{itemize}
+
+Non abbiamo modellato il progetto come \emph{Software Product Line (SPL)}, poich\'e VoltPark nasce come singola applicazione dedicata alla gestione del parcheggio e del bilanciamento elettrico, senza varianti opzionali di prodotto.
+
+\begin{table}[htbp]
+\centering
+\renewcommand{\arraystretch}{1.2}
+\begin{tabularx}{\textwidth}{@{}l l X c@{}}
+  \toprule
+  \rowcolor{vpIce}
+  \textbf{Timebox} & \textbf{Periodo} & \textbf{Attivit\`a principali e artefatti prodotti} & \textbf{Stato} \\
+  \midrule
+  \textbf{TB1} & 12--26 nov & Configurazione del repository GitHub e di Maven (Log4j2, H2, JUnit 5, JaCoCo), stesura e approvazione del Documento 1 (\emph{Project Plan}), primo nucleo dei package \code{state} e \code{model} con relativi test unitari (\code{Stallo}, \code{StalloEV}, \code{StalloStandard}). & \stato{vpGreen}{Completato} \\
+  \textbf{TB2} & 27 nov--12 dic & Stop a nuova codifica per riallineare la parte UML: completamento del diagramma delle classi in tre pull request (\#13, \#15, \#17), diagramma dei casi d'uso (PR \#21), spostamento del progetto in \code{codice/VP\_core\_db/} (issue \#22, PR \#23), prima generazione MDA con Rebel per \code{grid} (PR \#19), completamento degli altri diagrammi UML e stesura dei Documenti 2, 3 e 4. & \stato{vpTeal}{In corso} \\
+  \textbf{TB3} & 13--30 dic & Generazione via Rebel e implementazione di \code{billing}, \code{persistence} (\code{H2RicevutaRepository}) e \code{service} (\code{VoltParkFacade}); refactoring di \code{Colonnina} con \code{SessioneRicarica}; sviluppo della dashboard Vaadin in \code{codice/VP\_web/}. & \stato{vpGray}{Pianificato} \\
+  \textbf{TB4} & 31 dic--12 gen & Completamento della suite JUnit 5 (obiettivo $\ge 80\%$ di copertura JaCoCo), calcolo della complessit\`a di McCabe su \code{PriorityTierStrategy}, analisi statica (SonarLint, PMD, JDepend), refactoring documentati, stesura dei Documenti 5 e 6 e chiusura definitiva del Documento 2 entro $T - 5$ giorni. & \stato{vpGray}{Pianificato} \\
+  \bottomrule
+\end{tabularx}
+\caption{Calendario effettivo e stato di avanzamento dei quattro timebox.}
+\label{tab:timebox}
+\end{table}
+
+\subsection{Uso dell'approccio MDA con StarUML v5 e Rebel}
+
+Per mantenere evidente la tracciabilit\`a tra il modello UML (\code{documenti/VoltPark\_Model.mdj}) e il codice Java, per ogni nuovo package generato da StarUML separiamo il lavoro in due commit consecutivi sullo stesso branch:
+\begin{enumerate}[leftmargin=1.5em, itemsep=3pt]
+  \item \textbf{Generazione in cartella di appoggio:} in StarUML v5 assegniamo lo stereotipo \code{<<root>>} al package \code{it} e lanciamo \code{Rebel -> Generate} su una directory temporanea, importando poi in \code{codice/VP\_core\_db/src/main/java} soltanto il package interessato per non sovrascrivere classi gi\`a testate.
+  \item \textbf{Primo commit (scheletri):} committiamo i file grezzi prodotti da Rebel, comprensivi di intestazione e sezioni preservate (\code{// ----------- << method.body@... >>}).
+  \item \textbf{Secondo commit (implementazione e test):} scriviamo i corpi dei metodi nelle sezioni preservate di Rebel, rimuoviamo gli accessori privati duplicati generati dallo strumento, sistemiamo gli \code{import} mancanti e aggiungiamo i test JUnit 5.
+\end{enumerate}
+
+Abbiamo gi\`a applicato questa sequenza al package \code{it.unibg.voltpark.grid} nella PR \#19 (branch \code{feature/grid-mda}): il commit \code{aac374d} contiene i cinque scheletri generati con Rebel (\code{LoadBalancingStrategy}, \code{EqualSplitStrategy}, \code{PriorityTierStrategy}, \code{FCFSStrategy}, \code{LoadBalancer}), mentre il commit \code{d6015a5} introduce la logica completa e 44 nuovi test unitari (portando la suite a 121 test verdi). Nel TB3 replicheremo la stessa procedura per \code{billing}, \code{persistence}, \code{service} e \code{SessioneRicarica}.
+
+\subsection{Procedura di gestione delle change request}
+
+Quando emerge la necessit\`a di cambiare un requisito, rivedere un dettaglio architetturale o recepire una segnalazione dei docenti, seguiamo il flusso descritto nell'\emph{activity diagram} di Figura~\ref{fig:change-request}. Ogni modifica parte da una issue su GitHub, passa dalla valutazione di impatto sul timebox corrente e, se riguarda il design, viene prima riportata nel modello \code{VoltPark\_Model.mdj} e nei documenti prima di essere tradotta in codice e verificata tramite pull request.
+
+\begin{figure}[htbp]
+\centering
+\resizebox{0.96\textwidth}{!}{%
+\begin{tikzpicture}[
+  node distance=0.6cm and 1.1cm,
+  font=\footnotesize\sffamily,
+  start/.style={circle, fill=vpNavy, minimum size=11pt, inner sep=0pt},
+  stop/.style={circle, draw=vpNavy, line width=1.1pt, minimum size=15pt, inner sep=0pt,
+               path picture={\fill[vpNavy] (path picture bounding box.center) circle (4.5pt);}},
+  act/.style={rectangle, rounded corners=5pt, draw=vpNavy, fill=vpIce, line width=0.8pt,
+              align=center, minimum width=3.5cm, minimum height=0.8cm, inner sep=5pt},
+  dec/.style={diamond, aspect=2.1, draw=vpTeal, fill=white, line width=0.9pt,
+              align=center, inner sep=2pt, font=\scriptsize\sffamily\bfseries},
+  arr/.style={-{Stealth[length=6pt]}, draw=vpNavy, line width=0.8pt}
+]
+  \node[start] (s0) {};
+  \node[act, below=0.45cm of s0] (a1) {Apertura issue su GitHub\\(\code{change-request} / \code{enhancement})};
+  \node[act, below=of a1] (a2) {Valutazione impatto su timebox,\\package DAG e codice};
+  \node[dec, below=0.55cm of a2] (d1) {Approvata\\dal team?};
+
+  \node[act, right=1.8cm of d1, fill=vpAmberBg, draw=vpAmber, minimum width=2.8cm] (rej) {Chiusura issue\\con motivazione};
+  \node[stop, right=0.8cm of rej] (endRej) {};
+
+  \node[dec, below=0.65cm of d1] (d2) {Impatta\\UML o doc?};
+  \node[act, left=1.8cm of d2, minimum width=3.3cm] (aUml) {Aggiornamento documenti e\\\code{VoltPark\_Model.mdj}};
+  \node[act, below=0.65cm of aUml, minimum width=3.3cm] (aMda) {Generazione scheletri\\Java con StarUML Rebel};
+
+  \node[act, below=2.15cm of d2] (aImpl) {Branch dedicato, implementazione\\e test unitari JUnit 5};
+  \node[act, below=of aImpl] (aPr) {Apertura pull request e\\code review incrociata};
+  \node[dec, below=0.55cm of aPr] (d3) {Review ok e\\test verdi?};
+  \node[act, right=1.8cm of d3, minimum width=2.8cm] (aFix) {Correzioni sullo\\stesso branch};
+  \node[act, below=0.65cm of d3, fill=vpGreenBg, draw=vpGreen] (aMerge) {Merge su \code{master} e\\chiusura automatica issue};
+  \node[stop, below=0.45cm of aMerge] (endOk) {};
+
+  \draw[arr] (s0) -- (a1);
+  \draw[arr] (a1) -- (a2);
+  \draw[arr] (a2) -- (d1);
+  \draw[arr] (d1) -- node[above, font=\scriptsize] {[no]} (rej);
+  \draw[arr] (rej) -- (endRej);
+  \draw[arr] (d1) -- node[right, font=\scriptsize] {[s\`i]} (d2);
+  \draw[arr] (d2) -- node[above, font=\scriptsize] {[s\`i]} (aUml);
+  \draw[arr] (aUml) -- (aMda);
+  \draw[arr] (aMda) |- (aImpl);
+  \draw[arr] (d2) -- node[right, font=\scriptsize] {[solo codice]} (aImpl);
+  \draw[arr] (aImpl) -- (aPr);
+  \draw[arr] (aPr) -- (d3);
+  \draw[arr] (d3) -- node[above, font=\scriptsize] {[request changes]} (aFix);
+  \draw[arr] (aFix) |- (aPr);
+  \draw[arr] (d3) -- node[right, font=\scriptsize] {[approve]} (aMerge);
+  \draw[arr] (aMerge) -- (endOk);
+\end{tikzpicture}%
+}
+\caption{Activity diagram della procedura di gestione delle change request e delle pull request.}
+\label{fig:change-request}
+\end{figure}
+
+\subsection{Differenze rispetto al Project Plan v1.0.0}
+
+Nel passaggio dalla pianificazione iniziale all'esecuzione di TB1 e TB2 si sono verificati alcuni scostamenti, che riportiamo nella Tabella~\ref{tab:scostamenti} insieme alle scelte adottate per rientrare nei vincoli previsti.
+
+\begin{table}[htbp]
+\centering
+\renewcommand{\arraystretch}{1.2}
+\begin{tabularx}{\textwidth}{@{}p{2.9cm} X X@{}}
+  \toprule
+  \rowcolor{vpIce}
+  \textbf{Aspetto} & \textbf{Previsto nel Project Plan} & \textbf{Svolgimento effettivo e correttivo} \\
+  \midrule
+  Ordine tra UML e codice & Completare tutta la modellazione nel TB2 prima di iniziare la codifica nel TB3. & Nel TB1 abbiamo anticipato un primo nucleo dei package \code{state} e \code{model} per verificare lo State Pattern. A inizio TB2 abbiamo fermato nuova codifica, completato il diagramma delle classi in tre PR (\#13, \#15, \#17) e avviato la generazione MDA con Rebel a partire da \code{grid} (PR \#19). \\
+  Cartella del modulo core & Due progetti separati: \code{codice/VP\_core\_db/} e \code{codice/VP\_web/}. & All'inizio \code{VP\_core\_db} era collocato direttamente dentro \code{codice/}. A seguito della issue \#22 aperta dal docente, il progetto \`e stato spostato con \code{git mv} in \code{codice/VP\_core\_db/} (PR \#23). \\
+  Dettagli di design & \code{Colonnina} con i campi di sessione interni; \code{H2DatabaseManager} in \code{persistence}. & Durante la stesura del diagramma delle classi (PR \#15) abbiamo estratto la classe \code{SessioneRicarica} (passando l'istante simulato per rendere deterministici i test) e rinominato la classe H2 in \code{H2RicevutaRepository}. Il riallineamento di \code{Colonnina.java} verr\`a gestito come refactoring nel TB3 e documentato nel Documento 6. \\
+  Branch principale & Indicato come \code{main}. & Il repository GitHub usa il branch di default \code{master}; tutte le pull request puntano a \code{master}. \\
+  \bottomrule
+\end{tabularx}
+\caption{Scostamenti tra Project Plan v1.0.0 ed esecuzione reale in TB1 e TB2.}
+\label{tab:scostamenti}
+\end{table}
+
+% ==============================================================================
+% SEZIONE 2 - CONFIGURATION MANAGEMENT (Capitolo 4)
+% ==============================================================================
+\section{Configuration Management}
+
+Il codice sorgente, il modello StarUML e i documenti sono versionati su GitHub all'indirizzo \code{https://github.com/msala62/VoltPark}, condiviso dall'inizio del lavoro con il Prof.\,Gargantini (\code{garganti}) e la Dott.ssa Bonfanti (\code{silviabonfanti}).
+
+\subsection{Strumenti usati e struttura del repository}
+
+\begin{itemize}[leftmargin=1.5em, itemsep=3pt]
+  \item \textbf{Git e GitHub:} usiamo Git da terminale e tramite Eclipse EGit; GitHub gestisce issue, branch, pull request e code review. Non abbiamo attivato una board Kanban, preferendo il tracciamento diretto tramite issue ed etichette.
+  \item \textbf{Maven e strumenti di verifica:} dipendenze e build sono definite in \code{pom.xml} (Java 21, Log4j2 2.23.1, H2 embedded 2.2.224, JUnit 5.10.2, plugin JaCoCo 0.8.12).
+  \item \textbf{Modellazione e documenti:} usiamo StarUML v5 con estensione Rebel 2.4.1 per il file unico \code{documenti/VoltPark\_Model.mdj} e LaTeX/Overleaf per i sei documenti della relazione.
+\end{itemize}
+
+\subsubsection{Organizzazione delle cartelle e file \code{.gitignore}}
+La cartella radice \code{VoltPark/} separa i documenti (\code{documenti/}) dal codice (\code{codice/VP\_core\_db/}, a cui si affiancher\`a \code{codice/VP\_web/} nel TB3) e non contiene alcun file \code{.project}.
+
+Il file \code{.gitignore} esclude gli artefatti di build e di esecuzione (\code{target/}, \code{*.class}, \code{*.jar}, \code{*.war}, \code{.settings/}, \code{logs/}, \code{*.log}, \code{*.mv.db}, \code{*.trace.db}, \code{*.lock.db}), ma mantiene esplicitamente sotto controllo di versione i file \code{.project} e \code{.classpath} tramite le eccezioni \code{!.project} e \code{!.classpath}, cos\`i da consentire l'importazione diretta in Eclipse. Nessun file di codice, test o configurazione contiene percorsi assoluti del file system locale.
+
+\subsection{Branching, pull request e code review}
+
+Le modifiche sostanziali non vengono mai committate direttamente su \code{master}: ogni attivit\`a segue il flusso \emph{issue $\rightarrow$ branch dedicato $\rightarrow$ pull request $\rightarrow$ revisione di almeno un compagno $\rightarrow$ merge}. La Tabella~\ref{tab:branching} riassume i prefissi adottati.
+
+\begin{table}[htbp]
+\centering
+\renewcommand{\arraystretch}{1.18}
+\begin{tabularx}{\textwidth}{@{}l l X@{}}
+  \toprule
+  \rowcolor{vpIce}
+  \textbf{Prefisso branch} & \textbf{Etichetta issue} & \textbf{Utilizzo ed esempi nel repository} \\
+  \midrule
+  \code{feature/<nome>} & \code{enhancement} & Nuovi moduli applicativi o generazioni MDA (\code{feature/grid-mda}). \\
+  \code{fix/<nome>} & \code{bug} / \code{enhancement} & Correzioni o rafforzamento di invarianti (\code{fix/stallo-state-transitions}, \code{fix/stalloev-sync}). \\
+  \code{test/<nome>} & \code{testing} & Aggiunta o estensione di test JUnit 5 (\code{test/model-stallo}, \code{test/stallo-standard}). \\
+  \code{uml/<nome>} & \code{uml}, \code{documentation} & Modifiche al modello StarUML (\code{uml/class-diagram-parte1..3}, \code{uml/usecase}). \\
+  \code{chore/<nome>} & \code{enhancement} & Manutenzione repository e build (\code{chore/gitignore-runtime}, \code{chore/struttura-vp-core-db}). \\
+  \code{docs/<nome>} & \code{documentation} & Stesura e aggiornamento dei documenti della relazione. \\
+  \bottomrule
+\end{tabularx}
+\caption{Convenzioni di naming per branch ed etichette delle issue.}
+\label{tab:branching}
+\end{table}
+
+\begin{vpNote}{Casi reali di revisione incrociata}
+Durante la revisione della PR \#7 (\code{fix/stallo-state-transitions}), D.\,Donini ha individuato due casi di disallineamento tra \code{StalloEV} e \code{Colonnina} (scadenza prenotazione e rifiuto della colonnina) e ha proposto il fix tramite una PR dedicata sul branch di lavorazione (PR \#9, \code{fix/stalloev-sync}) prima del merge su \code{master}. Analogamente, nella revisione della PR \#21 (\code{uml/usecase}) aperta da N.\,Angotti, il gruppo ha deciso di rimuovere \code{Database H2} dagli attori esterni perch\'e, essendo embedded, fa parte del sistema stesso.
+\end{vpNote}
+
+\subsection{Statistiche del repository GitHub}
+
+La Tabella~\ref{tab:git-stats} raccoglie i dati rilevati sul repository al 4 dicembre 2026 (met\`a TB2). La colonna finale verr\`a compilata a chiusura del TB4, prima del congelamento a $T - 5$ giorni dalla discussione orale.
+
+\begin{table}[htbp]
+\centering
+\renewcommand{\arraystretch}{1.2}
+\begin{tabularx}{\textwidth}{@{}p{5.5cm} X l@{}}
+  \toprule
+  \rowcolor{vpIce}
+  \textbf{Indicatore} & \textbf{Valore al 04/12/2026 (TB2)} & \textbf{Consuntivo TB4} \\
+  \midrule
+  Commit integrati su \code{master} & 27 & \textit{da aggiornare} \\
+  Pull request aperte / unite & 11 (di cui 2 in revisione: \#21, \#23) & \textit{da aggiornare} \\
+  Issue censite (incluse note docenti) & 12+ (fino alla issue \#22) & \textit{da aggiornare} \\
+  Test JUnit 5 su \code{master} & 121 / 121 verdi (0 falliti) & \textit{da aggiornare} \\
+  Cicli tra package Java & 0 cicli (\code{grid -> model -> state}) & \textit{da aggiornare} \\
+  \bottomrule
+\end{tabularx}
+\caption{Statistiche di utilizzo di GitHub (stato intermedio in TB2 e colonna consuntiva per TB4).}
+\label{tab:git-stats}
+\end{table}
+
+% ==============================================================================
+% SEZIONE 3 - PEOPLE MANAGEMENT AND TEAM ORGANIZATION (Capitolo 5)
+% ==============================================================================
+\section{People Management and Team Organization}
+
+\subsection{Struttura organizzativa del gruppo}
+
+Tra i modelli organizzativi descritti nel Capitolo 5 del testo di riferimento (\emph{Democratic Decentralized}, \emph{Controlled Decentralized}, \emph{Controlled Centralized}), il gruppo adotta il modello \textbf{Democratic Decentralized} (\emph{egoless programming}).
+
+La scelta dipende da tre caratteristiche concrete del nostro gruppo:
+\begin{enumerate}[leftmargin=1.5em, itemsep=3pt]
+  \item \textbf{Dimensione ridotta (3 persone):} con soli $\frac{n(n-1)}{2} = 3$ canali di comunicazione diretti, confrontarsi rapidamente tra pari \`e pi\`u semplice ed efficace rispetto a una gerarchia formale.
+  \item \textbf{Decisioni per consenso:} non esiste un capo progetto gerarchico; le scelte tecniche vengono discusse e condivise nelle issue e nelle pull request (come avvenuto per \code{SessioneRicarica} nella PR \#15 o per lo use case diagram nella PR \#21).
+  \item \textbf{Responsabilit\`a condivisa sul codice:} ogni componente legge e revisiona il lavoro degli altri, in modo che nessuno resti l'unico a conoscere una parte del sistema.
+\end{enumerate}
+
+\begin{figure}[htbp]
+\centering
+\resizebox{0.9\textwidth}{!}{%
+\begin{tikzpicture}[
+  font=\footnotesize\sffamily,
+  member/.style={rectangle, rounded corners=5pt, draw=vpNavy, fill=vpIce, line width=0.9pt,
+                 align=center, minimum width=4.1cm, minimum height=1.25cm, inner sep=6pt},
+  hub/.style={rectangle, rounded corners=4pt, draw=vpTeal, fill=vpGreenBg, dashed, line width=0.9pt,
+              align=center, minimum width=4.3cm, minimum height=0.85cm, inner sep=5pt},
+  link/.style={{Stealth[length=5pt]}-{Stealth[length=5pt]}, draw=vpNavy, line width=0.85pt},
+  dlink/.style={-{Stealth[length=5pt]}, draw=vpTeal, dashed, line width=0.8pt}
+]
+  \node[member] (ms) at (0, 2.3) {\textbf{Matteo Sala} (\code{msala62})\\Coordinamento, architettura,\\core \code{grid}/\code{billing}/\code{service}};
+  \node[hub] (gh) at (0, 0.2) {\textbf{Repository GitHub condiviso}\\issue $\cdot$ branch $\cdot$ PR $\cdot$ code review};
+  \node[member] (na) at (-4.3, -2.0) {\textbf{Niccol\`o Angotti} (\code{NickAngo})\\Dominio \code{model}/\code{state}, H2,\\UML, Doc 3/4, UI Vaadin};
+  \node[member] (dd) at (4.3, -2.0) {\textbf{Davide Donini} (\code{d-donini})\\Test JUnit 5, coverage e metriche,\\UML, Doc 5/6, UI Vaadin};
+
+  % Tre canali di comunicazione paritaria
+  \draw[link] (ms.west) to[bend right=20] node[above left, font=\scriptsize\color{vpGray}] {review / sync} (na.north);
+  \draw[link] (ms.east) to[bend left=20] node[above right, font=\scriptsize\color{vpGray}] {review / sync} (dd.north);
+  \draw[link] (na.east) -- node[below, font=\scriptsize\color{vpGray}] {sviluppo UI Vaadin e review} (dd.west);
+
+  % Interazione con il repository
+  \draw[dlink] (ms.south) -- (gh.north);
+  \draw[dlink] (na.north east) -- (gh.south west);
+  \draw[dlink] (dd.north west) -- (gh.south east);
+\end{tikzpicture}%
+}
+\caption{Modello organizzativo \emph{Democratic Decentralized} del team VoltPark.}
+\label{fig:team-org}
+\end{figure}
+
+\subsection{Suddivisione dei compiti}
+
+All'interno dell'organizzazione paritaria abbiamo definito responsabilit\`a primarie chiare per distribuire in modo equilibrato il carico previsto (36 ore a testa, 108 ore totali) e rispecchiare il lavoro effettivamente svolto, senza inventare ruoli aziendali fittizi (Tabella~\ref{tab:staffing}).
+
+\begin{table}[htbp]
+\centering
+\renewcommand{\arraystretch}{1.22}
+\begin{tabularx}{\textwidth}{@{}p{3.0cm} X X@{}}
+  \toprule
+  \rowcolor{vpIce}
+  \textbf{Componente} & \textbf{Responsabilit\`a codice e architettura} & \textbf{Responsabilit\`a UML e documentazione} \\
+  \midrule
+  \textbf{Matteo Sala}\newline\code{msala62} & Coordinamento operativo, setup iniziale di Git e Maven, architettura DAG dei package, sviluppo dei package \code{grid}, \code{billing} e \code{service} in \code{VP\_core\_db} (con MDA Rebel), co-sviluppo test JUnit 5. & Impostazione LaTeX, Documento 1 (\emph{Project Plan}), Documento 2 (\emph{Gestione del progetto}), diagramma delle classi (Parte 1), \emph{package}, \emph{component} e \emph{sequence diagram}. \\
+  \textbf{Niccol\`o Angotti}\newline\code{NickAngo} & Modellazione di \code{Stallo}, \code{Colonnina}, \code{SessioneRicarica} e dello State Pattern; persistenza su H2 (\code{H2RicevutaRepository}); co-sviluppo della vista Vaadin (\code{VP\_web}). & Documento 3 (\emph{Requisiti}) e Documento 4 (\emph{Design}); \emph{use case diagram}, diagramma delle classi (Parte 3) e \emph{state machine diagram}. \\
+  \textbf{Davide Donini}\newline\code{d-donini} & Suite JUnit 5, misura copertura con JaCoCo, analisi statica (SonarLint, PMD, JDepend), calcolo complessit\`a di McCabe e refactoring; co-sviluppo della vista Vaadin (\code{VP\_web}). & Documento 5 (\emph{Testing}) e Documento 6 (\emph{Maintenance}); diagramma delle classi (Parte 2), \emph{activity diagram} e \emph{timing diagram}. \\
+  \bottomrule
+\end{tabularx}
+\caption{Ripartizione effettiva delle responsabilit\`a tra i componenti del gruppo.}
+\label{tab:staffing}
+\end{table}
+
+\subsection{Coordinamento quotidiano ed equit\`a dei contributi}
+
+Per lavorare in parallelo senza ostacolarsi e mantenere visibile l'impegno individuale di ciascuno, adottiamo quattro regole pratiche:
+\begin{itemize}[leftmargin=1.5em, itemsep=3pt]
+  \item \textbf{Verifica a fine timebox:} ogni due settimane controlliamo le issue chiuse, l'avanzamento rispetto alla regola 70/30 e i compiti del timebox successivo.
+  \item \textbf{Accesso sequenziale a \code{VoltPark\_Model.mdj}:} poich\'e tutti i diagrammi UML risiedono nello stesso file JSON di StarUML, evitiamo modifiche parallele lavorando a turno con una pull request alla volta sul modello (come fatto senza conflitti per le PR \#13, \#15 e \#17 del diagramma delle classi).
+  \item \textbf{Attribuzione corretta dei commit:} dopo aver notato che i primi commit locali di M.\,Sala erano stati registrati con un alias personale (\code{Salazar34}), abbiamo allineato la configurazione Git locale del repository (\code{msala62}, \code{m.sala62@studenti.unibg.it}) per rendere immediata l'attribuzione agli account universitari.
+  \item \textbf{Comunicazione tracciata con i docenti:} approvazioni e richieste di modifica (come il Project Plan e la issue \#22 sulla struttura delle cartelle) vengono gestite tramite issue e pull request collegate su GitHub.
+\end{itemize}
+
+\end{document}
