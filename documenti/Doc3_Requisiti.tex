@@ -1,0 +1,641 @@
+% !TEX program = pdflatex
+% ==============================================================================
+% VoltPark - Documento 3: Requisiti
+% Corso di Ingegneria del Software - A.A. 2026/27 (Universita' degli Studi di Bergamo)
+% Contenuti: Requirement Engineering (Cap. 9, standard IEEE 830 + Casi d'Uso)
+%            e Software Quality (Cap. 6)
+% ==============================================================================
+\documentclass[11pt,a4paper]{article}
+
+% --- Codifica, lingua e tipografia ---
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[italian]{babel}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{csquotes}
+
+% --- Impaginazione ---
+\usepackage[
+  top=2.4cm,
+  bottom=2.4cm,
+  left=2.3cm,
+  right=2.3cm,
+  headheight=15pt
+]{geometry}
+\usepackage{parskip}
+\usepackage{setspace}
+\setstretch{1.08}
+
+% --- Palette colori VoltPark (coerente con Doc 1 e Doc 2) ---
+\usepackage[table]{xcolor}
+\definecolor{vpNavy}{HTML}{123456}
+\definecolor{vpTeal}{HTML}{0E7C7B}
+\definecolor{vpIce}{HTML}{F2F7FA}
+\definecolor{vpGray}{HTML}{4A5568}
+\definecolor{vpLightGray}{HTML}{CBD5E1}
+\definecolor{vpAmber}{HTML}{B45309}
+\definecolor{vpAmberBg}{HTML}{FFFBEB}
+\definecolor{vpGreen}{HTML}{166534}
+\definecolor{vpGreenBg}{HTML}{F0FDF4}
+
+% --- Tabelle, didascalie, liste, box, header/footer ---
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{caption}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{lastpage}
+\usepackage{titlesec}
+\usepackage[most]{tcolorbox}
+\usepackage[pdfencoding=auto]{hyperref}
+\usepackage{graphicx}
+\usepackage{amsmath}
+\usepackage{eurosym}
+
+% Elimina gli spazi bianchi tra \rowcolor e le righe di booktabs
+\setlength{\aboverulesep}{0pt}
+\setlength{\belowrulesep}{0pt}
+\setlength{\extrarowheight}{2.5pt}
+
+% Didascalie coerenti con la palette del documento
+\captionsetup{
+  font=small,
+  labelfont={bf, color=vpNavy},
+  skip=6pt
+}
+
+% --- Collegamenti ipertestuali ---
+\hypersetup{
+  colorlinks=true,
+  linkcolor=vpNavy,
+  urlcolor=vpTeal,
+  citecolor=vpNavy,
+  pdftitle={VoltPark - Documento 3: Requisiti},
+  pdfauthor={Matteo Sala, Niccolo' Angotti, Davide Donini}
+}
+
+% --- Stile dei titoli ---
+\titleformat{\section}
+  {\Large\bfseries\color{vpNavy}}
+  {\thesection.}{0.5em}{}[\vspace{-0.35em}{\color{vpTeal}\titlerule[1pt]}]
+\titleformat{\subsection}
+  {\large\bfseries\color{vpNavy}}
+  {\thesubsection}{0.5em}{}
+\titleformat{\subsubsection}
+  {\normalsize\bfseries\color{vpTeal}}
+  {\thesubsubsection}{0.5em}{}
+
+% --- Intestazione e pie' di pagina ---
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\textcolor{vpGray}{\textsc{VoltPark} -- Documento 3: Requisiti}}
+\fancyhead[R]{\small\textcolor{vpGray}{Ingegneria del Software, A.A. 2026/27}}
+\fancyfoot[L]{\small\textcolor{vpGray}{M.\,Sala, N.\,Angotti, D.\,Donini}}
+\fancyfoot[R]{\small\textcolor{vpGray}{Pagina \thepage\ di \pageref{LastPage}}}
+\renewcommand{\headrulewidth}{0.5pt}
+\renewcommand{\footrulewidth}{0.4pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{vpLightGray}\leaders\hrule height \headrulewidth\hfill}}
+\renewcommand{\footrule}{\hbox to\headwidth{\color{vpLightGray}\leaders\hrule height \footrulewidth\hfill}}
+
+% --- Box di nota ---
+\newtcolorbox{vpNote}[1]{
+  colback=vpIce,
+  colframe=vpTeal,
+  fonttitle=\small\bfseries\color{white},
+  coltitle=white,
+  colbacktitle=vpTeal,
+  title=#1,
+  boxrule=0.7pt,
+  arc=2.5pt,
+  left=8pt, right=8pt, top=6pt, bottom=6pt
+}
+
+% --- Macro utili ---
+\newcommand{\code}[1]{\texttt{\small\color{vpNavy}#1}}
+\newcommand{\prio}[2]{\colorbox{#1}{\textcolor{white}{\scriptsize\bfseries\,#2\,}}}
+
+\begin{document}
+
+% ==============================================================================
+% COPERTINA COMPATTA E CRONOLOGIA VERSIONI
+% ==============================================================================
+\thispagestyle{empty}
+
+\begin{tcolorbox}[
+  colback=vpNavy,
+  colframe=vpNavy,
+  arc=3pt,
+  left=14pt, right=14pt, top=14pt, bottom=14pt
+]
+  {\small\color{vpLightGray}\textsc{Universit\`a degli Studi di Bergamo -- Corso di Ingegneria del Software (A.A. 2026/27)}}\\[5pt]
+  {\LARGE\bfseries\color{white} VoltPark -- Documento 3: Requisiti}\\[5pt]
+  {\normalsize\color{vpLightGray} Ingegneria dei Requisiti (Standard IEEE 830), Modello dei Casi d'Uso e Qualit\`a del Software}
+\end{tcolorbox}
+
+\vspace{0.35cm}
+
+\begin{tcolorbox}[
+  colback=vpIce,
+  colframe=vpLightGray,
+  arc=2.5pt,
+  left=10pt, right=10pt, top=6pt, bottom=6pt
+]
+\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\linewidth}{@{}>{\bfseries\color{vpNavy}}l X >{\bfseries\color{vpNavy}}l X@{}}
+  Progetto: & VoltPark (Smart Parking \& EV Charging) & Versione: & 1.0.0 \\
+  Autori: & N.\,Angotti (resp.), M.\,Sala, D.\,Donini & Data: & 07/12/2026 \\
+  Docenti: & Prof.\,A.\,Gargantini, Dott.ssa S.\,Bonfanti & Repository: & \code{github.com/msala62/VoltPark} \\
+\end{tabularx}
+\end{tcolorbox}
+
+\vspace{0.35cm}
+
+\subsection*{Cronologia delle versioni}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\textwidth}{@{}l l l X@{}}
+  \toprule
+  \rowcolor{vpIce}
+  \textbf{Versione} & \textbf{Data} & \textbf{Autore} & \textbf{Descrizione delle modifiche} \\
+  \midrule
+  1.0.0 & 07/12/2026 & N.\,Angotti & Specifica completa dei requisiti secondo lo standard IEEE Std 830-1998, modello e schede dei casi d'uso allineati a \code{VoltPark\_Model.mdj} (PR \#21), matrice di tracciabilit\`a e sezione \emph{Software Quality}. \\
+  \bottomrule
+\end{tabularx}
+
+\vspace{0.4cm}
+\tableofcontents
+\newpage
+
+% ==============================================================================
+% SEZIONE 1 - INTRODUZIONE (IEEE 830 Sez. 1)
+% ==============================================================================
+\section{Introduzione}
+
+Il presente documento costituisce la specifica dei requisiti (\emph{Software Requirements Specification}, SRS) del progetto \textbf{VoltPark}, redatta secondo le linee guida dello standard \textbf{IEEE Std 830-1998} e in conformit\`a ai capitoli 6 (\emph{Software Quality}) e 9 (\emph{Requirement Engineering}) del corso di Ingegneria del Software.
+
+\subsection{Scopo del documento}
+L'obiettivo del documento \`e definire in modo completo, non ambiguo, verificabile e tracciabile tutto ci\`o che il sistema \textbf{VoltPark} deve realizzare sia dal punto di vista funzionale sia da quello qualitativo. La specifica funge da contratto di riferimento tra la fase di modellazione UML (StarUML v5), lo sviluppo dei moduli Java (\code{VP\_core\_db} e \code{VP\_web}) e la progettazione della suite di test JUnit 5.
+
+\subsection{Ambito del sistema (Scope e Out of Scope)}
+\textbf{VoltPark} \`e un sistema software per la gestione integrata di un parcheggio intelligente dotato di stalli standard e stalli elettrificati per veicoli elettrici (\emph{Electric Vehicles}, EV), coordinati da un motore di \emph{Smart Grid Load Balancing}. Il perimetro della versione \code{1.0.0} copre quattro pilastri fondamentali:
+\begin{enumerate}[leftmargin=1.6em, itemsep=3pt]
+  \item \textbf{Gestione parcheggio e prenotazioni:} configurazione di 10 stalli (4 standard e 6 EV), prenotazione tramite targa con scadenza automatica a 30 minuti, registrazione ingresso/uscita e gestione manutenzioni.
+  \item \textbf{Ciclo di vita della ricarica EV:} monitoraggio dello stato di carica (\emph{State of Charge}, SoC), arresto dell'erogazione al 100\%, periodo di tolleranza (\emph{grace period}) di 15 minuti e rilevazione dell'occupazione abusiva (\emph{overstay}).
+  \item \textbf{Bilanciamento dinamico della rete (\emph{Smart Grid Load Balancing}):} rispetto costante del tetto massimo $P_{\max}$ e della soglia minima tecnica $P_{\min}$, con tre strategie intercambiabili a runtime (\emph{Equal Split}, \emph{Priority Tier}, \emph{FCFS}) e sospensione/riattivazione automatica delle colonnine.
+  \item \textbf{Tariffazione, persistenza e Control Room web:} calcolo della ricevuta finale (sosta + energia + penale di overstay), salvataggio e consultazione su database embedded H2 e dashboard operativa Vaadin 24.
+\end{enumerate}
+
+\begin{vpNote}{Delimitazione del perimetro (Out of Scope)}
+Per preservare la coerenza tra documentazione e codice implementato entro il budget di 108 ore-uomo definito nel \emph{Project Plan}, restano esclusi dalla versione \code{1.0.0}: la simulazione di impianti fotovoltaici ausiliari, la modellazione come \emph{Software Product Line} (SPL) e il requisito opzionale a bassa priorità \code{RF-OPT-01} relativo a schermate di autenticazione/login separate (estensioni future non richieste per l'operativit\`a della dashboard di simulazione).
+\end{vpNote}
+
+\subsection{Definizioni, acronimi e abbreviazioni}
+La Tabella~\ref{tab:glossario} raccoglie i termini tecnici e di dominio utilizzati in modo uniforme in tutta la specifica.
+
+\begin{table}[htbp]
+\centering
+\renewcommand{\arraystretch}{1.18}
+\begin{tabularx}{\textwidth}{@{}p{3.6cm} X@{}}
+  \toprule
+  \rowcolor{vpIce}
+  \textbf{Termine / Acronimo} & \textbf{Definizione nel contesto VoltPark} \\
+  \midrule
+  \textbf{EV} & \emph{Electric Vehicle}: veicolo elettrico ricaricabile presso gli stalli attrezzati (\code{EV-01..EV-06}). \\
+  \textbf{SoC} & \emph{State of Charge}: percentuale di carica della batteria del veicolo ($0\% \le \text{SoC} \le 100\%$). \\
+  \textbf{$P_{\text{nom}}$} & Potenza massima nominale erogabile da una singola colonnina, fissata a $22{,}0\text{ kW}$. \\
+  \textbf{$P_{\max}$} & Tetto massimo complessivo di potenza assorbibile dall'impianto (default $60{,}0\text{ kW}$, modificabile a runtime con vincolo $P_{\max} \ge P_{\min}$). \\
+  \textbf{$P_{\min}$} & Soglia minima tecnica erogabile a una colonnina attiva (default $3{,}7\text{ kW}$, configurabile nell'intervallo $[1{,}5;\,11{,}0]\text{ kW}$). Sotto tale soglia la colonnina viene sospesa a $0{,}0\text{ kW}$. \\
+  \textbf{Grace Period} & Periodo di tolleranza gratuito di $15\text{ minuti}$ successivo al raggiungimento del $100\%$ di SoC prima dell'avvio della penale. \\
+  \textbf{Overstay} & Occupazione abusiva dello stallo EV oltre i 15 minuti di tolleranza a ricarica completata, sanzionata con $0{,}20\text{ \euro/min}$. \\
+  \textbf{Profilo \code{ECO} / \code{FAST}} & Modalit\`a di ricarica: \code{ECO} (priorit\`a 1, $0{,}45\text{ \euro/kWh}$) e \code{FAST} (priorit\`a 2, $0{,}65\text{ \euro/kWh}$). \\
+  \textbf{Load Balancing} & Ripartizione dinamica della potenza tra le colonnine richiedenti secondo strategie \code{EQUAL\_SPLIT}, \code{PRIORITY\_TIER} o \code{FCFS}. \\
+  \textbf{H2 Embedded} & Database relazionale leggero incorporato in \code{VP\_core\_db} senza necessit\`a di servizi o server esterni. \\
+  \textbf{DAG} & \emph{Directed Acyclic Graph}: grafo aciclico diretto delle dipendenze tra package Java. \\
+  \bottomrule
+\end{tabularx}
+\caption{Glossario e acronimi di riferimento.}
+\label{tab:glossario}
+\end{table}
+
+\subsection{Riferimenti}
+\begin{itemize}[leftmargin=1.5em, itemsep=2pt]
+  \item A.\,Gargantini, S.\,Bonfanti, \emph{Requisiti per il progetto di ingegneria del software -- A.A. 2026/27}, v1.0.0.
+  \item IEEE Computer Society, \emph{IEEE Recommended Practice for Software Requirements Specifications} (IEEE Std 830-1998).
+  \item M.\,Sala, N.\,Angotti, D.\,Donini, \emph{VoltPark -- Documento 1: Software Project Management Plan} (\code{Project\_Plan.pdf}, v1.0.0).
+  \item M.\,Sala, N.\,Angotti, D.\,Donini, \emph{VoltPark -- Documento 2: Gestione del progetto} (\code{Doc2\_GestioneProgetto.tex}).
+  \item Modello UML ufficiale: \code{documenti/VoltPark\_Model.mdj} (StarUML v5, allineato a PR \#17 e PR \#21).
+  \item Schema descrittivo dei requisiti adottato a lezione: caso di studio \emph{Mechanical Lung Ventilator} (\code{foselab/abz2024\_casestudy\_MLV}).
+\end{itemize}
+
+\subsection{Panoramica del documento}
+La Sezione~\ref{sec:descrizione} presenta la metodologia di elicitazione dei requisiti, il contesto architetturale, gli attori e i vincoli generali. La Sezione~\ref{sec:usecase} descrive il modello dei casi d'uso con il diagramma UML e le schede operative. La Sezione~\ref{sec:specifica} raccoglie la specifica IEEE 830 dei requisiti funzionali, non funzionali e la matrice di tracciabilit\`a. La Sezione~\ref{sec:quality} analizza gli attributi di qualit\`a del software che guidano la progettazione.
+
+% ==============================================================================
+% SEZIONE 2 - DESCRIZIONE GENERALE ED ELICITAZIONE (IEEE 830 Sez. 2 + Cap. 9)
+% ==============================================================================
+\section{Descrizione generale ed elicitazione dei requisiti}
+\label{sec:descrizione}
+
+\subsection{Metodologia di elicitazione dei requisiti}
+I requisiti di VoltPark non derivano da un capitolato esterno rigido, ma sono stati elicitati collegialmente dal team combinando tre fonti complementari:
+\begin{enumerate}[leftmargin=1.6em, itemsep=3pt]
+  \item \textbf{Elicitazione per scenari operativi:} abbiamo definito i casi d'uso reali di un parcheggio elettrificato (arrivo con o senza prenotazione, scadenza della prenotazione dopo 30 minuti, concorrenza tra veicoli \code{ECO} e \code{FAST} su rete satura, variazione dinamica di $P_{\max}$ e $P_{\min}$, fine carica con superamento del \emph{grace period}, checkout con ricevuta e messa fuori servizio per manutenzione).
+  \item \textbf{Analisi del dominio elettrico:} il vincolo fisico delle colonnine reali impone che la potenza erogata non scenda sotto una soglia minima tecnica ($P_{\min}$, tipicamente $3{,}7\text{ kW}$ su monofase 16A) e non ecceda il limite nominale ($22{,}0\text{ kW}$); da ci\`o nascono il meccanismo di sospensione per sovraccarico e la necessit\`a di ripartizione adattiva.
+  \item \textbf{Vincoli accademici e tecnologici del corso:} obbligo di progettazione orientata agli oggetti in Java 21 su Eclipse/Maven, adozione di almeno una libreria esterna (Log4j2), persistenza embedded (H2), dashboard web Java (Vaadin 24), modellazione UML completa in StarUML v5 e assenza di cicli tra i package.
+\end{enumerate}
+
+\subsection{Prospettiva e funzioni principali del prodotto}
+VoltPark \`e progettato come sistema modulare composto da due progetti Eclipse Maven disaccoppiati:
+\begin{itemize}[leftmargin=1.5em, itemsep=3pt]
+  \item \textbf{\code{codice/VP\_core\_db/}:} racchiude l'intera logica di dominio (\code{model}, \code{state}), il motore di bilanciamento (\code{grid}), il calcolo tariffario (\code{billing}), la persistenza su H2 embedded (\code{persistence}) e la facciata applicativa \code{VoltParkFacade} (\code{service}).
+  \item \textbf{\code{codice/VP\_web/}:} ospita l'interfaccia grafica web \emph{VoltPark Control Room} (\code{web}), sviluppata con Vaadin 24 e Spring Boot, che interagisce unidirezionalmente con \code{VP\_core\_db} tramite \code{VoltParkFacade}.
+\end{itemize}
+Questa separazione garantisce che tutta la logica di business sia eseguibile e testabile automaticamente con JUnit 5 indipendentemente dal livello di presentazione web.
+
+\subsection{Caratteristiche degli utenti e degli attori}
+In accordo con il modello \code{UseCaseModel} in \code{VoltPark\_Model.mdj} (aggiornato nella PR \#21), il sistema interagisce con quattro attori esterni (Tabella~\ref{tab:attori}).
+
+\begin{table}[htbp]
+\centering
+\renewcommand{\arraystretch}{1.18}
+\begin{tabularx}{\textwidth}{@{}p{3.8cm} p{2.4cm} X@{}}
+  \toprule
+  \rowcolor{vpIce}
+  \textbf{Attore} & \textbf{Tipologia} & \textbf{Ruolo e interazione con il sistema} \\
+  \midrule
+  \textbf{Automobilista} & Primario (Umano) & Utente generico del parcheggio: prenota uno stallo, effettua il check-in con veicolo standard o elettrico ed esegue il checkout pagando la sosta. \\
+  \textbf{Automobilista EV} & Primario (Umano, specializza \emph{Automobilista}) & Conducente di veicolo elettrico: eredita le operazioni di sosta e in aggiunta configura e avvia la sessione di ricarica (\code{capacitaKwh}, \code{socIniziale}, profilo \code{ECO}/\code{FAST}). \\
+  \textbf{Amministratore} & Primario (Umano) & Gestore dell'impianto: configura i parametri della rete ($P_{\max}$, $P_{\min}$, strategia di bilanciamento), mette o toglie stalli in manutenzione e consulta lo storico delle ricevute. \\
+  \textbf{Orologio di Sistema} & Secondario (\code{<<system>>}) & Motore temporale simulato (avanzamento discreto in minuti): innesca la scadenza automatica delle prenotazioni oltre 30 minuti, l'avanzamento di energia/SoC e la rilevazione dell'overstay oltre i 15 minuti di grazia. \\
+  \bottomrule
+\end{tabularx}
+\caption{Attori esterni modellati in \code{UseCaseModel}.}
+\label{tab:attori}
+\end{table}
+
+\begin{vpNote}{Confine del sistema e componenti interni}
+Durante la revisione incrociata della PR \#21 il gruppo ha verificato che il database \textbf{H2}, essendo \emph{embedded} all'interno del modulo \code{VP\_core\_db}, fa parte integrante del sistema e non costituisce un attore esterno. Le operazioni di persistenza delle ricevute sono quindi passi interni inclusi nel flusso di checkout, mentre la consultazione dello storico \`e esposta direttamente all'\textbf{Amministratore}.
+\end{vpNote}
+
+\subsection{Vincoli generali, assunzioni e dipendenze}
+\begin{itemize}[leftmargin=1.5em, itemsep=3pt]
+  \item \textbf{Ambiente di esecuzione:} JDK 21, Eclipse IDE con plugin Maven (m2e), nessun servizio esterno da installare manualmente.
+  \item \textbf{Portabilit\`a del repository:} divieto assoluto di percorsi assoluti nel codice e nei test; connessione H2 relativa (\code{jdbc:h2:./data/voltpark\_db;AUTO\_SERVER=FALSE}) in produzione e in-memory per i test unitari.
+  \item \textbf{Dipendenze tra package:} architettura strettamente aciclica (\code{state} $\leftarrow$ \code{model} $\leftarrow$ \code{grid}/\code{billing} $\leftarrow$ \code{persistence} $\leftarrow$ \code{service} $\leftarrow$ \code{web}).
+  \item \textbf{Tempo simulato:} il sistema adotta un orologio logico controllabile (\code{orarioSimulato} e avanzamento a passi di $N$ minuti) affinch\'e scenari di scadenza prenotazione (30 min), completamento carica e overstay (15 min) siano riproducibili in tempo reale durante la demo e deterministici nei test.
+\end{itemize}
+
+% ==============================================================================
+% SEZIONE 3 - MODELLO DEI CASI D'USO
+% ==============================================================================
+\section{Modello dei Casi d'Uso}
+\label{sec:usecase}
+
+\subsection{Diagramma dei Casi d'Uso}
+La Figura~\ref{fig:use-case} riporta il diagramma completo dei casi d'uso realizzato in StarUML v5 (\code{VoltPark Use Case Diagram} in \code{VoltPark\_Model.mdj}). Il modello definisce il confine di sistema \emph{VoltPark -- Smart Parking \& EV Charging}, 4 attori e 15 casi d'uso (6 principali \code{UC1}--\code{UC6} e 9 casi d'uso inclusi o di estensione), collegati tramite 9 associazioni, 1 generalizzazione tra attori, 5 relazioni \code{<<include>>} e 6 relazioni \code{<<extend>>}.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.98\textwidth]{VoltPark_UseCaseDiagram.png}
+  \caption{Diagramma dei Casi d'Uso del sistema VoltPark (StarUML v5).}
+  \label{fig:use-case}
+\end{figure}
+
+\subsection{Specifiche dettagliate dei Casi d'Uso principali}
+Le tabelle seguenti descrivono in dettaglio i sei casi d'uso principali (\code{UC1}--\code{UC6}), evidenziandone precondizioni, flusso normale, estensioni, flussi alternativi e postcondizioni.
+
+% --- UC1 ---
+\subsubsection{UC1: Prenota Stallo}
+\begin{table}[htbp]
+\centering
+\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\textwidth}{@{}p{3.6cm} X@{}}
+  \toprule
+  \rowcolor{vpIce}
+  \textbf{Elemento} & \textbf{Specifica} \\
+  \midrule
+  \textbf{ID e Nome} & \code{UC1}: Prenota Stallo \\
+  \textbf{Attori} & Automobilista (primario), Orologio di Sistema (su estensione) \\
+  \textbf{Precondizioni} & Lo stallo selezionato (Standard o EV) si trova in stato \code{LIBERO}; la targa inserita non \`e vuota o nulla. \\
+  \textbf{Flusso Principale} & 1. L'Automobilista indica lo stallo desiderato e la targa del veicolo.\newline 2. Il sistema crea una \code{Prenotazione} con validit\`a pari a $30\text{ minuti}$ dall'orario simulato corrente.\newline 3. Lo stallo passa in stato \code{PRENOTATO} e, se EV, la colonnina associata transita in \code{PRENOTATA}. \\
+  \textbf{Flussi Alternativi / Estensioni} & \textbf{A1:} Se la targa \`e invalida o lo stallo non \`e \code{LIBERO} (es. \code{OCCUPATO} o \code{FUORI\_SERVIZIO}), il sistema rifiuta l'operazione mantenendo invariato lo stato.\newline \textbf{Ext (\emph{Scadenza Automatica Prenotazione}):} Se l'Orologio di Sistema supera i 30 minuti senza check-in, la prenotazione decade e lo stallo/colonnina torna \code{LIBERO}/\code{LIBERA}. \\
+  \textbf{Postcondizioni} & Lo stallo \`e riservato alla targa indicata fino a \code{istanteCreazione + 30 min}. \\
+  \textbf{Requisiti correlati} & \code{RF-PARK-01}, \code{RF-PARK-02}, \code{RF-PARK-03} \\
+  \bottomrule
+\end{tabularx}
+\end{table}
+
+% --- UC2 ---
+\subsubsection{UC2: Registra Ingresso (Check-in)}
+\begin{table}[htbp]
+\centering
+\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\textwidth}{@{}p{3.6cm} X@{}}
+  \toprule
+  \rowcolor{vpIce}
+  \textbf{Elemento} & \textbf{Specifica} \\
+  \midrule
+  \textbf{ID e Nome} & \code{UC2}: Registra Ingresso (Check-in) \\
+  \textbf{Attori} & Automobilista (primario) \\
+  \textbf{Precondizioni} & Esiste almeno uno stallo \code{LIBERO} compatibile con la tipologia richiesta (Standard/EV), oppure uno stallo \code{PRENOTATO} valido per la medesima targa. \\
+  \textbf{Flusso Principale} & 1. L'Automobilista fornisce la targa e indica se necessita di ricarica EV.\newline 2. \textbf{Include (\emph{Verifica Disponibilit\`a / Prenotazione}):} il sistema verifica prima l'eventuale scadenza delle prenotazioni correnti, poi individua lo stallo prenotato per quella targa o il primo stallo libero idoneo.\newline 3. Il sistema occupa lo stallo (\code{OCCUPATO}), registra la targa occupante e azzera il contatore dei minuti di sosta. \\
+  \textbf{Flussi Alternativi} & \textbf{A1:} Se uno stallo \`e \code{PRENOTATO} da una targa diversa, l'occupazione sullo stallo prenotato viene rifiutata.\newline \textbf{A2:} Se non vi sono stalli compatibili disponibili, l'ingresso viene rifiutato con errore esplicito. \\
+  \textbf{Postcondizioni} & Lo stallo assegnato \`e \code{OCCUPATO} e inizia ad accumulare il tempo di sosta. \\
+  \textbf{Requisiti correlati} & \code{RF-PARK-01}, \code{RF-PARK-04}, \code{RF-PARK-05} \\
+  \bottomrule
+\end{tabularx}
+\end{table}
+
+% --- UC3 ---
+\subsubsection{UC3: Gestisci Sessione di Ricarica EV}
+\begin{table}[htbp]
+\centering
+\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\textwidth}{@{}p{3.6cm} X@{}}
+  \toprule
+  \rowcolor{vpIce}
+  \textbf{Elemento} & \textbf{Specifica} \\
+  \midrule
+  \textbf{ID e Nome} & \code{UC3}: Gestisci Sessione di Ricarica EV \\
+  \textbf{Attori} & Automobilista EV (primario), Orologio di Sistema (su estensione) \\
+  \textbf{Precondizioni} & Il veicolo occupa uno \code{StalloEV} (\code{OCCUPATO}) la cui colonnina \`e in stato \code{LIBERA} o \code{PRENOTATA}; parametri validi ($\text{capacit\`a} > 0$, $0 \le \text{SoC}_{\text{iniziale}} < 100$). \\
+  \textbf{Flusso Principale} & 1. L'Automobilista EV inserisce capacit\`a batteria (kWh), SoC iniziale (\%) e profilo (\code{ECO} o \code{FAST}).\newline 2. La colonnina crea una \code{SessioneRicarica} (con \code{istanteAvvio} simulato), transita in \code{IN\_EROGAZIONE} e notifica gli osservatori.\newline 3. \textbf{Include (\emph{Bilancia Carico Smart Grid}):} il \code{LoadBalancer} ricalcola le allocazioni di potenza.\newline 4. All'avanzare del tempo simulato, energia e SoC crescono in proporzione alla potenza allocata fino a $\text{SoC} = 100\%$, stato in cui la colonnina passa a \code{CARICA\_COMPLETATA} ($0\text{ kW}$) e ribilancia la rete. \\
+  \textbf{Flussi Alternativi / Estensioni} & \textbf{A1:} Se i parametri batteria non sono validi o lo stallo \`e Standard / fuori servizio, l'avvio viene rifiutato.\newline \textbf{Ext (\emph{Rileva Occupazione Abusiva (Overstay)}):} Se l'Orologio di Sistema avanza oltre $15\text{ minuti}$ in stato \code{CARICA\_COMPLETATA} senza checkout, la colonnina passa a \code{OCCUPAZIONE\_ABUSIVA} accumulando minuti di penale. \\
+  \textbf{Postcondizioni} & Sessione attiva (in erogazione o sospesa) oppure completata / in overstay in attesa di checkout. \\
+  \textbf{Requisiti correlati} & \code{RF-EV-01}--\code{RF-EV-05}, \code{RF-GRID-01}--\code{RF-GRID-04} \\
+  \bottomrule
+\end{tabularx}
+\end{table}
+
+% --- UC4 ---
+\subsubsection{UC4: Effettua Checkout e Pagamento}
+\begin{table}[htbp]
+\centering
+\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\textwidth}{@{}p{3.6cm} X@{}}
+  \toprule
+  \rowcolor{vpIce}
+  \textbf{Elemento} & \textbf{Specifica} \\
+  \midrule
+  \textbf{ID e Nome} & \code{UC4}: Effettua Checkout e Pagamento \\
+  \textbf{Attori} & Automobilista (primario) \\
+  \textbf{Precondizioni} & Lo stallo indicato \`e in stato \code{OCCUPATO}. \\
+  \textbf{Flusso Principale} & 1. L'Automobilista richiede l'uscita dallo stallo.\newline 2. \textbf{Include (\emph{Calcola Tariffa e Ricevuta}):} il sistema calcola costo di sosta, costo energia kWh (se EV) ed eventuale penale overstay generando la \code{RicevutaPagamento}.\newline 3. Il sistema salva internamente la ricevuta su H2 tramite \code{RicevutaRepository}.\newline 4. Lo stallo viene liberato (\code{LIBERO}) e l'eventuale colonnina chiude la sessione (\code{LIBERA}, $0\text{ kW}$).\newline 5. \textbf{Include (\emph{Bilancia Carico Smart Grid}):} se la colonnina era attiva o sospesa, il \code{LoadBalancer} rialloca la potenza liberata alle altre colonnine. \\
+  \textbf{Estensioni} & \textbf{Ext (\emph{Applica Penale Overstay}) su \emph{Calcola Tariffa e Ricevuta}:} se \code{minutiOverstay > 0}, viene aggiunta la quota $\text{minutiOverstay} \times 0{,}20\text{ \euro/min}$. \\
+  \textbf{Postcondizioni} & Stallo e colonnina liberi, ricevuta emessa e persistita su database embedded H2. \\
+  \textbf{Requisiti correlati} & \code{RF-BILL-01}--\code{RF-BILL-03}, \code{RF-PERS-02}, \code{RF-GRID-04} \\
+  \bottomrule
+\end{tabularx}
+\end{table}
+
+% --- UC5 ---
+\subsubsection{UC5: Configura Smart Grid ($P_{\max}$, $P_{\min}$, Strategia)}
+\begin{table}[htbp]
+\centering
+\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\textwidth}{@{}p{3.6cm} X@{}}
+  \toprule
+  \rowcolor{vpIce}
+  \textbf{Elemento} & \textbf{Specifica} \\
+  \midrule
+  \textbf{ID e Nome} & \code{UC5}: Configura Smart Grid ($P_{\max}$, $P_{\min}$, Strategia) \\
+  \textbf{Attori} & Amministratore (primario) \\
+  \textbf{Precondizioni} & $P_{\min} \in [1{,}5;\,11{,}0]\text{ kW}$, $P_{\max} \ge P_{\min}$, strategia di bilanciamento non nulla (\code{EQUAL\_SPLIT}, \code{PRIORITY\_TIER} o \code{FCFS}). \\
+  \textbf{Flusso Principale} & 1. L'Amministratore aggiorna a runtime uno o pi\`u parametri di rete ($P_{\max}$, $P_{\min}$, strategia).\newline 2. Il \code{LoadBalancer} valida i vincoli incrociati.\newline 3. \textbf{Include (\emph{Bilancia Carico Smart Grid}):} le nuove regole vengono applicate immediatamente a tutte le colonnine richiedenti. \\
+  \textbf{Flussi Alternativi / Estensioni} & \textbf{A1:} Parametri fuori intervallo o incoerenti ($P_{\max} < P_{\min}$) causano il rifiuto con \code{IllegalArgumentException} preservando la configurazione precedente.\newline \textbf{Ext (\emph{Sospendi per Sovraccarico}) su \emph{Bilancia Carico Smart Grid}:} se la quota calcolata per una colonnina \`e inferiore a $P_{\min}$, la colonnina transita in \code{SOSPESA\_PER\_SOVRACCARICO} ($0{,}0\text{ kW}$), riattivandosi automaticamente quando torna potenza disponibile $\ge P_{\min}$. \\
+  \textbf{Postcondizioni} & Nuova configurazione di rete attiva con invarianti elettriche rispettate. \\
+  \textbf{Requisiti correlati} & \code{RF-GRID-02}--\code{RF-GRID-06}, \code{RF-WEB-02} \\
+  \bottomrule
+\end{tabularx}
+\end{table}
+
+% --- UC6 ---
+\subsubsection{UC6: Gestisci Manutenzione e Monitoraggio}
+\begin{table}[htbp]
+\centering
+\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\textwidth}{@{}p{3.6cm} X@{}}
+  \toprule
+  \rowcolor{vpIce}
+  \textbf{Elemento} & \textbf{Specifica} \\
+  \midrule
+  \textbf{ID e Nome} & \code{UC6}: Gestisci Manutenzione e Monitoraggio \\
+  \textbf{Attori} & Amministratore (primario) \\
+  \textbf{Precondizioni} & Accesso alla Control Room; per la messa fuori servizio lo stallo non deve trovarsi in stato \code{OCCUPATO}. \\
+  \textbf{Flusso Principale} & L'Amministratore monitora lo stato complessivo di stalli, colonnine e potenza istantanea della rete ed esegue operazioni di gestione tramite le due estensioni dedicate. \\
+  \textbf{Estensioni} & \textbf{Ext (\emph{Imposta Stallo Fuori Servizio / Ripristina}):} pone uno stallo libero o prenotato in \code{FUORI\_SERVIZIO} (annullando eventuali prenotazioni e sincronizzando la colonnina) oppure lo ripristina a \code{LIBERO}.\newline \textbf{Ext (\emph{Consulta Storico Ricevute}):} interroga il repository H2 per visualizzare tutte le ricevute emesse o filtrarle per targa. \\
+  \textbf{Postcondizioni} & Stato manutentivo aggiornato oppure elenco storico delle ricevute restituito all'Amministratore. \\
+  \textbf{Requisiti correlati} & \code{RF-PARK-06}, \code{RF-PERS-03}, \code{RF-WEB-01}, \code{RF-WEB-04} \\
+  \bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Riepilogo dei casi d'uso inclusi ed estesi}
+La Tabella~\ref{tab:uc-secondari} riepiloga i 9 casi d'uso di supporto modellati nel diagramma per completare la tracciabilit\`a tra \code{UC1}--\code{UC6} e i requisiti.
+
+\begin{table}[htbp]
+\centering
+\renewcommand{\arraystretch}{1.18}
+\begin{tabularx}{\textwidth}{@{}p{4.3cm} p{2.3cm} p{3.2cm} X@{}}
+  \toprule
+  \rowcolor{vpIce}
+  \textbf{Caso d'uso secondario} & \textbf{Relazione} & \textbf{UC Base} & \textbf{Condizione / Funzione svolta} \\
+  \midrule
+  Verifica Disponibilit\`a / Prenotazione & \code{<<include>>} & \code{UC2} & Controlla prenotazioni scadute e seleziona stallo valido per la targa. \\
+  Bilancia Carico Smart Grid & \code{<<include>>} & \code{UC3}, \code{UC4}, \code{UC5} & Applica la strategia attiva garantendo $\sum P_i \le P_{\max}$ e $P_i \ge P_{\min}$. \\
+  Calcola Tariffa e Ricevuta & \code{<<include>>} & \code{UC4} & Integra quota sosta, quota energia kWh ed eventuale overstay. \\
+  Scadenza Automatica Prenotazione & \code{<<extend>>} & \code{UC1} & Attivato da \emph{Orologio di Sistema} se $t > \text{istanteScadenza}$ ($30\text{ min}$). \\
+  Rileva Occupazione Abusiva (Overstay) & \code{<<extend>>} & \code{UC3} & Attivato da \emph{Orologio di Sistema} se \code{minutiPostCarica} $> 15$. \\
+  Sospendi per Sovraccarico & \code{<<extend>>} & \emph{Bilancia Carico} & Attivato se la potenza assegnabile alla colonnina scende sotto $P_{\min}$. \\
+  Applica Penale Overstay & \code{<<extend>>} & \emph{Calcola Tariffa} & Attivato se \code{minutiOverstay} $> 0$ ($0{,}20\text{ \euro/min}$). \\
+  Imposta Stallo Fuori Servizio / Ripristina & \code{<<extend>>} & \code{UC6} & Su richiesta dell'Amministratore per manutenzione hardware. \\
+  Consulta Storico Ricevute & \code{<<extend>>} & \code{UC6} & Associato anche ad \emph{Amministratore}; legge lo storico dal DB H2. \\
+  \bottomrule
+\end{tabularx}
+\caption{Casi d'uso inclusi ed estesi in \code{VoltPark\_Model.mdj}.}
+\label{tab:uc-secondari}
+\end{table}
+
+% ==============================================================================
+% SEZIONE 4 - SPECIFICA DEI REQUISITI IEEE 830 (Sez. 3)
+% ==============================================================================
+\section{Specifica dei Requisiti (Standard IEEE 830)}
+\label{sec:specifica}
+
+Ogni requisito \`e identificato univocamente da un codice gerarchico (\code{RF-<AREA>-NN} per i requisiti funzionali, \code{RNF-NN} per i requisiti non funzionali) accompagnato da priorit\`a (\prio{vpNavy}{Essenziale}, \prio{vpTeal}{Desiderabile}, \prio{vpGray}{Opzionale}), descrizione puntuale e criterio di verifica oggettivo.
+
+\subsection{Requisiti Funzionali}
+
+\subsubsection{Area Parcheggio e Prenotazioni (\code{RF-PARK})}
+\begin{table}[htbp]
+\centering
+\renewcommand{\arraystretch}{1.18}
+\begin{tabularx}{\textwidth}{@{}p{2.3cm} p{2.0cm} X X@{}}
+  \toprule
+  \rowcolor{vpIce}
+  \textbf{ID} & \textbf{Priorit\`a} & \textbf{Descrizione del requisito} & \textbf{Criterio di verifica} \\
+  \midrule
+  \code{RF-PARK-01} & \prio{vpNavy}{Essenziale} & Il sistema deve gestire un parco predefinito di 10 stalli: 4 \code{StalloStandard} (\code{STD-01..STD-04}, tariffa $1{,}50\text{ \euro/h}$) e 6 \code{StalloEV} (\code{EV-01..EV-06}, tariffa $2{,}00\text{ \euro/h}$), ciascuno abbinato a una \code{Colonnina} da $P_{\text{nom}} = 22{,}0\text{ kW}$. & Verifica della lista iniziale in \code{VoltParkFacade} (4 standard + 6 EV) e dei valori restituiti da \code{getTariffaOrariaSosta()}. \\
+  \code{RF-PARK-02} & \prio{vpNavy}{Essenziale} & Il sistema deve permettere la prenotazione di uno stallo in stato \code{LIBERO} specificando una targa non vuota, creando una \code{Prenotazione} valida per $30\text{ minuti}$ e portando lo stallo in \code{PRENOTATO} (e l'eventuale colonnina in \code{PRENOTATA}). & Test unitari su \code{Stallo}, \code{StalloEV} e \code{VoltParkFacade}: verifica scadenza a $+30\text{ min}$ e rifiuto su stallo non libero o targa nulla/vuota. \\
+  \code{RF-PARK-03} & \prio{vpNavy}{Essenziale} & All'avanzare del tempo simulato oltre \code{istanteScadenza}, la prenotazione scaduta deve decadere automaticamente riportando lo stallo a \code{LIBERO} e la colonnina eventualmente associata a \code{LIBERA}. & Verifica tramite \code{verificaEScadutaPrenotazione(adesso)} che per $t > t_{\text{scad}}$ stato e colonnina tornino liberi. \\
+  \code{RF-PARK-04} & \prio{vpNavy}{Essenziale} & In fase di ingresso, il sistema deve assegnare lo stallo \code{PRENOTATO} corrispondente alla targa oppure il primo stallo \code{LIBERO} compatibile (\code{EV} o standard), rifiutando l'occupazione di uno stallo prenotato da una targa diversa. & Verifica che \code{occupa(targa)} accetti match case-insensitive con la targa prenotante e lanci \code{IllegalStateException} per targa diversa. \\
+  \code{RF-PARK-05} & \prio{vpNavy}{Essenziale} & Mentre uno stallo \`e in stato \code{OCCUPATO}, ogni avanzamento di $m > 0$ minuti simulati deve incrementare di $m$ i minuti di sosta accumulati nello stallo. & Verifica di \code{getMinutiSostaAccumulati()} dopo chiamate successive ad \code{avanzaTempoSosta(m)}. \\
+  \code{RF-PARK-06} & \prio{vpTeal}{Desiderabile} & L'Amministratore deve poter porre uno stallo non \code{OCCUPATO} in stato \code{FUORI\_SERVIZIO} (annullando eventuale prenotazione e portando la colonnina in \code{FUORI\_SERVIZIO}) e successivamente ripristinarlo a \code{LIBERO}. & Test di transizione \code{mettiFuoriServizio()} e \code{rimettiInServizio()} su \code{StalloStandard} e \code{StalloEV} con sincronizzazione colonnina. \\
+  \bottomrule
+\end{tabularx}
+\caption{Requisiti funzionali dell'area Parcheggio e Prenotazioni.}
+\label{tab:rf-park}
+\end{table}
+
+\subsubsection{Area Sessioni EV e Ciclo di Vita Colonnina (\code{RF-EV})}
+\begin{table}[htbp]
+\centering
+\renewcommand{\arraystretch}{1.18}
+\begin{tabularx}{\textwidth}{@{}p{2.3cm} p{2.0cm} X X@{}}
+  \toprule
+  \rowcolor{vpIce}
+  \textbf{ID} & \textbf{Priorit\`a} & \textbf{Descrizione del requisito} & \textbf{Criterio di verifica} \\
+  \midrule
+  \code{RF-EV-01} & \prio{vpNavy}{Essenziale} & Su uno \code{StalloEV} occupato con colonnina \code{LIBERA} o \code{PRENOTATA}, il sistema deve avviare una \code{SessioneRicarica} validando \code{capacitaBatteriaKwh > 0}, $0 \le \text{socIniziale} < 100$, profilo (\code{ECO}/\code{FAST}) e \code{istanteAvvio}, portando la colonnina in \code{IN\_EROGAZIONE} e notificando i \code{GridEventListener}. & Verifica creazione \code{SessioneRicarica}, lancio \code{IllegalArgumentException} su parametri non validi e innesco dell'Observer \code{LoadBalancer}. \\
+  \code{RF-EV-02} & \prio{vpNavy}{Essenziale} & Durante lo stato \code{IN\_EROGAZIONE}, l'avanzamento di $m$ minuti deve erogare $\Delta E = P_{\text{allocata}} \cdot \frac{m}{60}$ kWh limitati all'energia mancante per il $100\%$, aggiornando \code{kwhTotaliErogati} e \code{socPercentuale}. & Verifica matematica dell'incremento energetico e saturazione di SoC al $100{,}0\%$ senza superamenti. \\
+  \code{RF-EV-03} & \prio{vpNavy}{Essenziale} & Al raggiungimento di $\text{SoC} = 100{,}0\%$, la colonnina deve azzerare la potenza allocata ($0{,}0\text{ kW}$), transitare in \code{CARICA\_COMPLETATA} e notificare la rete affinch\'e la potenza liberata venga riallocata. & Test integrato \code{Colonnina} + \code{LoadBalancer}: al $100\%$ la potenza scende a $0\text{ kW}$ e eventuali colonnine sospese ripartono. \\
+  \code{RF-EV-04} & \prio{vpNavy}{Essenziale} & In stato \code{CARICA\_COMPLETATA}, il sistema deve concedere un \emph{grace period} di $15\text{ minuti}$ (\code{MINUTI\_GRAZIA\_DEFAULT}); superata tale soglia senza checkout, la colonnina deve transitare in \code{OCCUPAZIONE\_ABUSIVA} contabilizzando i minuti eccedenti in \code{minutiOverstay}. & Test su \code{StatoCaricaCompletata} e \code{StatoOccupazioneAbusiva}: $0$ overstay fino a $15\text{ min}$, incremento esatto per $t > 15\text{ min}$. \\
+  \code{RF-EV-05} & \prio{vpNavy}{Essenziale} & Le transizioni illegali di stato della colonnina (es. avvio ricarica da \code{FUORI\_SERVIZIO} o prenotazione da \code{IN\_EROGAZIONE}) devono essere bloccate tramite polimorfismo dello State Pattern (\code{StatoColonnina}) lanciando \code{IllegalStateException}. & Verifica assenza di rami condizionali monolitici e test delle eccezioni per tutti i 7 stati concreti. \\
+  \bottomrule
+\end{tabularx}
+\caption{Requisiti funzionali dell'area Sessioni EV.}
+\label{tab:rf-ev}
+\end{table}
+
+\subsubsection{Area Smart Grid Load Balancing (\code{RF-GRID})}
+\begin{table}[htbp]
+\centering
+\renewcommand{\arraystretch}{1.18}
+\begin{tabularx}{\textwidth}{@{}p{2.3cm} p{2.0cm} X X@{}}
+  \toprule
+  \rowcolor{vpIce}
+  \textbf{ID} & \textbf{Priorit\`a} & \textbf{Descrizione del requisito} & \textbf{Criterio di verifica} \\
+  \midrule
+  \code{RF-GRID-01} & \prio{vpNavy}{Essenziale} & Il \code{LoadBalancer} deve registrarsi come \code{GridEventListener} delle colonnine EV e rieseguire automaticamente il bilanciamento a ogni evento di avvio, completamento, chiusura sessione o messa in manutenzione. & Verifica che ogni evento sulla colonnina invochi \code{onGridStateChanged(...)} aggiornando le potenze allocate. \\
+  \code{RF-GRID-02} & \prio{vpNavy}{Essenziale} & Il motore di rete deve garantire sempre le invarianti $\sum_i P_i \le P_{\max}$ (default $60{,}0\text{ kW}$) e $P_i \in \{0{,}0\} \cup [P_{\min},\, 22{,}0]\text{ kW}$, impedendo erogazioni sub-soglia. & Asserzioni parametriche nei test JUnit di \code{LoadBalancer} e di tutte le strategie in condizioni di sovraccarico. \\
+  \code{RF-GRID-03} & \prio{vpNavy}{Essenziale} & La soglia minima tecnica $P_{\min}$ (default $3{,}7\text{ kW}$) deve essere configurabile a runtime nell'intervallo $[1{,}5;\,11{,}0]\text{ kW}$ mantenendo il vincolo $P_{\min} \le P_{\max}$; valori fuori range o \code{NaN}/infiniti devono essere rifiutati. & Test parametrici con valori limite ($1{,}49$, $1{,}5$, $11{,}0$, $11{,}01$, $P_{\max} < P_{\min}$, \code{NaN}). \\
+  \code{RF-GRID-04} & \prio{vpNavy}{Essenziale} & Quando la quota calcolata per una colonnina richiedente \`e inferiore a $P_{\min}$, la colonnina deve transitare in \code{SOSPESA\_PER\_SOVRACCARICO} ($0{,}0\text{ kW}$) e riprendere automaticamente l'erogazione (\code{IN\_EROGAZIONE}) appena un successivo ribilanciamento assegna potenza $\ge P_{\min}$. & Verifica automatica di sospensione e ripresa al variare di $P_{\max}$, $P_{\min}$, strategia o uscita di altri veicoli. \\
+  \code{RF-GRID-05} & \prio{vpNavy}{Essenziale} & Il \code{LoadBalancer} deve supportare il cambio a runtime tra tre strategie stateless conformi a \code{LoadBalancingStrategy}: \code{EQUAL\_SPLIT} (ripartizione equa con \emph{shedding} $K = \lfloor P_{\max}/P_{\min} \rfloor$), \code{PRIORITY\_TIER} (priorit\`a ai veicoli \code{FAST}, residuo agli \code{ECO}) e \code{FCFS} (ordine cronologico di \code{istanteAvvio} con tie-break su \code{idColonnina}). & Suite dedicata per ciascuna delle 3 strategie e test di switching dinamico a caldo. \\
+  \code{RF-GRID-06} & \prio{vpTeal}{Desiderabile} & Il \code{LoadBalancer} deve esporre in sola lettura le metriche di telemetria istantanea: potenza totale allocata, potenza residua disponibile, numero di colonnine in erogazione e numero di colonnine sospese. & Verifica dei getter e dei contatori aggregati tramite Stream API in \code{LoadBalancerTest}. \\
+  \bottomrule
+\end{tabularx}
+\caption{Requisiti funzionali dell'area Smart Grid Load Balancing.}
+\label{tab:rf-grid}
+\end{table}
+
+\subsubsection{Area Tariffazione, Persistenza H2 e Interfaccia Web (\code{RF-BILL}, \code{RF-PERS}, \code{RF-WEB}, \code{RF-OPT})}
+\begin{table}[htbp]
+\centering
+\renewcommand{\arraystretch}{1.18}
+\begin{tabularx}{\textwidth}{@{}p{2.3cm} p{2.0cm} X X@{}}
+  \toprule
+  \rowcolor{vpIce}
+  \textbf{ID} & \textbf{Priorit\`a} & \textbf{Descrizione del requisito} & \textbf{Criterio di verifica} \\
+  \midrule
+  \code{RF-BILL-01} & \prio{vpNavy}{Essenziale} & Al checkout di uno stallo occupato, la \code{PricingStrategy} attiva (\code{StandardPricingStrategy}) deve calcolare il totale combinando costo di sosta ($\frac{\text{minutiSosta}}{60} \cdot c_{\text{ora}}$), costo energia ($\text{kWh} \cdot c_{\text{kWh}}$, dove $c_{\text{kWh}} = 0{,}45\text{ \euro}$ per \code{ECO} e $0{,}65\text{ \euro}$ per \code{FAST}) e penale overstay ($\text{minutiOverstay} \cdot 0{,}20\text{ \euro}$). & Test unitari su sosta standard, ricarica \code{ECO}/\code{FAST} senza overstay e ricarica con overstay. \\
+  \code{RF-BILL-02} & \prio{vpNavy}{Essenziale} & Il calcolo tariffario deve produrre un record immutabile \code{RicevutaPagamento} contenente identificativo ricevuta, codice stallo, targa, istante di emissione, minuti sosta, kWh erogati, profilo di ricarica, minuti overstay e dettaglio dei singoli importi fino all'importo totale. & Verifica di completezza dei 12 campi del record \code{RicevutaPagamento} al momento del checkout. \\
+  \code{RF-BILL-03} & \prio{vpNavy}{Essenziale} & Contestualmente al checkout, stallo e colonnina devono essere riportati allo stato libero azzerando i contatori di sessione e notificando il \code{LoadBalancer} in caso di colonnina EV. & Verifica post-checkout in \code{VoltParkFacade}: stallo \code{LIBERO} e riallocazione della rete. \\
+  \code{RF-PERS-01} & \prio{vpNavy}{Essenziale} & Il modulo \code{persistence} deve inizializzare automaticamente lo schema relazionale H2 embedded (\code{CREATE TABLE IF NOT EXISTS}) supportando sia il percorso relativo di produzione (\code{jdbc:h2:./data/voltpark\_db}) sia un URL in-memory per i test isolati. & Verifica avvio di \code{H2RicevutaRepository} su DB pulito e su DB in-memory senza configurazione manuale. \\
+  \code{RF-PERS-02} & \prio{vpNavy}{Essenziale} & \code{H2RicevutaRepository} (implementazione di \code{RicevutaRepository}) deve salvare in modo sicuro tramite \code{PreparedStatement} ogni \code{RicevutaPagamento} emessa al checkout. & Test di persistenza round-trip salvataggio/rilettura su H2 in-memory. \\
+  \code{RF-PERS-03} & \prio{vpNavy}{Essenziale} & \code{RicevutaRepository} deve consentire la ricerca per identificativo (\code{Optional<RicevutaPagamento>}), per targa e l'elenco completo ordinato per istante di emissione decrescente. & Test delle query \code{trovaPerId}, \code{trovaPerTarga} e \code{trovaTutte} con verifica dell'ordinamento. \\
+  \code{RF-WEB-01} & \prio{vpNavy}{Essenziale} & La dashboard Vaadin 24 (\emph{VoltPark Control Room}) deve visualizzare in tempo reale lo stato dei 10 stalli, targa, stato colonnina, profilo, potenza allocata (kW), SoC\% e minuti di sosta/overstay, oltre alla barra di carico rispetto a $P_{\max}$ e all'orario simulato. & Verifica manuale in esecuzione su \code{localhost:8080} al variare dello stato del simulatore. \\
+  \code{RF-WEB-02} & \prio{vpNavy}{Essenziale} & La dashboard deve consentire all'Amministratore di modificare a caldo $P_{\max}$, $P_{\min}$ (in $[1{,}5;\,11{,}0]\text{ kW}$), la strategia di bilanciamento e di avanzare il tempo simulato ($+5$, $+15$, $+30\text{ min}$) gestendo eventuali errori di validazione con notifiche chiare. & Verifica interattiva dalla UI con aggiornamento immediato della griglia e dell'indicatore di potenza. \\
+  \code{RF-WEB-03} & \prio{vpNavy}{Essenziale} & La dashboard deve offrire comandi rapidi per prenotazione stallo, check-in, avvio ricarica EV, manutenzione e checkout con finestra modale (\code{Dialog}) di riepilogo della \code{RicevutaPagamento}. & Verifica end-to-end dell'intero flusso da UI fino alla chiusura della sessione e al dialog di ricevuta. \\
+  \code{RF-WEB-04} & \prio{vpTeal}{Desiderabile} & La dashboard deve includere una vista tabellare dello storico delle ricevute caricate dal database H2 tramite \code{VoltParkFacade.getStoricoRicevute()}. & Verifica che una ricevuta emessa al checkout compaia immediatamente nello storico e persista al riavvio. \\
+  \code{RF-OPT-01} & \prio{vpGray}{Opzionale} & \emph{(Bassa priorit\`a -- fuori perimetro v1.0.0)} Schermate di login separate per profili Automobilista e Amministratore. & Non previsto per l'accettazione della v1.0.0; valutabile come estensione futura. \\
+  \bottomrule
+\end{tabularx}
+\caption{Requisiti funzionali di Tariffazione, Persistenza H2, Web UI e requisiti opzionali.}
+\label{tab:rf-other}
+\end{table}
+
+\subsection{Requisiti Non Funzionali}
+La Tabella~\ref{tab:rnf} specifica i vincoli qualitativi, architetturali e di processo che il sistema deve rispettare.
+
+\begin{table}[htbp]
+\centering
+\renewcommand{\arraystretch}{1.18}
+\begin{tabularx}{\textwidth}{@{}p{2.0cm} p{3.0cm} X X@{}}
+  \toprule
+  \rowcolor{vpIce}
+  \textbf{ID} & \textbf{Categoria} & \textbf{Specifica del requisito} & \textbf{Verifica} \\
+  \midrule
+  \code{RNF-01} & Affidabilit\`a e determinismo & I calcoli di carico devono evitare errori di arrotondamento floating-point mediante tolleranza $\varepsilon = 10^{-9}$ e garantire ordinamento deterministico (\code{istanteAvvio}, poi \code{idColonnina}). & Test parametrici ai valori di frontiera (\code{Pmax = 25.7 kW}, \code{Pmin = 3.7 kW}). \\
+  \code{RNF-02} & Architettura DAG aciclica & I sette package devono mantenere dipendenze strettamente unidirezionali con zero cicli; \code{persistence} non deve dipendere da \code{grid} o \code{service}. & Analisi statica delle dipendenze con JDepend / Stan4J (0 cicli). \\
+  \code{RNF-03} & Qualit\`a codice Java 21 & Uso rigoroso di \emph{information hiding} (\code{private}/\code{protected}), interfacce/classi astratte, polimorfismo (\code{@Override}) e costrutti moderni (Record, Stream API, \code{Optional}). & Revisione incrociata su PR e analisi statica con SonarLint / PMD (0 bug blocker/critical). \\
+  \code{RNF-04} & Portabilit\`a & Nessun file sorgente, di test o di configurazione deve contenere percorsi assoluti del file system locale; nessun servizio esterno richiesto oltre a JVM 21 / Maven. & Ispezione del codice ed esecuzione sui computer di tutti i membri del team. \\
+  \code{RNF-05} & Osservabilit\`a & Gli eventi significativi di dominio (transizioni di stato, ribilanciamenti, errori di persistenza) devono essere tracciati tramite Apache Log4j2 (\code{log4j2.xml}). & Presenza di log coerenti su console e \code{logs/voltpark.log} durante test e demo. \\
+  \code{RNF-06} & Testabilit\`a e copertura & La logica di dominio e persistenza in \code{VP\_core\_db} deve essere coperta da test JUnit 5 in \code{src/test/java} con copertura $\ge 80\%$ (Instruction/Branch Coverage). & Esecuzione di \code{mvn test} e verifica del report JaCoCo / EclEmma. \\
+  \code{RNF-07} & Compatibilit\`a Eclipse & Entrambi i progetti sotto \code{codice/} devono mantenere tracciati su Git \code{.project}, \code{.classpath} e \code{pom.xml} per l'importazione diretta in Eclipse. & Checkout pulito del repository e importazione in Eclipse senza errori di build. \\
+  \bottomrule
+\end{tabularx}
+\caption{Requisiti Non Funzionali del sistema VoltPark.}
+\label{tab:rnf}
+\end{table}
+
+\subsection{Matrice di tracciabilit\`a}
+La Tabella~\ref{tab:traceability} collega ogni requisito ai casi d'uso, ai package/classi progettate in \code{VoltPark\_Model.mdj} e ai relativi moduli di test.
+
+\begin{table}[htbp]
+\centering
+\renewcommand{\arraystretch}{1.18}
+\begin{tabularx}{\textwidth}{@{}p{2.9cm} p{2.5cm} p{4.2cm} X@{}}
+  \toprule
+  \rowcolor{vpIce}
+  \textbf{Requisiti} & \textbf{Casi d'Uso} & \textbf{Package / Classi principali} & \textbf{Verifica e Test} \\
+  \midrule
+  \code{RF-PARK-01..06} & \code{UC1}, \code{UC2}, \code{UC6} & \code{model} (\code{Stallo}, \code{StalloStandard}, \code{StalloEV}, \code{Prenotazione}, \code{StatoStallo}), \code{service.VoltParkFacade} & \code{StalloTest}, \code{StalloStandardTest}, \code{StalloEVTest}, \code{PrenotazioneTest} \\
+  \code{RF-EV-01..05} & \code{UC3} & \code{model} (\code{Colonnina}, \code{SessioneRicarica}, \code{ProfiloRicarica}), \code{state} (\code{StatoColonnina}, 7 stati) & Test di ciclo vita su \code{Colonnina} e transizioni di stato (\code{state}) \\
+  \code{RF-GRID-01..06}, \code{RNF-01} & \code{UC3}, \code{UC4}, \code{UC5} & \code{grid} (\code{LoadBalancer}, \code{LoadBalancingStrategy}, 3 strategie), \code{model.GridEventListener} & \code{LoadBalancerTest}, \code{EqualSplitStrategyTest}, \code{PriorityTierStrategyTest}, \code{FCFSStrategyTest} \\
+  \code{RF-BILL-01..03} & \code{UC4} & \code{billing} (\code{PricingStrategy}, \code{StandardPricingStrategy}, \code{RicevutaPagamento}) & Test di calcolo tariffario e checkout su \code{billing} e \code{service} \\
+  \code{RF-PERS-01..03}, \code{RNF-04} & \code{UC4}, \code{UC6} & \code{persistence} (\code{RicevutaRepository}, \code{H2RicevutaRepository}) & Test JUnit 5 su H2 in-memory (\code{persistence}) \\
+  \code{RF-WEB-01..04} & \code{UC1}--\code{UC6} & \code{web} (\code{VoltParkWebApplication}, \code{MainView}), \code{service.VoltParkFacade} & Verifica interattiva end-to-end su browser (\code{localhost:8080}) \\
+  \code{RNF-02..07} & Trasversali & Tutti i 7 package (\code{VP\_core\_db} e \code{VP\_web}), \code{log4j2.xml}, \code{pom.xml} & SonarLint, PMD, JDepend/Stan4J, JaCoCo $\ge 80\%$, import Eclipse \\
+  \bottomrule
+\end{tabularx}
+\caption{Matrice di tracciabilit\`a tra Requisiti, Casi d'Uso, Moduli e Test.}
+\label{tab:traceability}
+\end{table}
+
+% ==============================================================================
+% SEZIONE 5 - QUALITA' DEL SOFTWARE (Capitolo 6)
+% ==============================================================================
+\section{Qualit\`a del Software}
+\label{sec:quality}
+
+In coerenza con il capitolo 6 del programma del corso e con la Sezione~9 del \emph{Project Plan}, il progetto VoltPark non persegue una lista generica di propriet\`a astratte, ma assume cinque attributi di qualit\`a prioritari che guidano direttamente le decisioni architetturali e di verifica:
+
+\begin{enumerate}[leftmargin=1.6em, itemsep=5pt]
+  \item \textbf{Affidabilit\`a (\emph{Reliability}):} in un sistema di gestione energetica il guasto pi\`u grave \`e il superamento del tetto massimo di rete $P_{\max}$ o l'erogazione instabile sotto $P_{\min}$. Per questo motivo i vincoli elettrici sono incapsulati al centro del \code{LoadBalancer} e delle strategie stateless, supportati dalla tolleranza numerica $\varepsilon = 10^{-9}$, dalla separazione delle transizioni nello State Pattern e dal ripristino consistente tra \code{StalloEV} e \code{Colonnina}.
+  \item \textbf{Manutenibilit\`a (\emph{Maintainability}):} l'aggiunta di una nuova strategia di bilanciamento o di una nuova politica tariffaria non deve richiedere modifiche ai moduli esistenti. L'uso combinato dei pattern \emph{Strategy} (\code{LoadBalancingStrategy}, \code{PricingStrategy}), \emph{State} (\code{StatoColonnina} disaccoppiato da \code{model} tramite \code{ColonninaContext}) e \emph{Observer} (\code{GridEventListener}), unito all'assenza totale di cicli tra i package (DAG), minimizza l'accoppiamento e facilita i refactoring futuri.
+  \item \textbf{Testabilit\`a (\emph{Testability}):} per garantire test rapidi e deterministici senza dipendere dal server web o dal tempo reale di sistema, l'intera logica di dominio risiede in \code{VP\_core\_db} dietro interfacce sostituibili (\code{RicevutaRepository}, \code{ColonninaContext}) e accetta un \code{orarioSimulato} esplicito (introdotto con \code{SessioneRicarica} nella PR \#15). Ci\`o permette alla suite JUnit 5 di eseguire oltre il 95\% delle righe dei package core in pochi secondi su H2 in-memory.
+  \item \textbf{Usabilit\`a (\emph{Usability}):} poich\'e VoltPark viene presentato come simulatore interattivo durante la demo, la UI in \code{VP\_web} adotta il modello a singola schermata (\emph{VoltPark Control Room}) con barra di carico in tempo reale, tabella unica dei 10 stalli, pulsanti rapidi di avanzamento temporale ($+5$/$+15$/$+30\text{ min}$) e notifiche immediate sugli errori di input, evitando navigazioni frammentate tra pagine ridondanti.
+  \item \textbf{Portabilit\`a (\emph{Portability}):} il sistema deve compilare ed essere eseguito senza configurazioni preliminari su qualsiasi postazione dotata di Eclipse, Maven e JDK 21 (inclusi i PC dei docenti). L'adozione del database embedded H2 con URL relativi e l'assenza di path locali assoluti assicurano riproducibilit\`a immediata tramite un semplice import Maven.
+\end{enumerate}
+
+\begin{table}[htbp]
+\centering
+\renewcommand{\arraystretch}{1.2}
+\begin{tabularx}{\textwidth}{@{}p{2.9cm} X X@{}}
+  \toprule
+  \rowcolor{vpIce}
+  \textbf{Attributo di qualit\`a} & \textbf{Traduzione progettuale in VoltPark} & \textbf{Strumento e criterio di accettazione} \\
+  \midrule
+  \textbf{Affidabilit\`a} & Invarianti di potenza $\sum P_i \le P_{\max}$ e $P_i \ge P_{\min}$, validazione input, transazioni JDBC con \code{PreparedStatement}. & Test JUnit 5 ai casi limite (100\% verdi prima del merge su \code{master}). \\
+  \textbf{Manutenibilit\`a} & DAG aciclica su 7 package, State/Strategy/Observer, \emph{information hiding} e basso accoppiamento. & JDepend / Stan4J (0 cicli), SonarLint \& PMD (0 issue blocker/critical), PR con code review. \\
+  \textbf{Testabilit\`a} & Separazione \code{VP\_core\_db} / \code{VP\_web}, tempo simulato, interfacce \code{ColonninaContext} e \code{RicevutaRepository}. & JUnit 5 + JaCoCo/EclEmma ($\ge 80\%$ Instruction/Branch Coverage sui package core). \\
+  \textbf{Usabilit\`a} & Dashboard unica Vaadin 24 (\emph{Control Room}) con feedback visivo immediato e modale ricevuta. & Verifica manuale degli scenari d'uso su \code{localhost:8080} su tutti i PC del gruppo. \\
+  \textbf{Portabilit\`a} & Database H2 embedded con path relativo, dipendenze Maven dichiarative, \code{.project}/\code{.classpath} tracciati. & Build pulita Maven e importazione diretta in Eclipse sui PC del team. \\
+  \bottomrule
+\end{tabularx}
+\caption{Quadro di sintesi tra attributi di qualit\`a, scelte progettuali e criteri di verifica.}
+\label{tab:quality-summary}
+\end{table}
+
+\end{document}
