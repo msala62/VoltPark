@@ -1,0 +1,51 @@
+name: VoltPark CI
+
+on:
+  push:
+    branches: [ master ]
+  pull_request:
+    branches: [ master ]
+  workflow_dispatch:
+
+jobs:
+  build-and-test:
+    name: Build, JUnit 5 & Repo Checks (Java 21)
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup JDK 21 (Temurin)
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: maven
+          cache-dependency-path: codice/VP_core_db/pom.xml
+
+      - name: Build, test JUnit 5 e report JaCoCo (VP_core_db)
+        working-directory: codice/VP_core_db
+        run: mvn -B test
+
+      - name: Verifica vincoli di repository (Eclipse e zero percorsi assoluti)
+        run: |
+          if [ -f .project ]; then
+            echo "ERRORE: .project presente nella root del repository"
+            exit 1
+          fi
+          test -f codice/VP_core_db/.project
+          test -f codice/VP_core_db/.classpath
+          if grep -rnE "(/home/|/Users/|[A-Za-z]:\\\\)" codice/VP_core_db/src/; then
+            echo "ERRORE: rilevato percorso assoluto nei sorgenti"
+            exit 1
+          fi
+          echo "Tutti i controlli di repository superati."
+
+      - name: Carica report coverage JaCoCo
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: jacoco-report-vp-core-db
+          path: codice/VP_core_db/target/site/jacoco
+          retention-days: 14
