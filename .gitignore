@@ -4,10 +4,11 @@ target/
 *.jar
 *.war
 
-# File temporanei di sistema e impostazioni locali opzionali
+# File temporanei di sistema, editor locali e impostazioni opzionali
 .DS_Store
 Thumbs.db
 .settings/
+.codegraph/
 
 # File generati durante l'esecuzione: log di Log4j2 e database H2 embedded
 logs/
