@@ -51928,6 +51928,2612 @@
 							}
 						}
 					]
+				},
+				{
+					"_type": "UMLCollaboration",
+					"_id": "AAAAAACT0000311=",
+					"_parent": {
+						"$ref": "AAAAAPMD0000002="
+					},
+					"name": "Collaboration_SovraccaricoRete",
+					"ownedElements": [
+						{
+							"_type": "UMLInteraction",
+							"_id": "AAAAAACT0000312=",
+							"_parent": {
+								"$ref": "AAAAAACT0000311="
+							},
+							"name": "Sovraccarico della rete e priorita FAST",
+							"ownedElements": [
+								{
+									"_type": "UMLTimingDiagram",
+									"_id": "AAAAAACT0000313=",
+									"_parent": {
+										"$ref": "AAAAAACT0000312="
+									},
+									"name": "Timing Diagram - Sovraccarico della rete",
+									"ownedViews": [
+										{
+											"_type": "UMLTimingFrameView",
+											"_id": "AAAAAACT0000314=",
+											"_parent": {
+												"$ref": "AAAAAACT0000313="
+											},
+											"model": {
+												"$ref": "AAAAAACT0000313="
+											},
+											"left": 5,
+											"top": 5,
+											"width": 1091,
+											"height": 1135,
+											"containedViews": [
+												{
+													"$ref": "AAAAAACT0000317="
+												},
+												{
+													"$ref": "AAAAAACT0000322="
+												},
+												{
+													"$ref": "AAAAAACT0000329="
+												},
+												{
+													"$ref": "AAAAAACT0000343="
+												},
+												{
+													"$ref": "AAAAAACT0000352="
+												},
+												{
+													"$ref": "AAAAAACT0000366="
+												},
+												{
+													"$ref": "AAAAAACT0000461="
+												},
+												{
+													"$ref": "AAAAAACT0000462="
+												},
+												{
+													"$ref": "AAAAAACT0000463="
+												},
+												{
+													"$ref": "AAAAAACT0000464="
+												},
+												{
+													"$ref": "AAAAAACT0000465="
+												},
+												{
+													"$ref": "AAAAAACT0000466="
+												},
+												{
+													"$ref": "AAAAAACT0000467="
+												},
+												{
+													"$ref": "AAAAAACT0000468="
+												},
+												{
+													"$ref": "AAAAAACT0000469="
+												},
+												{
+													"$ref": "AAAAAACT0000470="
+												},
+												{
+													"$ref": "AAAAAACT0000471="
+												},
+												{
+													"$ref": "AAAAAACT0000472="
+												}
+											]
+										},
+										{
+											"_type": "UMLTimingLifelineView",
+											"_id": "AAAAAACT0000317=",
+											"_parent": {
+												"$ref": "AAAAAACT0000313="
+											},
+											"model": {
+												"$ref": "AAAAAACT0000315="
+											},
+											"left": 5,
+											"top": 40,
+											"width": 1091,
+											"height": 75,
+											"containerView": {
+												"$ref": "AAAAAACT0000314="
+											},
+											"containedViews": [
+												{
+													"$ref": "AAAAAACT0000319="
+												}
+											]
+										},
+										{
+											"_type": "UMLTimingStateView",
+											"_id": "AAAAAACT0000319=",
+											"_parent": {
+												"$ref": "AAAAAACT0000313="
+											},
+											"model": {
+												"$ref": "AAAAAACT0000318="
+											},
+											"left": 40,
+											"top": 65,
+											"width": 1051,
+											"height": 25,
+											"containerView": {
+												"$ref": "AAAAAACT0000317="
+											},
+											"containedViews": [
+												{
+													"$ref": "AAAAAACT0000374="
+												}
+											]
+										},
+										{
+											"_type": "UMLTimingLifelineView",
+											"_id": "AAAAAACT0000322=",
+											"_parent": {
+												"$ref": "AAAAAACT0000313="
+											},
+											"model": {
+												"$ref": "AAAAAACT0000320="
+											},
+											"left": 5,
+											"top": 115,
+											"width": 1091,
+											"height": 100,
+											"containerView": {
+												"$ref": "AAAAAACT0000314="
+											},
+											"containedViews": [
+												{
+													"$ref": "AAAAAACT0000324="
+												},
+												{
+													"$ref": "AAAAAACT0000326="
+												}
+											]
+										},
+										{
+											"_type": "UMLTimingStateView",
+											"_id": "AAAAAACT0000324=",
+											"_parent": {
+												"$ref": "AAAAAACT0000313="
+											},
+											"model": {
+												"$ref": "AAAAAACT0000323="
+											},
+											"left": 40,
+											"top": 140,
+											"width": 1051,
+											"height": 25,
+											"containerView": {
+												"$ref": "AAAAAACT0000322="
+											},
+											"containedViews": [
+												{
+													"$ref": "AAAAAACT0000378="
+												},
+												{
+													"$ref": "AAAAAACT0000382="
+												},
+												{
+													"$ref": "AAAAAACT0000386="
+												},
+												{
+													"$ref": "AAAAAACT0000390="
+												},
+												{
+													"$ref": "AAAAAACT0000394="
+												}
+											]
+										},
+										{
+											"_type": "UMLTimingStateView",
+											"_id": "AAAAAACT0000326=",
+											"_parent": {
+												"$ref": "AAAAAACT0000313="
+											},
+											"model": {
+												"$ref": "AAAAAACT0000325="
+											},
+											"left": 40,
+											"top": 165,
+											"width": 1051,
+											"height": 25,
+											"containerView": {
+												"$ref": "AAAAAACT0000322="
+											},
+											"containedViews": [
+												{
+													"$ref": "AAAAAACT0000376="
+												},
+												{
+													"$ref": "AAAAAACT0000380="
+												},
+												{
+													"$ref": "AAAAAACT0000384="
+												},
+												{
+													"$ref": "AAAAAACT0000388="
+												},
+												{
+													"$ref": "AAAAAACT0000392="
+												},
+												{
+													"$ref": "AAAAAACT0000396="
+												}
+											]
+										},
+										{
+											"_type": "UMLTimingLifelineView",
+											"_id": "AAAAAACT0000329=",
+											"_parent": {
+												"$ref": "AAAAAACT0000313="
+											},
+											"model": {
+												"$ref": "AAAAAACT0000327="
+											},
+											"left": 5,
+											"top": 215,
+											"width": 1091,
+											"height": 200,
+											"containerView": {
+												"$ref": "AAAAAACT0000314="
+											},
+											"containedViews": [
+												{
+													"$ref": "AAAAAACT0000331="
+												},
+												{
+													"$ref": "AAAAAACT0000333="
+												},
+												{
+													"$ref": "AAAAAACT0000335="
+												},
+												{
+													"$ref": "AAAAAACT0000337="
+												},
+												{
+													"$ref": "AAAAAACT0000339="
+												},
+												{
+													"$ref": "AAAAAACT0000341="
+												}
+											]
+										},
+										{
+											"_type": "UMLTimingStateView",
+											"_id": "AAAAAACT0000331=",
+											"_parent": {
+												"$ref": "AAAAAACT0000313="
+											},
+											"model": {
+												"$ref": "AAAAAACT0000330="
+											},
+											"left": 40,
+											"top": 240,
+											"width": 1051,
+											"height": 25,
+											"containerView": {
+												"$ref": "AAAAAACT0000329="
+											},
+											"containedViews": []
+										},
+										{
+											"_type": "UMLTimingStateView",
+											"_id": "AAAAAACT0000333=",
+											"_parent": {
+												"$ref": "AAAAAACT0000313="
+											},
+											"model": {
+												"$ref": "AAAAAACT0000332="
+											},
+											"left": 40,
+											"top": 265,
+											"width": 1051,
+											"height": 25,
+											"containerView": {
+												"$ref": "AAAAAACT0000329="
+											},
+											"containedViews": []
+										},
+										{
+											"_type": "UMLTimingStateView",
+											"_id": "AAAAAACT0000335=",
+											"_parent": {
+												"$ref": "AAAAAACT0000313="
+											},
+											"model": {
+												"$ref": "AAAAAACT0000334="
+											},
+											"left": 40,
+											"top": 290,
+											"width": 1051,
+											"height": 25,
+											"containerView": {
+												"$ref": "AAAAAACT0000329="
+											},
+											"containedViews": [
+												{
+													"$ref": "AAAAAACT0000404="
+												}
+											]
+										},
+										{
+											"_type": "UMLTimingStateView",
+											"_id": "AAAAAACT0000337=",
+											"_parent": {
+												"$ref": "AAAAAACT0000313="
+											},
+											"model": {
+												"$ref": "AAAAAACT0000336="
+											},
+											"left": 40,
+											"top": 315,
+											"width": 1051,
+											"height": 25,
+											"containerView": {
+												"$ref": "AAAAAACT0000329="
+											},
+											"containedViews": [
+												{
+													"$ref": "AAAAAACT0000402="
+												},
+												{
+													"$ref": "AAAAAACT0000406="
+												}
+											]
+										},
+										{
+											"_type": "UMLTimingStateView",
+											"_id": "AAAAAACT0000339=",
+											"_parent": {
+												"$ref": "AAAAAACT0000313="
+											},
+											"model": {
+												"$ref": "AAAAAACT0000338="
+											},
+											"left": 40,
+											"top": 340,
+											"width": 1051,
+											"height": 25,
+											"containerView": {
+												"$ref": "AAAAAACT0000329="
+											},
+											"containedViews": [
+												{
+													"$ref": "AAAAAACT0000400="
+												}
+											]
+										},
+										{
+											"_type": "UMLTimingStateView",
+											"_id": "AAAAAACT0000341=",
+											"_parent": {
+												"$ref": "AAAAAACT0000313="
+											},
+											"model": {
+												"$ref": "AAAAAACT0000340="
+											},
+											"left": 40,
+											"top": 365,
+											"width": 1051,
+											"height": 25,
+											"containerView": {
+												"$ref": "AAAAAACT0000329="
+											},
+											"containedViews": [
+												{
+													"$ref": "AAAAAACT0000398="
+												}
+											]
+										},
+										{
+											"_type": "UMLTimingLifelineView",
+											"_id": "AAAAAACT0000343=",
+											"_parent": {
+												"$ref": "AAAAAACT0000313="
+											},
+											"model": {
+												"$ref": "AAAAAACT0000342="
+											},
+											"left": 5,
+											"top": 415,
+											"width": 1091,
+											"height": 200,
+											"containerView": {
+												"$ref": "AAAAAACT0000314="
+											},
+											"containedViews": [
+												{
+													"$ref": "AAAAAACT0000345="
+												},
+												{
+													"$ref": "AAAAAACT0000347="
+												},
+												{
+													"$ref": "AAAAAACT0000349="
+												}
+											]
+										},
+										{
+											"_type": "UMLTimingStateView",
+											"_id": "AAAAAACT0000345=",
+											"_parent": {
+												"$ref": "AAAAAACT0000313="
+											},
+											"model": {
+												"$ref": "AAAAAACT0000344="
+											},
+											"left": 40,
+											"top": 440,
+											"width": 1051,
+											"height": 25,
+											"containerView": {
+												"$ref": "AAAAAACT0000343="
+											},
+											"containedViews": [
+												{
+													"$ref": "AAAAAACT0000410="
+												},
+												{
+													"$ref": "AAAAAACT0000416="
+												}
+											]
+										},
+										{
+											"_type": "UMLTimingStateView",
+											"_id": "AAAAAACT0000347=",
+											"_parent": {
+												"$ref": "AAAAAACT0000313="
+											},
+											"model": {
+												"$ref": "AAAAAACT0000346="
+											},
+											"left": 40,
+											"top": 465,
+											"width": 1051,
+											"height": 25,
+											"containerView": {
+												"$ref": "AAAAAACT0000343="
+											},
+											"containedViews": [
+												{
+													"$ref": "AAAAAACT0000414="
+												}
+											]
+										},
+										{
+											"_type": "UMLTimingStateView",
+											"_id": "AAAAAACT0000349=",
+											"_parent": {
+												"$ref": "AAAAAACT0000313="
+											},
+											"model": {
+												"$ref": "AAAAAACT0000348="
+											},
+											"left": 40,
+											"top": 490,
+											"width": 1051,
+											"height": 25,
+											"containerView": {
+												"$ref": "AAAAAACT0000343="
+											},
+											"containedViews": [
+												{
+													"$ref": "AAAAAACT0000408="
+												},
+												{
+													"$ref": "AAAAAACT0000412="
+												}
+											]
+										},
+										{
+											"_type": "UMLTimingLifelineView",
+											"_id": "AAAAAACT0000352=",
+											"_parent": {
+												"$ref": "AAAAAACT0000313="
+											},
+											"model": {
+												"$ref": "AAAAAACT0000350="
+											},
+											"left": 5,
+											"top": 615,
+											"width": 1091,
+											"height": 200,
+											"containerView": {
+												"$ref": "AAAAAACT0000314="
+											},
+											"containedViews": [
+												{
+													"$ref": "AAAAAACT0000354="
+												},
+												{
+													"$ref": "AAAAAACT0000356="
+												},
+												{
+													"$ref": "AAAAAACT0000358="
+												},
+												{
+													"$ref": "AAAAAACT0000360="
+												},
+												{
+													"$ref": "AAAAAACT0000362="
+												},
+												{
+													"$ref": "AAAAAACT0000364="
+												}
+											]
+										},
+										{
+											"_type": "UMLTimingStateView",
+											"_id": "AAAAAACT0000354=",
+											"_parent": {
+												"$ref": "AAAAAACT0000313="
+											},
+											"model": {
+												"$ref": "AAAAAACT0000353="
+											},
+											"left": 40,
+											"top": 640,
+											"width": 1051,
+											"height": 25,
+											"containerView": {
+												"$ref": "AAAAAACT0000352="
+											},
+											"containedViews": [
+												{
+													"$ref": "AAAAAACT0000424="
+												}
+											]
+										},
+										{
+											"_type": "UMLTimingStateView",
+											"_id": "AAAAAACT0000356=",
+											"_parent": {
+												"$ref": "AAAAAACT0000313="
+											},
+											"model": {
+												"$ref": "AAAAAACT0000355="
+											},
+											"left": 40,
+											"top": 665,
+											"width": 1051,
+											"height": 25,
+											"containerView": {
+												"$ref": "AAAAAACT0000352="
+											},
+											"containedViews": [
+												{
+													"$ref": "AAAAAACT0000422="
+												}
+											]
+										},
+										{
+											"_type": "UMLTimingStateView",
+											"_id": "AAAAAACT0000358=",
+											"_parent": {
+												"$ref": "AAAAAACT0000313="
+											},
+											"model": {
+												"$ref": "AAAAAACT0000357="
+											},
+											"left": 40,
+											"top": 690,
+											"width": 1051,
+											"height": 25,
+											"containerView": {
+												"$ref": "AAAAAACT0000352="
+											},
+											"containedViews": []
+										},
+										{
+											"_type": "UMLTimingStateView",
+											"_id": "AAAAAACT0000360=",
+											"_parent": {
+												"$ref": "AAAAAACT0000313="
+											},
+											"model": {
+												"$ref": "AAAAAACT0000359="
+											},
+											"left": 40,
+											"top": 715,
+											"width": 1051,
+											"height": 25,
+											"containerView": {
+												"$ref": "AAAAAACT0000352="
+											},
+											"containedViews": [
+												{
+													"$ref": "AAAAAACT0000420="
+												}
+											]
+										},
+										{
+											"_type": "UMLTimingStateView",
+											"_id": "AAAAAACT0000362=",
+											"_parent": {
+												"$ref": "AAAAAACT0000313="
+											},
+											"model": {
+												"$ref": "AAAAAACT0000361="
+											},
+											"left": 40,
+											"top": 740,
+											"width": 1051,
+											"height": 25,
+											"containerView": {
+												"$ref": "AAAAAACT0000352="
+											},
+											"containedViews": []
+										},
+										{
+											"_type": "UMLTimingStateView",
+											"_id": "AAAAAACT0000364=",
+											"_parent": {
+												"$ref": "AAAAAACT0000313="
+											},
+											"model": {
+												"$ref": "AAAAAACT0000363="
+											},
+											"left": 40,
+											"top": 765,
+											"width": 1051,
+											"height": 25,
+											"containerView": {
+												"$ref": "AAAAAACT0000352="
+											},
+											"containedViews": [
+												{
+													"$ref": "AAAAAACT0000418="
+												},
+												{
+													"$ref": "AAAAAACT0000426="
+												}
+											]
+										},
+										{
+											"_type": "UMLTimingLifelineView",
+											"_id": "AAAAAACT0000366=",
+											"_parent": {
+												"$ref": "AAAAAACT0000313="
+											},
+											"model": {
+												"$ref": "AAAAAACT0000365="
+											},
+											"left": 5,
+											"top": 815,
+											"width": 1091,
+											"height": 200,
+											"containerView": {
+												"$ref": "AAAAAACT0000314="
+											},
+											"containedViews": [
+												{
+													"$ref": "AAAAAACT0000368="
+												},
+												{
+													"$ref": "AAAAAACT0000370="
+												},
+												{
+													"$ref": "AAAAAACT0000372="
+												}
+											]
+										},
+										{
+											"_type": "UMLTimingStateView",
+											"_id": "AAAAAACT0000368=",
+											"_parent": {
+												"$ref": "AAAAAACT0000313="
+											},
+											"model": {
+												"$ref": "AAAAAACT0000367="
+											},
+											"left": 40,
+											"top": 840,
+											"width": 1051,
+											"height": 25,
+											"containerView": {
+												"$ref": "AAAAAACT0000366="
+											},
+											"containedViews": [
+												{
+													"$ref": "AAAAAACT0000430="
+												}
+											]
+										},
+										{
+											"_type": "UMLTimingStateView",
+											"_id": "AAAAAACT0000370=",
+											"_parent": {
+												"$ref": "AAAAAACT0000313="
+											},
+											"model": {
+												"$ref": "AAAAAACT0000369="
+											},
+											"left": 40,
+											"top": 865,
+											"width": 1051,
+											"height": 25,
+											"containerView": {
+												"$ref": "AAAAAACT0000366="
+											},
+											"containedViews": [
+												{
+													"$ref": "AAAAAACT0000432="
+												}
+											]
+										},
+										{
+											"_type": "UMLTimingStateView",
+											"_id": "AAAAAACT0000372=",
+											"_parent": {
+												"$ref": "AAAAAACT0000313="
+											},
+											"model": {
+												"$ref": "AAAAAACT0000371="
+											},
+											"left": 40,
+											"top": 890,
+											"width": 1051,
+											"height": 25,
+											"containerView": {
+												"$ref": "AAAAAACT0000366="
+											},
+											"containedViews": [
+												{
+													"$ref": "AAAAAACT0000428="
+												},
+												{
+													"$ref": "AAAAAACT0000434="
+												}
+											]
+										},
+										{
+											"_type": "UMLTimeSegmentView",
+											"_id": "AAAAAACT0000374=",
+											"_parent": {
+												"$ref": "AAAAAACT0000313="
+											},
+											"model": {
+												"$ref": "AAAAAACT0000373="
+											},
+											"left": 251,
+											"top": 65,
+											"width": 800,
+											"height": 25,
+											"containerView": {
+												"$ref": "AAAAAACT0000319="
+											}
+										},
+										{
+											"_type": "UMLTimeSegmentView",
+											"_id": "AAAAAACT0000376=",
+											"_parent": {
+												"$ref": "AAAAAACT0000313="
+											},
+											"model": {
+												"$ref": "AAAAAACT0000375="
+											},
+											"left": 251,
+											"top": 165,
+											"width": 120,
+											"height": 25,
+											"containerView": {
+												"$ref": "AAAAAACT0000326="
+											}
+										},
+										{
+											"_type": "UMLTimeSegmentView",
+											"_id": "AAAAAACT0000378=",
+											"_parent": {
+												"$ref": "AAAAAACT0000313="
+											},
+											"model": {
+												"$ref": "AAAAAACT0000377="
+											},
+											"left": 371,
+											"top": 140,
+											"width": 16,
+											"height": 25,
+											"containerView": {
+												"$ref": "AAAAAACT0000324="
+											}
+										},
+										{
+											"_type": "UMLTimeSegmentView",
+											"_id": "AAAAAACT0000380=",
+											"_parent": {
+												"$ref": "AAAAAACT0000313="
+											},
+											"model": {
+												"$ref": "AAAAAACT0000379="
+											},
+											"left": 387,
+											"top": 165,
+											"width": 24,
+											"height": 25,
+											"containerView": {
+												"$ref": "AAAAAACT0000326="
+											}
+										},
+										{
+											"_type": "UMLTimeSegmentView",
+											"_id": "AAAAAACT0000382=",
+											"_parent": {
+												"$ref": "AAAAAACT0000313="
+											},
+											"model": {
+												"$ref": "AAAAAACT0000381="
+											},
+											"left": 411,
+											"top": 140,
+											"width": 16,
+											"height": 25,
+											"containerView": {
+												"$ref": "AAAAAACT0000324="
+											}
+										},
+										{
+											"_type": "UMLTimeSegmentView",
+											"_id": "AAAAAACT0000384=",
+											"_parent": {
+												"$ref": "AAAAAACT0000313="
+											},
+											"model": {
+												"$ref": "AAAAAACT0000383="
+											},
+											"left": 427,
+											"top": 165,
+											"width": 104,
+											"height": 25,
+											"containerView": {
+												"$ref": "AAAAAACT0000326="
+											}
+										},
+										{
+											"_type": "UMLTimeSegmentView",
+											"_id": "AAAAAACT0000386=",
+											"_parent": {
+												"$ref": "AAAAAACT0000313="
+											},
+											"model": {
+												"$ref": "AAAAAACT0000385="
+											},
+											"left": 531,
+											"top": 140,
+											"width": 16,
+											"height": 25,
+											"containerView": {
+												"$ref": "AAAAAACT0000324="
+											}
+										},
+										{
+											"_type": "UMLTimeSegmentView",
+											"_id": "AAAAAACT0000388=",
+											"_parent": {
+												"$ref": "AAAAAACT0000313="
+											},
+											"model": {
+												"$ref": "AAAAAACT0000387="
+											},
+											"left": 547,
+											"top": 165,
+											"width": 184,
+											"height": 25,
+											"containerView": {
+												"$ref": "AAAAAACT0000326="
+											}
+										},
+										{
+											"_type": "UMLTimeSegmentView",
+											"_id": "AAAAAACT0000390=",
+											"_parent": {
+												"$ref": "AAAAAACT0000313="
+											},
+											"model": {
+												"$ref": "AAAAAACT0000389="
+											},
+											"left": 731,
+											"top": 140,
+											"width": 16,
+											"height": 25,
+											"containerView": {
+												"$ref": "AAAAAACT0000324="
+											}
+										},
+										{
+											"_type": "UMLTimeSegmentView",
+											"_id": "AAAAAACT0000392=",
+											"_parent": {
+												"$ref": "AAAAAACT0000313="
+											},
+											"model": {
+												"$ref": "AAAAAACT0000391="
+											},
+											"left": 747,
+											"top": 165,
+											"width": 144,
+											"height": 25,
+											"containerView": {
+												"$ref": "AAAAAACT0000326="
+											}
+										},
+										{
+											"_type": "UMLTimeSegmentView",
+											"_id": "AAAAAACT0000394=",
+											"_parent": {
+												"$ref": "AAAAAACT0000313="
+											},
+											"model": {
+												"$ref": "AAAAAACT0000393="
+											},
+											"left": 891,
+											"top": 140,
+											"width": 16,
+											"height": 25,
+											"containerView": {
+												"$ref": "AAAAAACT0000324="
+											}
+										},
+										{
+											"_type": "UMLTimeSegmentView",
+											"_id": "AAAAAACT0000396=",
+											"_parent": {
+												"$ref": "AAAAAACT0000313="
+											},
+											"model": {
+												"$ref": "AAAAAACT0000395="
+											},
+											"left": 907,
+											"top": 165,
+											"width": 144,
+											"height": 25,
+											"containerView": {
+												"$ref": "AAAAAACT0000326="
+											}
+										},
+										{
+											"_type": "UMLTimeSegmentView",
+											"_id": "AAAAAACT0000398=",
+											"_parent": {
+												"$ref": "AAAAAACT0000313="
+											},
+											"model": {
+												"$ref": "AAAAAACT0000397="
+											},
+											"left": 251,
+											"top": 365,
+											"width": 40,
+											"height": 25,
+											"containerView": {
+												"$ref": "AAAAAACT0000341="
+											}
+										},
+										{
+											"_type": "UMLTimeSegmentView",
+											"_id": "AAAAAACT0000400=",
+											"_parent": {
+												"$ref": "AAAAAACT0000313="
+											},
+											"model": {
+												"$ref": "AAAAAACT0000399="
+											},
+											"left": 291,
+											"top": 340,
+											"width": 80,
+											"height": 25,
+											"containerView": {
+												"$ref": "AAAAAACT0000339="
+											}
+										},
+										{
+											"_type": "UMLTimeSegmentView",
+											"_id": "AAAAAACT0000402=",
+											"_parent": {
+												"$ref": "AAAAAACT0000313="
+											},
+											"model": {
+												"$ref": "AAAAAACT0000401="
+											},
+											"left": 371,
+											"top": 315,
+											"width": 176,
+											"height": 25,
+											"containerView": {
+												"$ref": "AAAAAACT0000337="
+											}
+										},
+										{
+											"_type": "UMLTimeSegmentView",
+											"_id": "AAAAAACT0000404=",
+											"_parent": {
+												"$ref": "AAAAAACT0000313="
+											},
+											"model": {
+												"$ref": "AAAAAACT0000403="
+											},
+											"left": 547,
+											"top": 290,
+											"width": 200,
+											"height": 25,
+											"containerView": {
+												"$ref": "AAAAAACT0000335="
+											}
+										},
+										{
+											"_type": "UMLTimeSegmentView",
+											"_id": "AAAAAACT0000406=",
+											"_parent": {
+												"$ref": "AAAAAACT0000313="
+											},
+											"model": {
+												"$ref": "AAAAAACT0000405="
+											},
+											"left": 747,
+											"top": 315,
+											"width": 304,
+											"height": 25,
+											"containerView": {
+												"$ref": "AAAAAACT0000337="
+											}
+										},
+										{
+											"_type": "UMLTimeSegmentView",
+											"_id": "AAAAAACT0000408=",
+											"_parent": {
+												"$ref": "AAAAAACT0000313="
+											},
+											"model": {
+												"$ref": "AAAAAACT0000407="
+											},
+											"left": 251,
+											"top": 490,
+											"width": 136,
+											"height": 25,
+											"containerView": {
+												"$ref": "AAAAAACT0000349="
+											}
+										},
+										{
+											"_type": "UMLTimeSegmentView",
+											"_id": "AAAAAACT0000410=",
+											"_parent": {
+												"$ref": "AAAAAACT0000313="
+											},
+											"model": {
+												"$ref": "AAAAAACT0000409="
+											},
+											"left": 387,
+											"top": 440,
+											"width": 160,
+											"height": 25,
+											"containerView": {
+												"$ref": "AAAAAACT0000345="
+											}
+										},
+										{
+											"_type": "UMLTimeSegmentView",
+											"_id": "AAAAAACT0000412=",
+											"_parent": {
+												"$ref": "AAAAAACT0000313="
+											},
+											"model": {
+												"$ref": "AAAAAACT0000411="
+											},
+											"left": 547,
+											"top": 490,
+											"width": 200,
+											"height": 25,
+											"containerView": {
+												"$ref": "AAAAAACT0000349="
+											}
+										},
+										{
+											"_type": "UMLTimeSegmentView",
+											"_id": "AAAAAACT0000414=",
+											"_parent": {
+												"$ref": "AAAAAACT0000313="
+											},
+											"model": {
+												"$ref": "AAAAAACT0000413="
+											},
+											"left": 747,
+											"top": 465,
+											"width": 160,
+											"height": 25,
+											"containerView": {
+												"$ref": "AAAAAACT0000347="
+											}
+										},
+										{
+											"_type": "UMLTimeSegmentView",
+											"_id": "AAAAAACT0000416=",
+											"_parent": {
+												"$ref": "AAAAAACT0000313="
+											},
+											"model": {
+												"$ref": "AAAAAACT0000415="
+											},
+											"left": 907,
+											"top": 440,
+											"width": 144,
+											"height": 25,
+											"containerView": {
+												"$ref": "AAAAAACT0000345="
+											}
+										},
+										{
+											"_type": "UMLTimeSegmentView",
+											"_id": "AAAAAACT0000418=",
+											"_parent": {
+												"$ref": "AAAAAACT0000313="
+											},
+											"model": {
+												"$ref": "AAAAAACT0000417="
+											},
+											"left": 251,
+											"top": 765,
+											"width": 160,
+											"height": 25,
+											"containerView": {
+												"$ref": "AAAAAACT0000364="
+											}
+										},
+										{
+											"_type": "UMLTimeSegmentView",
+											"_id": "AAAAAACT0000420=",
+											"_parent": {
+												"$ref": "AAAAAACT0000313="
+											},
+											"model": {
+												"$ref": "AAAAAACT0000419="
+											},
+											"left": 411,
+											"top": 715,
+											"width": 320,
+											"height": 25,
+											"containerView": {
+												"$ref": "AAAAAACT0000360="
+											}
+										},
+										{
+											"_type": "UMLTimeSegmentView",
+											"_id": "AAAAAACT0000422=",
+											"_parent": {
+												"$ref": "AAAAAACT0000313="
+											},
+											"model": {
+												"$ref": "AAAAAACT0000421="
+											},
+											"left": 731,
+											"top": 665,
+											"width": 120,
+											"height": 25,
+											"containerView": {
+												"$ref": "AAAAAACT0000356="
+											}
+										},
+										{
+											"_type": "UMLTimeSegmentView",
+											"_id": "AAAAAACT0000424=",
+											"_parent": {
+												"$ref": "AAAAAACT0000313="
+											},
+											"model": {
+												"$ref": "AAAAAACT0000423="
+											},
+											"left": 851,
+											"top": 640,
+											"width": 120,
+											"height": 25,
+											"containerView": {
+												"$ref": "AAAAAACT0000354="
+											}
+										},
+										{
+											"_type": "UMLTimeSegmentView",
+											"_id": "AAAAAACT0000426=",
+											"_parent": {
+												"$ref": "AAAAAACT0000313="
+											},
+											"model": {
+												"$ref": "AAAAAACT0000425="
+											},
+											"left": 971,
+											"top": 765,
+											"width": 80,
+											"height": 25,
+											"containerView": {
+												"$ref": "AAAAAACT0000364="
+											}
+										},
+										{
+											"_type": "UMLTimeSegmentView",
+											"_id": "AAAAAACT0000428=",
+											"_parent": {
+												"$ref": "AAAAAACT0000313="
+											},
+											"model": {
+												"$ref": "AAAAAACT0000427="
+											},
+											"left": 251,
+											"top": 890,
+											"width": 176,
+											"height": 25,
+											"containerView": {
+												"$ref": "AAAAAACT0000372="
+											}
+										},
+										{
+											"_type": "UMLTimeSegmentView",
+											"_id": "AAAAAACT0000430=",
+											"_parent": {
+												"$ref": "AAAAAACT0000313="
+											},
+											"model": {
+												"$ref": "AAAAAACT0000429="
+											},
+											"left": 427,
+											"top": 840,
+											"width": 120,
+											"height": 25,
+											"containerView": {
+												"$ref": "AAAAAACT0000368="
+											}
+										},
+										{
+											"_type": "UMLTimeSegmentView",
+											"_id": "AAAAAACT0000432=",
+											"_parent": {
+												"$ref": "AAAAAACT0000313="
+											},
+											"model": {
+												"$ref": "AAAAAACT0000431="
+											},
+											"left": 547,
+											"top": 865,
+											"width": 184,
+											"height": 25,
+											"containerView": {
+												"$ref": "AAAAAACT0000370="
+											}
+										},
+										{
+											"_type": "UMLTimeSegmentView",
+											"_id": "AAAAAACT0000434=",
+											"_parent": {
+												"$ref": "AAAAAACT0000313="
+											},
+											"model": {
+												"$ref": "AAAAAACT0000433="
+											},
+											"left": 731,
+											"top": 890,
+											"width": 320,
+											"height": 25,
+											"containerView": {
+												"$ref": "AAAAAACT0000372="
+											}
+										},
+										{
+											"_type": "UMLTimingMessageView",
+											"_id": "AAAAAACT0000436=",
+											"_parent": {
+												"$ref": "AAAAAACT0000313="
+											},
+											"model": {
+												"$ref": "AAAAAACT0000435="
+											},
+											"tail": {
+												"$ref": "AAAAAACT0000402="
+											},
+											"head": {
+												"$ref": "AAAAAACT0000378="
+											},
+											"lineStyle": 1,
+											"points": "371:327;371:152"
+										},
+										{
+											"_type": "UMLTimingMessageView",
+											"_id": "AAAAAACT0000438=",
+											"_parent": {
+												"$ref": "AAAAAACT0000313="
+											},
+											"model": {
+												"$ref": "AAAAAACT0000437="
+											},
+											"tail": {
+												"$ref": "AAAAAACT0000378="
+											},
+											"head": {
+												"$ref": "AAAAAACT0000402="
+											},
+											"lineStyle": 1,
+											"points": "387:152;387:327"
+										},
+										{
+											"_type": "UMLTimingMessageView",
+											"_id": "AAAAAACT0000440=",
+											"_parent": {
+												"$ref": "AAAAAACT0000313="
+											},
+											"model": {
+												"$ref": "AAAAAACT0000439="
+											},
+											"tail": {
+												"$ref": "AAAAAACT0000420="
+											},
+											"head": {
+												"$ref": "AAAAAACT0000382="
+											},
+											"lineStyle": 1,
+											"points": "411:727;411:152"
+										},
+										{
+											"_type": "UMLTimingMessageView",
+											"_id": "AAAAAACT0000442=",
+											"_parent": {
+												"$ref": "AAAAAACT0000313="
+											},
+											"model": {
+												"$ref": "AAAAAACT0000441="
+											},
+											"tail": {
+												"$ref": "AAAAAACT0000382="
+											},
+											"head": {
+												"$ref": "AAAAAACT0000420="
+											},
+											"lineStyle": 1,
+											"points": "427:152;427:727"
+										},
+										{
+											"_type": "UMLTimingMessageView",
+											"_id": "AAAAAACT0000444=",
+											"_parent": {
+												"$ref": "AAAAAACT0000313="
+											},
+											"model": {
+												"$ref": "AAAAAACT0000443="
+											},
+											"tail": {
+												"$ref": "AAAAAACT0000374="
+											},
+											"head": {
+												"$ref": "AAAAAACT0000386="
+											},
+											"lineStyle": 1,
+											"points": "531:77;531:152"
+										},
+										{
+											"_type": "UMLTimingMessageView",
+											"_id": "AAAAAACT0000446=",
+											"_parent": {
+												"$ref": "AAAAAACT0000313="
+											},
+											"model": {
+												"$ref": "AAAAAACT0000445="
+											},
+											"tail": {
+												"$ref": "AAAAAACT0000386="
+											},
+											"head": {
+												"$ref": "AAAAAACT0000404="
+											},
+											"lineStyle": 1,
+											"points": "547:152;547:302"
+										},
+										{
+											"_type": "UMLTimingMessageView",
+											"_id": "AAAAAACT0000448=",
+											"_parent": {
+												"$ref": "AAAAAACT0000313="
+											},
+											"model": {
+												"$ref": "AAAAAACT0000447="
+											},
+											"tail": {
+												"$ref": "AAAAAACT0000386="
+											},
+											"head": {
+												"$ref": "AAAAAACT0000420="
+											},
+											"lineStyle": 1,
+											"points": "547:152;547:727"
+										},
+										{
+											"_type": "UMLTimingMessageView",
+											"_id": "AAAAAACT0000450=",
+											"_parent": {
+												"$ref": "AAAAAACT0000313="
+											},
+											"model": {
+												"$ref": "AAAAAACT0000449="
+											},
+											"tail": {
+												"$ref": "AAAAAACT0000422="
+											},
+											"head": {
+												"$ref": "AAAAAACT0000390="
+											},
+											"lineStyle": 1,
+											"points": "731:677;731:152"
+										},
+										{
+											"_type": "UMLTimingMessageView",
+											"_id": "AAAAAACT0000452=",
+											"_parent": {
+												"$ref": "AAAAAACT0000313="
+											},
+											"model": {
+												"$ref": "AAAAAACT0000451="
+											},
+											"tail": {
+												"$ref": "AAAAAACT0000390="
+											},
+											"head": {
+												"$ref": "AAAAAACT0000406="
+											},
+											"lineStyle": 1,
+											"points": "747:152;747:327"
+										},
+										{
+											"_type": "UMLTimingMessageView",
+											"_id": "AAAAAACT0000454=",
+											"_parent": {
+												"$ref": "AAAAAACT0000313="
+											},
+											"model": {
+												"$ref": "AAAAAACT0000453="
+											},
+											"tail": {
+												"$ref": "AAAAAACT0000374="
+											},
+											"head": {
+												"$ref": "AAAAAACT0000394="
+											},
+											"lineStyle": 1,
+											"points": "891:77;891:152"
+										},
+										{
+											"_type": "UMLTimingMessageView",
+											"_id": "AAAAAACT0000456=",
+											"_parent": {
+												"$ref": "AAAAAACT0000313="
+											},
+											"model": {
+												"$ref": "AAAAAACT0000455="
+											},
+											"tail": {
+												"$ref": "AAAAAACT0000394="
+											},
+											"head": {
+												"$ref": "AAAAAACT0000406="
+											},
+											"lineStyle": 1,
+											"points": "907:152;907:327"
+										},
+										{
+											"_type": "UMLTimeConstraintView",
+											"_id": "AAAAAACT0000458=",
+											"_parent": {
+												"$ref": "AAAAAACT0000313="
+											},
+											"model": {
+												"$ref": "AAAAAACT0000457="
+											},
+											"left": 401,
+											"top": 300,
+											"width": 90,
+											"height": 13
+										},
+										{
+											"_type": "UMLTimeConstraintLinkView",
+											"_id": "AAAAAACT0000459=",
+											"_parent": {
+												"$ref": "AAAAAACT0000313="
+											},
+											"model": {
+												"$ref": "AAAAAACT0000457="
+											},
+											"tail": {
+												"$ref": "AAAAAACT0000436="
+											},
+											"head": {
+												"$ref": "AAAAAACT0000458="
+											},
+											"lineStyle": 1,
+											"points": "371:320;401:306"
+										},
+										{
+											"_type": "UMLDurationConstraintView",
+											"_id": "AAAAAACT0000461=",
+											"_parent": {
+												"$ref": "AAAAAACT0000313="
+											},
+											"model": {
+												"$ref": "AAAAAACT0000460="
+											},
+											"left": 731,
+											"top": 694,
+											"width": 120,
+											"height": 20,
+											"containerView": {
+												"$ref": "AAAAAACT0000314="
+											}
+										},
+										{
+											"_type": "UMLTimeTickView",
+											"_id": "AAAAAACT0000462=",
+											"_parent": {
+												"$ref": "AAAAAACT0000313="
+											},
+											"left": 251,
+											"top": 1025,
+											"width": 80,
+											"height": 11,
+											"text": "0 min",
+											"containerView": {
+												"$ref": "AAAAAACT0000314="
+											}
+										},
+										{
+											"_type": "UMLTimeTickView",
+											"_id": "AAAAAACT0000463=",
+											"_parent": {
+												"$ref": "AAAAAACT0000313="
+											},
+											"left": 331,
+											"top": 1025,
+											"width": 80,
+											"height": 11,
+											"text": "10",
+											"containerView": {
+												"$ref": "AAAAAACT0000314="
+											}
+										},
+										{
+											"_type": "UMLTimeTickView",
+											"_id": "AAAAAACT0000464=",
+											"_parent": {
+												"$ref": "AAAAAACT0000313="
+											},
+											"left": 411,
+											"top": 1025,
+											"width": 80,
+											"height": 11,
+											"text": "20",
+											"containerView": {
+												"$ref": "AAAAAACT0000314="
+											}
+										},
+										{
+											"_type": "UMLTimeTickView",
+											"_id": "AAAAAACT0000465=",
+											"_parent": {
+												"$ref": "AAAAAACT0000313="
+											},
+											"left": 491,
+											"top": 1025,
+											"width": 80,
+											"height": 11,
+											"text": "30",
+											"containerView": {
+												"$ref": "AAAAAACT0000314="
+											}
+										},
+										{
+											"_type": "UMLTimeTickView",
+											"_id": "AAAAAACT0000466=",
+											"_parent": {
+												"$ref": "AAAAAACT0000313="
+											},
+											"left": 571,
+											"top": 1025,
+											"width": 80,
+											"height": 11,
+											"text": "40",
+											"containerView": {
+												"$ref": "AAAAAACT0000314="
+											}
+										},
+										{
+											"_type": "UMLTimeTickView",
+											"_id": "AAAAAACT0000467=",
+											"_parent": {
+												"$ref": "AAAAAACT0000313="
+											},
+											"left": 651,
+											"top": 1025,
+											"width": 80,
+											"height": 11,
+											"text": "50",
+											"containerView": {
+												"$ref": "AAAAAACT0000314="
+											}
+										},
+										{
+											"_type": "UMLTimeTickView",
+											"_id": "AAAAAACT0000468=",
+											"_parent": {
+												"$ref": "AAAAAACT0000313="
+											},
+											"left": 731,
+											"top": 1025,
+											"width": 80,
+											"height": 11,
+											"text": "60",
+											"containerView": {
+												"$ref": "AAAAAACT0000314="
+											}
+										},
+										{
+											"_type": "UMLTimeTickView",
+											"_id": "AAAAAACT0000469=",
+											"_parent": {
+												"$ref": "AAAAAACT0000313="
+											},
+											"left": 811,
+											"top": 1025,
+											"width": 80,
+											"height": 11,
+											"text": "70",
+											"containerView": {
+												"$ref": "AAAAAACT0000314="
+											}
+										},
+										{
+											"_type": "UMLTimeTickView",
+											"_id": "AAAAAACT0000470=",
+											"_parent": {
+												"$ref": "AAAAAACT0000313="
+											},
+											"left": 891,
+											"top": 1025,
+											"width": 80,
+											"height": 11,
+											"text": "80",
+											"containerView": {
+												"$ref": "AAAAAACT0000314="
+											}
+										},
+										{
+											"_type": "UMLTimeTickView",
+											"_id": "AAAAAACT0000471=",
+											"_parent": {
+												"$ref": "AAAAAACT0000313="
+											},
+											"left": 971,
+											"top": 1025,
+											"width": 80,
+											"height": 11,
+											"text": "90",
+											"containerView": {
+												"$ref": "AAAAAACT0000314="
+											}
+										},
+										{
+											"_type": "UMLTimeTickView",
+											"_id": "AAAAAACT0000472=",
+											"_parent": {
+												"$ref": "AAAAAACT0000313="
+											},
+											"left": 1051,
+											"top": 1025,
+											"width": 9,
+											"height": 11,
+											"text": "100",
+											"containerView": {
+												"$ref": "AAAAAACT0000314="
+											}
+										}
+									]
+								},
+								{
+									"_type": "UMLDurationConstraint",
+									"_id": "AAAAAACT0000460=",
+									"_parent": {
+										"$ref": "AAAAAACT0000312="
+									},
+									"name": "Tolleranza dopo la carica",
+									"min": "0",
+									"max": "15 min"
+								}
+							],
+							"messages": [
+								{
+									"_type": "UMLMessage",
+									"_id": "AAAAAACT0000435=",
+									"_parent": {
+										"$ref": "AAAAAACT0000312="
+									},
+									"name": "onGridStateChanged(\"EV-01\", \"IN_EROGAZIONE\")",
+									"source": {
+										"$ref": "AAAAAACT0000327="
+									},
+									"target": {
+										"$ref": "AAAAAACT0000320="
+									},
+									"ownedElements": [
+										{
+											"_type": "UMLTimeConstraint",
+											"_id": "AAAAAACT0000457=",
+											"_parent": {
+												"$ref": "AAAAAACT0000435="
+											},
+											"name": "Entro la scadenza della prenotazione",
+											"min": "t = 5",
+											"max": "t = 35"
+										}
+									]
+								},
+								{
+									"_type": "UMLMessage",
+									"_id": "AAAAAACT0000437=",
+									"_parent": {
+										"$ref": "AAAAAACT0000312="
+									},
+									"name": "riprendiErogazione(22.0)",
+									"source": {
+										"$ref": "AAAAAACT0000320="
+									},
+									"target": {
+										"$ref": "AAAAAACT0000327="
+									}
+								},
+								{
+									"_type": "UMLMessage",
+									"_id": "AAAAAACT0000439=",
+									"_parent": {
+										"$ref": "AAAAAACT0000312="
+									},
+									"name": "onGridStateChanged(\"EV-02\", \"IN_EROGAZIONE\")",
+									"source": {
+										"$ref": "AAAAAACT0000350="
+									},
+									"target": {
+										"$ref": "AAAAAACT0000320="
+									}
+								},
+								{
+									"_type": "UMLMessage",
+									"_id": "AAAAAACT0000441=",
+									"_parent": {
+										"$ref": "AAAAAACT0000312="
+									},
+									"name": "riprendiErogazione(22.0)",
+									"source": {
+										"$ref": "AAAAAACT0000320="
+									},
+									"target": {
+										"$ref": "AAAAAACT0000350="
+									}
+								},
+								{
+									"_type": "UMLMessage",
+									"_id": "AAAAAACT0000443=",
+									"_parent": {
+										"$ref": "AAAAAACT0000312="
+									},
+									"name": "setPotenzaMassimaKw(5.0)",
+									"source": {
+										"$ref": "AAAAAACT0000315="
+									},
+									"target": {
+										"$ref": "AAAAAACT0000320="
+									}
+								},
+								{
+									"_type": "UMLMessage",
+									"_id": "AAAAAACT0000445=",
+									"_parent": {
+										"$ref": "AAAAAACT0000312="
+									},
+									"name": "sospendiPerSovraccarico()",
+									"source": {
+										"$ref": "AAAAAACT0000320="
+									},
+									"target": {
+										"$ref": "AAAAAACT0000327="
+									}
+								},
+								{
+									"_type": "UMLMessage",
+									"_id": "AAAAAACT0000447=",
+									"_parent": {
+										"$ref": "AAAAAACT0000312="
+									},
+									"name": "riprendiErogazione(5.0)",
+									"source": {
+										"$ref": "AAAAAACT0000320="
+									},
+									"target": {
+										"$ref": "AAAAAACT0000350="
+									}
+								},
+								{
+									"_type": "UMLMessage",
+									"_id": "AAAAAACT0000449=",
+									"_parent": {
+										"$ref": "AAAAAACT0000312="
+									},
+									"name": "onGridStateChanged(\"EV-02\", \"CARICA_COMPLETATA\")",
+									"source": {
+										"$ref": "AAAAAACT0000350="
+									},
+									"target": {
+										"$ref": "AAAAAACT0000320="
+									}
+								},
+								{
+									"_type": "UMLMessage",
+									"_id": "AAAAAACT0000451=",
+									"_parent": {
+										"$ref": "AAAAAACT0000312="
+									},
+									"name": "riprendiErogazione(5.0)",
+									"source": {
+										"$ref": "AAAAAACT0000320="
+									},
+									"target": {
+										"$ref": "AAAAAACT0000327="
+									}
+								},
+								{
+									"_type": "UMLMessage",
+									"_id": "AAAAAACT0000453=",
+									"_parent": {
+										"$ref": "AAAAAACT0000312="
+									},
+									"name": "setPotenzaMassimaKw(60.0)",
+									"source": {
+										"$ref": "AAAAAACT0000315="
+									},
+									"target": {
+										"$ref": "AAAAAACT0000320="
+									}
+								},
+								{
+									"_type": "UMLMessage",
+									"_id": "AAAAAACT0000455=",
+									"_parent": {
+										"$ref": "AAAAAACT0000312="
+									},
+									"name": "riprendiErogazione(22.0)",
+									"source": {
+										"$ref": "AAAAAACT0000320="
+									},
+									"target": {
+										"$ref": "AAAAAACT0000327="
+									}
+								}
+							],
+							"participants": [
+								{
+									"_type": "UMLLifeline",
+									"_id": "AAAAAACT0000315=",
+									"_parent": {
+										"$ref": "AAAAAACT0000312="
+									},
+									"name": "admin",
+									"represent": {
+										"$ref": "AAAAAACT0000316="
+									},
+									"ownedElements": [
+										{
+											"_type": "UMLConstraint",
+											"_id": "AAAAAACT0000318=",
+											"_parent": {
+												"$ref": "AAAAAACT0000315="
+											},
+											"name": "operativo"
+										}
+									]
+								},
+								{
+									"_type": "UMLLifeline",
+									"_id": "AAAAAACT0000320=",
+									"_parent": {
+										"$ref": "AAAAAACT0000312="
+									},
+									"name": "lb",
+									"represent": {
+										"$ref": "AAAAAACT0000321="
+									},
+									"ownedElements": [
+										{
+											"_type": "UMLConstraint",
+											"_id": "AAAAAACT0000323=",
+											"_parent": {
+												"$ref": "AAAAAACT0000320="
+											},
+											"name": "ribilanciamento"
+										},
+										{
+											"_type": "UMLConstraint",
+											"_id": "AAAAAACT0000325=",
+											"_parent": {
+												"$ref": "AAAAAACT0000320="
+											},
+											"name": "in attesa"
+										}
+									]
+								},
+								{
+									"_type": "UMLLifeline",
+									"_id": "AAAAAACT0000327=",
+									"_parent": {
+										"$ref": "AAAAAACT0000312="
+									},
+									"name": "ev01",
+									"represent": {
+										"$ref": "AAAAAACT0000328="
+									},
+									"ownedElements": [
+										{
+											"_type": "UMLConstraint",
+											"_id": "AAAAAACT0000330=",
+											"_parent": {
+												"$ref": "AAAAAACT0000327="
+											},
+											"name": "OCCUPAZIONE_ABUSIVA"
+										},
+										{
+											"_type": "UMLConstraint",
+											"_id": "AAAAAACT0000332=",
+											"_parent": {
+												"$ref": "AAAAAACT0000327="
+											},
+											"name": "CARICA_COMPLETATA"
+										},
+										{
+											"_type": "UMLConstraint",
+											"_id": "AAAAAACT0000334=",
+											"_parent": {
+												"$ref": "AAAAAACT0000327="
+											},
+											"name": "SOSPESA_PER_SOVRACCARICO"
+										},
+										{
+											"_type": "UMLConstraint",
+											"_id": "AAAAAACT0000336=",
+											"_parent": {
+												"$ref": "AAAAAACT0000327="
+											},
+											"name": "IN_EROGAZIONE"
+										},
+										{
+											"_type": "UMLConstraint",
+											"_id": "AAAAAACT0000338=",
+											"_parent": {
+												"$ref": "AAAAAACT0000327="
+											},
+											"name": "PRENOTATA"
+										},
+										{
+											"_type": "UMLConstraint",
+											"_id": "AAAAAACT0000340=",
+											"_parent": {
+												"$ref": "AAAAAACT0000327="
+											},
+											"name": "LIBERA"
+										}
+									]
+								},
+								{
+									"_type": "UMLLifeline",
+									"_id": "AAAAAACT0000342=",
+									"_parent": {
+										"$ref": "AAAAAACT0000312="
+									},
+									"name": "ev01.potenzaAllocataKw",
+									"ownedElements": [
+										{
+											"_type": "UMLConstraint",
+											"_id": "AAAAAACT0000344=",
+											"_parent": {
+												"$ref": "AAAAAACT0000342="
+											},
+											"name": "22 kW"
+										},
+										{
+											"_type": "UMLConstraint",
+											"_id": "AAAAAACT0000346=",
+											"_parent": {
+												"$ref": "AAAAAACT0000342="
+											},
+											"name": "5 kW"
+										},
+										{
+											"_type": "UMLConstraint",
+											"_id": "AAAAAACT0000348=",
+											"_parent": {
+												"$ref": "AAAAAACT0000342="
+											},
+											"name": "0 kW"
+										}
+									]
+								},
+								{
+									"_type": "UMLLifeline",
+									"_id": "AAAAAACT0000350=",
+									"_parent": {
+										"$ref": "AAAAAACT0000312="
+									},
+									"name": "ev02",
+									"represent": {
+										"$ref": "AAAAAACT0000351="
+									},
+									"ownedElements": [
+										{
+											"_type": "UMLConstraint",
+											"_id": "AAAAAACT0000353=",
+											"_parent": {
+												"$ref": "AAAAAACT0000350="
+											},
+											"name": "OCCUPAZIONE_ABUSIVA"
+										},
+										{
+											"_type": "UMLConstraint",
+											"_id": "AAAAAACT0000355=",
+											"_parent": {
+												"$ref": "AAAAAACT0000350="
+											},
+											"name": "CARICA_COMPLETATA"
+										},
+										{
+											"_type": "UMLConstraint",
+											"_id": "AAAAAACT0000357=",
+											"_parent": {
+												"$ref": "AAAAAACT0000350="
+											},
+											"name": "SOSPESA_PER_SOVRACCARICO"
+										},
+										{
+											"_type": "UMLConstraint",
+											"_id": "AAAAAACT0000359=",
+											"_parent": {
+												"$ref": "AAAAAACT0000350="
+											},
+											"name": "IN_EROGAZIONE"
+										},
+										{
+											"_type": "UMLConstraint",
+											"_id": "AAAAAACT0000361=",
+											"_parent": {
+												"$ref": "AAAAAACT0000350="
+											},
+											"name": "PRENOTATA"
+										},
+										{
+											"_type": "UMLConstraint",
+											"_id": "AAAAAACT0000363=",
+											"_parent": {
+												"$ref": "AAAAAACT0000350="
+											},
+											"name": "LIBERA"
+										}
+									]
+								},
+								{
+									"_type": "UMLLifeline",
+									"_id": "AAAAAACT0000365=",
+									"_parent": {
+										"$ref": "AAAAAACT0000312="
+									},
+									"name": "ev02.potenzaAllocataKw",
+									"ownedElements": [
+										{
+											"_type": "UMLConstraint",
+											"_id": "AAAAAACT0000367=",
+											"_parent": {
+												"$ref": "AAAAAACT0000365="
+											},
+											"name": "22 kW"
+										},
+										{
+											"_type": "UMLConstraint",
+											"_id": "AAAAAACT0000369=",
+											"_parent": {
+												"$ref": "AAAAAACT0000365="
+											},
+											"name": "5 kW"
+										},
+										{
+											"_type": "UMLConstraint",
+											"_id": "AAAAAACT0000371=",
+											"_parent": {
+												"$ref": "AAAAAACT0000365="
+											},
+											"name": "0 kW"
+										}
+									]
+								}
+							],
+							"fragments": [
+								{
+									"_type": "UMLStateInvariant",
+									"_id": "AAAAAACT0000373=",
+									"_parent": {
+										"$ref": "AAAAAACT0000312="
+									},
+									"name": "operativo [0-100 min]",
+									"covered": {
+										"$ref": "AAAAAACT0000315="
+									},
+									"invariant": {
+										"$ref": "AAAAAACT0000318="
+									}
+								},
+								{
+									"_type": "UMLStateInvariant",
+									"_id": "AAAAAACT0000375=",
+									"_parent": {
+										"$ref": "AAAAAACT0000312="
+									},
+									"name": "in attesa [0-15 min]",
+									"covered": {
+										"$ref": "AAAAAACT0000320="
+									},
+									"invariant": {
+										"$ref": "AAAAAACT0000325="
+									}
+								},
+								{
+									"_type": "UMLStateInvariant",
+									"_id": "AAAAAACT0000377=",
+									"_parent": {
+										"$ref": "AAAAAACT0000312="
+									},
+									"name": "ribilanciamento [15-17 min]",
+									"covered": {
+										"$ref": "AAAAAACT0000320="
+									},
+									"invariant": {
+										"$ref": "AAAAAACT0000323="
+									}
+								},
+								{
+									"_type": "UMLStateInvariant",
+									"_id": "AAAAAACT0000379=",
+									"_parent": {
+										"$ref": "AAAAAACT0000312="
+									},
+									"name": "in attesa [17-20 min]",
+									"covered": {
+										"$ref": "AAAAAACT0000320="
+									},
+									"invariant": {
+										"$ref": "AAAAAACT0000325="
+									}
+								},
+								{
+									"_type": "UMLStateInvariant",
+									"_id": "AAAAAACT0000381=",
+									"_parent": {
+										"$ref": "AAAAAACT0000312="
+									},
+									"name": "ribilanciamento [20-22 min]",
+									"covered": {
+										"$ref": "AAAAAACT0000320="
+									},
+									"invariant": {
+										"$ref": "AAAAAACT0000323="
+									}
+								},
+								{
+									"_type": "UMLStateInvariant",
+									"_id": "AAAAAACT0000383=",
+									"_parent": {
+										"$ref": "AAAAAACT0000312="
+									},
+									"name": "in attesa [22-35 min]",
+									"covered": {
+										"$ref": "AAAAAACT0000320="
+									},
+									"invariant": {
+										"$ref": "AAAAAACT0000325="
+									}
+								},
+								{
+									"_type": "UMLStateInvariant",
+									"_id": "AAAAAACT0000385=",
+									"_parent": {
+										"$ref": "AAAAAACT0000312="
+									},
+									"name": "ribilanciamento [35-37 min]",
+									"covered": {
+										"$ref": "AAAAAACT0000320="
+									},
+									"invariant": {
+										"$ref": "AAAAAACT0000323="
+									}
+								},
+								{
+									"_type": "UMLStateInvariant",
+									"_id": "AAAAAACT0000387=",
+									"_parent": {
+										"$ref": "AAAAAACT0000312="
+									},
+									"name": "in attesa [37-60 min]",
+									"covered": {
+										"$ref": "AAAAAACT0000320="
+									},
+									"invariant": {
+										"$ref": "AAAAAACT0000325="
+									}
+								},
+								{
+									"_type": "UMLStateInvariant",
+									"_id": "AAAAAACT0000389=",
+									"_parent": {
+										"$ref": "AAAAAACT0000312="
+									},
+									"name": "ribilanciamento [60-62 min]",
+									"covered": {
+										"$ref": "AAAAAACT0000320="
+									},
+									"invariant": {
+										"$ref": "AAAAAACT0000323="
+									}
+								},
+								{
+									"_type": "UMLStateInvariant",
+									"_id": "AAAAAACT0000391=",
+									"_parent": {
+										"$ref": "AAAAAACT0000312="
+									},
+									"name": "in attesa [62-80 min]",
+									"covered": {
+										"$ref": "AAAAAACT0000320="
+									},
+									"invariant": {
+										"$ref": "AAAAAACT0000325="
+									}
+								},
+								{
+									"_type": "UMLStateInvariant",
+									"_id": "AAAAAACT0000393=",
+									"_parent": {
+										"$ref": "AAAAAACT0000312="
+									},
+									"name": "ribilanciamento [80-82 min]",
+									"covered": {
+										"$ref": "AAAAAACT0000320="
+									},
+									"invariant": {
+										"$ref": "AAAAAACT0000323="
+									}
+								},
+								{
+									"_type": "UMLStateInvariant",
+									"_id": "AAAAAACT0000395=",
+									"_parent": {
+										"$ref": "AAAAAACT0000312="
+									},
+									"name": "in attesa [82-100 min]",
+									"covered": {
+										"$ref": "AAAAAACT0000320="
+									},
+									"invariant": {
+										"$ref": "AAAAAACT0000325="
+									}
+								},
+								{
+									"_type": "UMLStateInvariant",
+									"_id": "AAAAAACT0000397=",
+									"_parent": {
+										"$ref": "AAAAAACT0000312="
+									},
+									"name": "LIBERA [0-5 min]",
+									"covered": {
+										"$ref": "AAAAAACT0000327="
+									},
+									"invariant": {
+										"$ref": "AAAAAACT0000340="
+									}
+								},
+								{
+									"_type": "UMLStateInvariant",
+									"_id": "AAAAAACT0000399=",
+									"_parent": {
+										"$ref": "AAAAAACT0000312="
+									},
+									"name": "PRENOTATA [5-15 min]",
+									"covered": {
+										"$ref": "AAAAAACT0000327="
+									},
+									"invariant": {
+										"$ref": "AAAAAACT0000338="
+									}
+								},
+								{
+									"_type": "UMLStateInvariant",
+									"_id": "AAAAAACT0000401=",
+									"_parent": {
+										"$ref": "AAAAAACT0000312="
+									},
+									"name": "IN_EROGAZIONE [15-37 min]",
+									"covered": {
+										"$ref": "AAAAAACT0000327="
+									},
+									"invariant": {
+										"$ref": "AAAAAACT0000336="
+									}
+								},
+								{
+									"_type": "UMLStateInvariant",
+									"_id": "AAAAAACT0000403=",
+									"_parent": {
+										"$ref": "AAAAAACT0000312="
+									},
+									"name": "SOSPESA_PER_SOVRACCARICO [37-62 min]",
+									"covered": {
+										"$ref": "AAAAAACT0000327="
+									},
+									"invariant": {
+										"$ref": "AAAAAACT0000334="
+									}
+								},
+								{
+									"_type": "UMLStateInvariant",
+									"_id": "AAAAAACT0000405=",
+									"_parent": {
+										"$ref": "AAAAAACT0000312="
+									},
+									"name": "IN_EROGAZIONE [62-100 min]",
+									"covered": {
+										"$ref": "AAAAAACT0000327="
+									},
+									"invariant": {
+										"$ref": "AAAAAACT0000336="
+									}
+								},
+								{
+									"_type": "UMLStateInvariant",
+									"_id": "AAAAAACT0000407=",
+									"_parent": {
+										"$ref": "AAAAAACT0000312="
+									},
+									"name": "0 kW [0-17 min]",
+									"covered": {
+										"$ref": "AAAAAACT0000342="
+									},
+									"invariant": {
+										"$ref": "AAAAAACT0000348="
+									}
+								},
+								{
+									"_type": "UMLStateInvariant",
+									"_id": "AAAAAACT0000409=",
+									"_parent": {
+										"$ref": "AAAAAACT0000312="
+									},
+									"name": "22 kW [17-37 min]",
+									"covered": {
+										"$ref": "AAAAAACT0000342="
+									},
+									"invariant": {
+										"$ref": "AAAAAACT0000344="
+									}
+								},
+								{
+									"_type": "UMLStateInvariant",
+									"_id": "AAAAAACT0000411=",
+									"_parent": {
+										"$ref": "AAAAAACT0000312="
+									},
+									"name": "0 kW [37-62 min]",
+									"covered": {
+										"$ref": "AAAAAACT0000342="
+									},
+									"invariant": {
+										"$ref": "AAAAAACT0000348="
+									}
+								},
+								{
+									"_type": "UMLStateInvariant",
+									"_id": "AAAAAACT0000413=",
+									"_parent": {
+										"$ref": "AAAAAACT0000312="
+									},
+									"name": "5 kW [62-82 min]",
+									"covered": {
+										"$ref": "AAAAAACT0000342="
+									},
+									"invariant": {
+										"$ref": "AAAAAACT0000346="
+									}
+								},
+								{
+									"_type": "UMLStateInvariant",
+									"_id": "AAAAAACT0000415=",
+									"_parent": {
+										"$ref": "AAAAAACT0000312="
+									},
+									"name": "22 kW [82-100 min]",
+									"covered": {
+										"$ref": "AAAAAACT0000342="
+									},
+									"invariant": {
+										"$ref": "AAAAAACT0000344="
+									}
+								},
+								{
+									"_type": "UMLStateInvariant",
+									"_id": "AAAAAACT0000417=",
+									"_parent": {
+										"$ref": "AAAAAACT0000312="
+									},
+									"name": "LIBERA [0-20 min]",
+									"covered": {
+										"$ref": "AAAAAACT0000350="
+									},
+									"invariant": {
+										"$ref": "AAAAAACT0000363="
+									}
+								},
+								{
+									"_type": "UMLStateInvariant",
+									"_id": "AAAAAACT0000419=",
+									"_parent": {
+										"$ref": "AAAAAACT0000312="
+									},
+									"name": "IN_EROGAZIONE [20-60 min]",
+									"covered": {
+										"$ref": "AAAAAACT0000350="
+									},
+									"invariant": {
+										"$ref": "AAAAAACT0000359="
+									}
+								},
+								{
+									"_type": "UMLStateInvariant",
+									"_id": "AAAAAACT0000421=",
+									"_parent": {
+										"$ref": "AAAAAACT0000312="
+									},
+									"name": "CARICA_COMPLETATA [60-75 min]",
+									"covered": {
+										"$ref": "AAAAAACT0000350="
+									},
+									"invariant": {
+										"$ref": "AAAAAACT0000355="
+									}
+								},
+								{
+									"_type": "UMLStateInvariant",
+									"_id": "AAAAAACT0000423=",
+									"_parent": {
+										"$ref": "AAAAAACT0000312="
+									},
+									"name": "OCCUPAZIONE_ABUSIVA [75-90 min]",
+									"covered": {
+										"$ref": "AAAAAACT0000350="
+									},
+									"invariant": {
+										"$ref": "AAAAAACT0000353="
+									}
+								},
+								{
+									"_type": "UMLStateInvariant",
+									"_id": "AAAAAACT0000425=",
+									"_parent": {
+										"$ref": "AAAAAACT0000312="
+									},
+									"name": "LIBERA [90-100 min]",
+									"covered": {
+										"$ref": "AAAAAACT0000350="
+									},
+									"invariant": {
+										"$ref": "AAAAAACT0000363="
+									}
+								},
+								{
+									"_type": "UMLStateInvariant",
+									"_id": "AAAAAACT0000427=",
+									"_parent": {
+										"$ref": "AAAAAACT0000312="
+									},
+									"name": "0 kW [0-22 min]",
+									"covered": {
+										"$ref": "AAAAAACT0000365="
+									},
+									"invariant": {
+										"$ref": "AAAAAACT0000371="
+									}
+								},
+								{
+									"_type": "UMLStateInvariant",
+									"_id": "AAAAAACT0000429=",
+									"_parent": {
+										"$ref": "AAAAAACT0000312="
+									},
+									"name": "22 kW [22-37 min]",
+									"covered": {
+										"$ref": "AAAAAACT0000365="
+									},
+									"invariant": {
+										"$ref": "AAAAAACT0000367="
+									}
+								},
+								{
+									"_type": "UMLStateInvariant",
+									"_id": "AAAAAACT0000431=",
+									"_parent": {
+										"$ref": "AAAAAACT0000312="
+									},
+									"name": "5 kW [37-60 min]",
+									"covered": {
+										"$ref": "AAAAAACT0000365="
+									},
+									"invariant": {
+										"$ref": "AAAAAACT0000369="
+									}
+								},
+								{
+									"_type": "UMLStateInvariant",
+									"_id": "AAAAAACT0000433=",
+									"_parent": {
+										"$ref": "AAAAAACT0000312="
+									},
+									"name": "0 kW [60-100 min]",
+									"covered": {
+										"$ref": "AAAAAACT0000365="
+									},
+									"invariant": {
+										"$ref": "AAAAAACT0000371="
+									}
+								}
+							]
+						}
+					],
+					"attributes": [
+						{
+							"_type": "UMLAttribute",
+							"_id": "AAAAAACT0000316=",
+							"_parent": {
+								"$ref": "AAAAAACT0000311="
+							},
+							"name": "admin",
+							"type": {
+								"$ref": "AAAAAUAT0000011="
+							}
+						},
+						{
+							"_type": "UMLAttribute",
+							"_id": "AAAAAACT0000321=",
+							"_parent": {
+								"$ref": "AAAAAACT0000311="
+							},
+							"name": "lb",
+							"type": {
+								"$ref": "AAAAAPCL0000018="
+							}
+						},
+						{
+							"_type": "UMLAttribute",
+							"_id": "AAAAAACT0000328=",
+							"_parent": {
+								"$ref": "AAAAAACT0000311="
+							},
+							"name": "ev01",
+							"type": {
+								"$ref": "AAAAADDV0000066="
+							}
+						},
+						{
+							"_type": "UMLAttribute",
+							"_id": "AAAAAACT0000351=",
+							"_parent": {
+								"$ref": "AAAAAACT0000311="
+							},
+							"name": "ev02",
+							"type": {
+								"$ref": "AAAAADDV0000066="
+							}
+						}
+					]
 				}
 			]
 		}
