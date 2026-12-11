@@ -36997,6 +36997,1110 @@
 							}
 						}
 					]
+				},
+				{
+					"_type": "UMLActivity",
+					"_id": "AAAAAACT0000001=",
+					"_parent": {
+						"$ref": "AAAAAPMD0000002="
+					},
+					"name": "Sosta con ricarica EV",
+					"ownedElements": [
+						{
+							"_type": "UMLActivityDiagram",
+							"_id": "AAAAAACT0000002=",
+							"_parent": {
+								"$ref": "AAAAAACT0000001="
+							},
+							"name": "Activity Diagram - Sosta con ricarica EV",
+							"ownedViews": [
+								{
+									"_type": "UMLSwimlaneView",
+									"_id": "AAAAAACT0000006=",
+									"_parent": {
+										"$ref": "AAAAAACT0000002="
+									},
+									"model": {
+										"$ref": "AAAAAACT0000003="
+									},
+									"left": 20,
+									"top": 20,
+									"width": 340,
+									"height": 1000,
+									"isVertical": true,
+									"containedViews": [
+										{
+											"$ref": "AAAAAACT0000026="
+										},
+										{
+											"$ref": "AAAAAACT0000027="
+										},
+										{
+											"$ref": "AAAAAACT0000028="
+										},
+										{
+											"$ref": "AAAAAACT0000036="
+										},
+										{
+											"$ref": "AAAAAACT0000037="
+										}
+									]
+								},
+								{
+									"_type": "UMLSwimlaneView",
+									"_id": "AAAAAACT0000007=",
+									"_parent": {
+										"$ref": "AAAAAACT0000002="
+									},
+									"model": {
+										"$ref": "AAAAAACT0000004="
+									},
+									"left": 360,
+									"top": 20,
+									"width": 340,
+									"height": 1000,
+									"isVertical": true,
+									"containedViews": [
+										{
+											"$ref": "AAAAAACT0000029="
+										},
+										{
+											"$ref": "AAAAAACT0000030="
+										},
+										{
+											"$ref": "AAAAAACT0000031="
+										},
+										{
+											"$ref": "AAAAAACT0000034="
+										},
+										{
+											"$ref": "AAAAAACT0000035="
+										},
+										{
+											"$ref": "AAAAAACT0000038="
+										},
+										{
+											"$ref": "AAAAAACT0000039="
+										},
+										{
+											"$ref": "AAAAAACT0000040="
+										},
+										{
+											"$ref": "AAAAAACT0000041="
+										},
+										{
+											"$ref": "AAAAAACT0000042="
+										}
+									]
+								},
+								{
+									"_type": "UMLSwimlaneView",
+									"_id": "AAAAAACT0000008=",
+									"_parent": {
+										"$ref": "AAAAAACT0000002="
+									},
+									"model": {
+										"$ref": "AAAAAACT0000005="
+									},
+									"left": 700,
+									"top": 20,
+									"width": 340,
+									"height": 1000,
+									"isVertical": true
+								},
+								{
+									"_type": "UMLControlNodeView",
+									"_id": "AAAAAACT0000026=",
+									"_parent": {
+										"$ref": "AAAAAACT0000002="
+									},
+									"model": {
+										"$ref": "AAAAAACT0000009="
+									},
+									"left": 180,
+									"top": 60,
+									"width": 20,
+									"height": 20,
+									"containerView": {
+										"$ref": "AAAAAACT0000006="
+									}
+								},
+								{
+									"_type": "UMLControlNodeView",
+									"_id": "AAAAAACT0000027=",
+									"_parent": {
+										"$ref": "AAAAAACT0000002="
+									},
+									"model": {
+										"$ref": "AAAAAACT0000010="
+									},
+									"left": 175,
+									"top": 105,
+									"width": 30,
+									"height": 40,
+									"containerView": {
+										"$ref": "AAAAAACT0000006="
+									}
+								},
+								{
+									"_type": "UMLActionView",
+									"_id": "AAAAAACT0000028=",
+									"_parent": {
+										"$ref": "AAAAAACT0000002="
+									},
+									"model": {
+										"$ref": "AAAAAACT0000011="
+									},
+									"left": 230,
+									"top": 160,
+									"width": 120,
+									"height": 50,
+									"wordWrap": true,
+									"containerView": {
+										"$ref": "AAAAAACT0000006="
+									}
+								},
+								{
+									"_type": "UMLActionView",
+									"_id": "AAAAAACT0000029=",
+									"_parent": {
+										"$ref": "AAAAAACT0000002="
+									},
+									"model": {
+										"$ref": "AAAAAACT0000012="
+									},
+									"left": 450,
+									"top": 160,
+									"width": 160,
+									"height": 50,
+									"wordWrap": true,
+									"containerView": {
+										"$ref": "AAAAAACT0000007="
+									}
+								},
+								{
+									"_type": "UMLControlNodeView",
+									"_id": "AAAAAACT0000030=",
+									"_parent": {
+										"$ref": "AAAAAACT0000002="
+									},
+									"model": {
+										"$ref": "AAAAAACT0000013="
+									},
+									"left": 440,
+									"top": 250,
+									"width": 180,
+									"height": 6,
+									"containerView": {
+										"$ref": "AAAAAACT0000007="
+									}
+								},
+								{
+									"_type": "UMLInterruptibleActivityRegionView",
+									"_id": "AAAAAACT0000031=",
+									"_parent": {
+										"$ref": "AAAAAACT0000002="
+									},
+									"model": {
+										"$ref": "AAAAAACT0000014="
+									},
+									"left": 380,
+									"top": 285,
+									"width": 300,
+									"height": 145,
+									"containerView": {
+										"$ref": "AAAAAACT0000007="
+									},
+									"containedViews": [
+										{
+											"$ref": "AAAAAACT0000032="
+										},
+										{
+											"$ref": "AAAAAACT0000033="
+										}
+									]
+								},
+								{
+									"_type": "UMLActionView",
+									"_id": "AAAAAACT0000032=",
+									"_parent": {
+										"$ref": "AAAAAACT0000002="
+									},
+									"model": {
+										"$ref": "AAAAAACT0000015="
+									},
+									"left": 395,
+									"top": 330,
+									"width": 125,
+									"height": 50,
+									"wordWrap": true,
+									"containerView": {
+										"$ref": "AAAAAACT0000031="
+									}
+								},
+								{
+									"_type": "UMLActionView",
+									"_id": "AAAAAACT0000033=",
+									"_parent": {
+										"$ref": "AAAAAACT0000002="
+									},
+									"model": {
+										"$ref": "AAAAAACT0000016="
+									},
+									"left": 580,
+									"top": 305,
+									"width": 80,
+									"height": 75,
+									"wordWrap": true,
+									"containerView": {
+										"$ref": "AAAAAACT0000031="
+									}
+								},
+								{
+									"_type": "UMLActionView",
+									"_id": "AAAAAACT0000034=",
+									"_parent": {
+										"$ref": "AAAAAACT0000002="
+									},
+									"model": {
+										"$ref": "AAAAAACT0000017="
+									},
+									"left": 560,
+									"top": 470,
+									"width": 130,
+									"height": 50,
+									"wordWrap": true,
+									"containerView": {
+										"$ref": "AAAAAACT0000007="
+									}
+								},
+								{
+									"_type": "UMLControlNodeView",
+									"_id": "AAAAAACT0000035=",
+									"_parent": {
+										"$ref": "AAAAAACT0000002="
+									},
+									"model": {
+										"$ref": "AAAAAACT0000018="
+									},
+									"left": 612,
+									"top": 560,
+									"width": 26,
+									"height": 26,
+									"containerView": {
+										"$ref": "AAAAAACT0000007="
+									}
+								},
+								{
+									"_type": "UMLControlNodeView",
+									"_id": "AAAAAACT0000036=",
+									"_parent": {
+										"$ref": "AAAAAACT0000002="
+									},
+									"model": {
+										"$ref": "AAAAAACT0000019="
+									},
+									"left": 175,
+									"top": 520,
+									"width": 30,
+									"height": 40,
+									"containerView": {
+										"$ref": "AAAAAACT0000006="
+									}
+								},
+								{
+									"_type": "UMLActionView",
+									"_id": "AAAAAACT0000037=",
+									"_parent": {
+										"$ref": "AAAAAACT0000002="
+									},
+									"model": {
+										"$ref": "AAAAAACT0000020="
+									},
+									"left": 120,
+									"top": 620,
+									"width": 140,
+									"height": 50,
+									"wordWrap": true,
+									"containerView": {
+										"$ref": "AAAAAACT0000006="
+									}
+								},
+								{
+									"_type": "UMLActionView",
+									"_id": "AAAAAACT0000038=",
+									"_parent": {
+										"$ref": "AAAAAACT0000002="
+									},
+									"model": {
+										"$ref": "AAAAAACT0000021="
+									},
+									"left": 420,
+									"top": 620,
+									"width": 190,
+									"height": 50,
+									"wordWrap": true,
+									"containerView": {
+										"$ref": "AAAAAACT0000007="
+									}
+								},
+								{
+									"_type": "UMLControlNodeView",
+									"_id": "AAAAAACT0000039=",
+									"_parent": {
+										"$ref": "AAAAAACT0000002="
+									},
+									"model": {
+										"$ref": "AAAAAACT0000022="
+									},
+									"left": 500,
+									"top": 760,
+									"width": 30,
+									"height": 40,
+									"containerView": {
+										"$ref": "AAAAAACT0000007="
+									}
+								},
+								{
+									"_type": "UMLActionView",
+									"_id": "AAAAAACT0000040=",
+									"_parent": {
+										"$ref": "AAAAAACT0000002="
+									},
+									"model": {
+										"$ref": "AAAAAACT0000023="
+									},
+									"left": 580,
+									"top": 757,
+									"width": 100,
+									"height": 45,
+									"wordWrap": true,
+									"containerView": {
+										"$ref": "AAAAAACT0000007="
+									}
+								},
+								{
+									"_type": "UMLControlNodeView",
+									"_id": "AAAAAACT0000041=",
+									"_parent": {
+										"$ref": "AAAAAACT0000002="
+									},
+									"model": {
+										"$ref": "AAAAAACT0000024="
+									},
+									"left": 617,
+									"top": 850,
+									"width": 26,
+									"height": 26,
+									"containerView": {
+										"$ref": "AAAAAACT0000007="
+									}
+								},
+								{
+									"_type": "UMLActionView",
+									"_id": "AAAAAACT0000042=",
+									"_parent": {
+										"$ref": "AAAAAACT0000002="
+									},
+									"model": {
+										"$ref": "AAAAAACT0000025="
+									},
+									"left": 440,
+									"top": 860,
+									"width": 150,
+									"height": 50,
+									"wordWrap": true,
+									"containerView": {
+										"$ref": "AAAAAACT0000007="
+									}
+								},
+								{
+									"_type": "UMLControlFlowView",
+									"_id": "AAAAAACT0000044=",
+									"_parent": {
+										"$ref": "AAAAAACT0000002="
+									},
+									"model": {
+										"$ref": "AAAAAACT0000043="
+									},
+									"tail": {
+										"$ref": "AAAAAACT0000026="
+									},
+									"head": {
+										"$ref": "AAAAAACT0000027="
+									},
+									"lineStyle": 1,
+									"points": "190:80;190:105"
+								},
+								{
+									"_type": "UMLControlFlowView",
+									"_id": "AAAAAACT0000046=",
+									"_parent": {
+										"$ref": "AAAAAACT0000002="
+									},
+									"model": {
+										"$ref": "AAAAAACT0000045="
+									},
+									"tail": {
+										"$ref": "AAAAAACT0000027="
+									},
+									"head": {
+										"$ref": "AAAAAACT0000028="
+									},
+									"lineStyle": 1,
+									"points": "205:125;290:125;290:160"
+								},
+								{
+									"_type": "UMLControlFlowView",
+									"_id": "AAAAAACT0000048=",
+									"_parent": {
+										"$ref": "AAAAAACT0000002="
+									},
+									"model": {
+										"$ref": "AAAAAACT0000047="
+									},
+									"tail": {
+										"$ref": "AAAAAACT0000027="
+									},
+									"head": {
+										"$ref": "AAAAAACT0000036="
+									},
+									"lineStyle": 1,
+									"points": "190:145;190:520"
+								},
+								{
+									"_type": "UMLControlFlowView",
+									"_id": "AAAAAACT0000050=",
+									"_parent": {
+										"$ref": "AAAAAACT0000002="
+									},
+									"model": {
+										"$ref": "AAAAAACT0000049="
+									},
+									"tail": {
+										"$ref": "AAAAAACT0000028="
+									},
+									"head": {
+										"$ref": "AAAAAACT0000029="
+									},
+									"lineStyle": 1,
+									"points": "350:185;450:185"
+								},
+								{
+									"_type": "UMLControlFlowView",
+									"_id": "AAAAAACT0000052=",
+									"_parent": {
+										"$ref": "AAAAAACT0000002="
+									},
+									"model": {
+										"$ref": "AAAAAACT0000051="
+									},
+									"tail": {
+										"$ref": "AAAAAACT0000029="
+									},
+									"head": {
+										"$ref": "AAAAAACT0000030="
+									},
+									"lineStyle": 1,
+									"points": "530:210;530:250"
+								},
+								{
+									"_type": "UMLControlFlowView",
+									"_id": "AAAAAACT0000054=",
+									"_parent": {
+										"$ref": "AAAAAACT0000002="
+									},
+									"model": {
+										"$ref": "AAAAAACT0000053="
+									},
+									"tail": {
+										"$ref": "AAAAAACT0000030="
+									},
+									"head": {
+										"$ref": "AAAAAACT0000032="
+									},
+									"lineStyle": 1,
+									"points": "457:256;457:330"
+								},
+								{
+									"_type": "UMLControlFlowView",
+									"_id": "AAAAAACT0000056=",
+									"_parent": {
+										"$ref": "AAAAAACT0000002="
+									},
+									"model": {
+										"$ref": "AAAAAACT0000055="
+									},
+									"tail": {
+										"$ref": "AAAAAACT0000030="
+									},
+									"head": {
+										"$ref": "AAAAAACT0000033="
+									},
+									"lineStyle": 1,
+									"points": "620:256;620:305"
+								},
+								{
+									"_type": "UMLActivityInterruptView",
+									"_id": "AAAAAACT0000058=",
+									"_parent": {
+										"$ref": "AAAAAACT0000002="
+									},
+									"model": {
+										"$ref": "AAAAAACT0000057="
+									},
+									"tail": {
+										"$ref": "AAAAAACT0000032="
+									},
+									"head": {
+										"$ref": "AAAAAACT0000036="
+									},
+									"lineStyle": 1,
+									"points": "395:355;300:355;300:540;205:540"
+								},
+								{
+									"_type": "UMLActivityInterruptView",
+									"_id": "AAAAAACT0000060=",
+									"_parent": {
+										"$ref": "AAAAAACT0000002="
+									},
+									"model": {
+										"$ref": "AAAAAACT0000059="
+									},
+									"tail": {
+										"$ref": "AAAAAACT0000033="
+									},
+									"head": {
+										"$ref": "AAAAAACT0000034="
+									},
+									"lineStyle": 1,
+									"points": "625:380;625:470"
+								},
+								{
+									"_type": "UMLControlFlowView",
+									"_id": "AAAAAACT0000062=",
+									"_parent": {
+										"$ref": "AAAAAACT0000002="
+									},
+									"model": {
+										"$ref": "AAAAAACT0000061="
+									},
+									"tail": {
+										"$ref": "AAAAAACT0000034="
+									},
+									"head": {
+										"$ref": "AAAAAACT0000035="
+									},
+									"lineStyle": 1,
+									"points": "625:520;625:560"
+								},
+								{
+									"_type": "UMLControlFlowView",
+									"_id": "AAAAAACT0000064=",
+									"_parent": {
+										"$ref": "AAAAAACT0000002="
+									},
+									"model": {
+										"$ref": "AAAAAACT0000063="
+									},
+									"tail": {
+										"$ref": "AAAAAACT0000036="
+									},
+									"head": {
+										"$ref": "AAAAAACT0000037="
+									},
+									"lineStyle": 1,
+									"points": "190:560;190:620"
+								},
+								{
+									"_type": "UMLControlFlowView",
+									"_id": "AAAAAACT0000066=",
+									"_parent": {
+										"$ref": "AAAAAACT0000002="
+									},
+									"model": {
+										"$ref": "AAAAAACT0000065="
+									},
+									"tail": {
+										"$ref": "AAAAAACT0000037="
+									},
+									"head": {
+										"$ref": "AAAAAACT0000038="
+									},
+									"lineStyle": 1,
+									"points": "260:645;420:645"
+								},
+								{
+									"_type": "UMLControlFlowView",
+									"_id": "AAAAAACT0000068=",
+									"_parent": {
+										"$ref": "AAAAAACT0000002="
+									},
+									"model": {
+										"$ref": "AAAAAACT0000067="
+									},
+									"tail": {
+										"$ref": "AAAAAACT0000038="
+									},
+									"head": {
+										"$ref": "AAAAAACT0000039="
+									},
+									"lineStyle": 1,
+									"points": "515:670;515:760"
+								},
+								{
+									"_type": "UMLControlFlowView",
+									"_id": "AAAAAACT0000070=",
+									"_parent": {
+										"$ref": "AAAAAACT0000002="
+									},
+									"model": {
+										"$ref": "AAAAAACT0000069="
+									},
+									"tail": {
+										"$ref": "AAAAAACT0000039="
+									},
+									"head": {
+										"$ref": "AAAAAACT0000040="
+									},
+									"lineStyle": 1,
+									"points": "530:780;580:780"
+								},
+								{
+									"_type": "UMLControlFlowView",
+									"_id": "AAAAAACT0000072=",
+									"_parent": {
+										"$ref": "AAAAAACT0000002="
+									},
+									"model": {
+										"$ref": "AAAAAACT0000071="
+									},
+									"tail": {
+										"$ref": "AAAAAACT0000040="
+									},
+									"head": {
+										"$ref": "AAAAAACT0000041="
+									},
+									"lineStyle": 1,
+									"points": "630:802;630:850"
+								},
+								{
+									"_type": "UMLControlFlowView",
+									"_id": "AAAAAACT0000074=",
+									"_parent": {
+										"$ref": "AAAAAACT0000002="
+									},
+									"model": {
+										"$ref": "AAAAAACT0000073="
+									},
+									"tail": {
+										"$ref": "AAAAAACT0000039="
+									},
+									"head": {
+										"$ref": "AAAAAACT0000042="
+									},
+									"lineStyle": 1,
+									"points": "515:800;515:860"
+								}
+							]
+						}
+					],
+					"nodes": [
+						{
+							"_type": "UMLInitialNode",
+							"_id": "AAAAAACT0000009=",
+							"_parent": {
+								"$ref": "AAAAAACT0000001="
+							},
+							"name": "Inizio"
+						},
+						{
+							"_type": "UMLDecisionNode",
+							"_id": "AAAAAACT0000010=",
+							"_parent": {
+								"$ref": "AAAAAACT0000001="
+							},
+							"name": "Prenotare?"
+						},
+						{
+							"_type": "UMLAction",
+							"_id": "AAAAAACT0000011=",
+							"_parent": {
+								"$ref": "AAAAAACT0000001="
+							},
+							"name": "Richiedi prenotazione (stallo, targa)"
+						},
+						{
+							"_type": "UMLAction",
+							"_id": "AAAAAACT0000012=",
+							"_parent": {
+								"$ref": "AAAAAACT0000001="
+							},
+							"name": "Crea prenotazione valida 30 min"
+						},
+						{
+							"_type": "UMLForkNode",
+							"_id": "AAAAAACT0000013=",
+							"_parent": {
+								"$ref": "AAAAAACT0000001="
+							},
+							"name": ""
+						},
+						{
+							"_type": "UMLAction",
+							"_id": "AAAAAACT0000015=",
+							"_parent": {
+								"$ref": "AAAAAACT0000001="
+							},
+							"name": "Veicolo arrivato",
+							"kind": "acceptEvent"
+						},
+						{
+							"_type": "UMLAction",
+							"_id": "AAAAAACT0000016=",
+							"_parent": {
+								"$ref": "AAAAAACT0000001="
+							},
+							"name": "30 min senza arrivo",
+							"kind": "timeEvent"
+						},
+						{
+							"_type": "UMLAction",
+							"_id": "AAAAAACT0000017=",
+							"_parent": {
+								"$ref": "AAAAAACT0000001="
+							},
+							"name": "Annulla prenotazione e libera stallo"
+						},
+						{
+							"_type": "UMLActivityFinalNode",
+							"_id": "AAAAAACT0000018=",
+							"_parent": {
+								"$ref": "AAAAAACT0000001="
+							},
+							"name": "Fine (prenotazione scaduta)"
+						},
+						{
+							"_type": "UMLMergeNode",
+							"_id": "AAAAAACT0000019=",
+							"_parent": {
+								"$ref": "AAAAAACT0000001="
+							},
+							"name": ""
+						},
+						{
+							"_type": "UMLAction",
+							"_id": "AAAAAACT0000020=",
+							"_parent": {
+								"$ref": "AAAAAACT0000001="
+							},
+							"name": "Presenta la targa all'ingresso"
+						},
+						{
+							"_type": "UMLAction",
+							"_id": "AAAAAACT0000021=",
+							"_parent": {
+								"$ref": "AAAAAACT0000001="
+							},
+							"name": "Cerca stallo EV prenotato per la targa o libero"
+						},
+						{
+							"_type": "UMLDecisionNode",
+							"_id": "AAAAAACT0000022=",
+							"_parent": {
+								"$ref": "AAAAAACT0000001="
+							},
+							"name": "Stallo disponibile?"
+						},
+						{
+							"_type": "UMLAction",
+							"_id": "AAAAAACT0000023=",
+							"_parent": {
+								"$ref": "AAAAAACT0000001="
+							},
+							"name": "Rifiuta ingresso"
+						},
+						{
+							"_type": "UMLActivityFinalNode",
+							"_id": "AAAAAACT0000024=",
+							"_parent": {
+								"$ref": "AAAAAACT0000001="
+							},
+							"name": "Fine (nessuno stallo)"
+						},
+						{
+							"_type": "UMLAction",
+							"_id": "AAAAAACT0000025=",
+							"_parent": {
+								"$ref": "AAAAAACT0000001="
+							},
+							"name": "Occupa stallo e avvia conteggio sosta"
+						}
+					],
+					"edges": [
+						{
+							"_type": "UMLControlFlow",
+							"_id": "AAAAAACT0000043=",
+							"_parent": {
+								"$ref": "AAAAAACT0000001="
+							},
+							"name": "",
+							"source": {
+								"$ref": "AAAAAACT0000009="
+							},
+							"target": {
+								"$ref": "AAAAAACT0000010="
+							}
+						},
+						{
+							"_type": "UMLControlFlow",
+							"_id": "AAAAAACT0000045=",
+							"_parent": {
+								"$ref": "AAAAAACT0000001="
+							},
+							"name": "",
+							"source": {
+								"$ref": "AAAAAACT0000010="
+							},
+							"target": {
+								"$ref": "AAAAAACT0000011="
+							},
+							"guard": "vuole prenotare"
+						},
+						{
+							"_type": "UMLControlFlow",
+							"_id": "AAAAAACT0000047=",
+							"_parent": {
+								"$ref": "AAAAAACT0000001="
+							},
+							"name": "",
+							"source": {
+								"$ref": "AAAAAACT0000010="
+							},
+							"target": {
+								"$ref": "AAAAAACT0000019="
+							},
+							"guard": "else"
+						},
+						{
+							"_type": "UMLControlFlow",
+							"_id": "AAAAAACT0000049=",
+							"_parent": {
+								"$ref": "AAAAAACT0000001="
+							},
+							"name": "",
+							"source": {
+								"$ref": "AAAAAACT0000011="
+							},
+							"target": {
+								"$ref": "AAAAAACT0000012="
+							}
+						},
+						{
+							"_type": "UMLControlFlow",
+							"_id": "AAAAAACT0000051=",
+							"_parent": {
+								"$ref": "AAAAAACT0000001="
+							},
+							"name": "",
+							"source": {
+								"$ref": "AAAAAACT0000012="
+							},
+							"target": {
+								"$ref": "AAAAAACT0000013="
+							}
+						},
+						{
+							"_type": "UMLControlFlow",
+							"_id": "AAAAAACT0000053=",
+							"_parent": {
+								"$ref": "AAAAAACT0000001="
+							},
+							"name": "",
+							"source": {
+								"$ref": "AAAAAACT0000013="
+							},
+							"target": {
+								"$ref": "AAAAAACT0000015="
+							}
+						},
+						{
+							"_type": "UMLControlFlow",
+							"_id": "AAAAAACT0000055=",
+							"_parent": {
+								"$ref": "AAAAAACT0000001="
+							},
+							"name": "",
+							"source": {
+								"$ref": "AAAAAACT0000013="
+							},
+							"target": {
+								"$ref": "AAAAAACT0000016="
+							}
+						},
+						{
+							"_type": "UMLActivityInterrupt",
+							"_id": "AAAAAACT0000057=",
+							"_parent": {
+								"$ref": "AAAAAACT0000001="
+							},
+							"name": "",
+							"source": {
+								"$ref": "AAAAAACT0000015="
+							},
+							"target": {
+								"$ref": "AAAAAACT0000019="
+							}
+						},
+						{
+							"_type": "UMLActivityInterrupt",
+							"_id": "AAAAAACT0000059=",
+							"_parent": {
+								"$ref": "AAAAAACT0000001="
+							},
+							"name": "",
+							"source": {
+								"$ref": "AAAAAACT0000016="
+							},
+							"target": {
+								"$ref": "AAAAAACT0000017="
+							}
+						},
+						{
+							"_type": "UMLControlFlow",
+							"_id": "AAAAAACT0000061=",
+							"_parent": {
+								"$ref": "AAAAAACT0000001="
+							},
+							"name": "",
+							"source": {
+								"$ref": "AAAAAACT0000017="
+							},
+							"target": {
+								"$ref": "AAAAAACT0000018="
+							}
+						},
+						{
+							"_type": "UMLControlFlow",
+							"_id": "AAAAAACT0000063=",
+							"_parent": {
+								"$ref": "AAAAAACT0000001="
+							},
+							"name": "",
+							"source": {
+								"$ref": "AAAAAACT0000019="
+							},
+							"target": {
+								"$ref": "AAAAAACT0000020="
+							}
+						},
+						{
+							"_type": "UMLControlFlow",
+							"_id": "AAAAAACT0000065=",
+							"_parent": {
+								"$ref": "AAAAAACT0000001="
+							},
+							"name": "",
+							"source": {
+								"$ref": "AAAAAACT0000020="
+							},
+							"target": {
+								"$ref": "AAAAAACT0000021="
+							}
+						},
+						{
+							"_type": "UMLControlFlow",
+							"_id": "AAAAAACT0000067=",
+							"_parent": {
+								"$ref": "AAAAAACT0000001="
+							},
+							"name": "",
+							"source": {
+								"$ref": "AAAAAACT0000021="
+							},
+							"target": {
+								"$ref": "AAAAAACT0000022="
+							}
+						},
+						{
+							"_type": "UMLControlFlow",
+							"_id": "AAAAAACT0000069=",
+							"_parent": {
+								"$ref": "AAAAAACT0000001="
+							},
+							"name": "",
+							"source": {
+								"$ref": "AAAAAACT0000022="
+							},
+							"target": {
+								"$ref": "AAAAAACT0000023="
+							},
+							"guard": "else"
+						},
+						{
+							"_type": "UMLControlFlow",
+							"_id": "AAAAAACT0000071=",
+							"_parent": {
+								"$ref": "AAAAAACT0000001="
+							},
+							"name": "",
+							"source": {
+								"$ref": "AAAAAACT0000023="
+							},
+							"target": {
+								"$ref": "AAAAAACT0000024="
+							}
+						},
+						{
+							"_type": "UMLControlFlow",
+							"_id": "AAAAAACT0000073=",
+							"_parent": {
+								"$ref": "AAAAAACT0000001="
+							},
+							"name": "",
+							"source": {
+								"$ref": "AAAAAACT0000022="
+							},
+							"target": {
+								"$ref": "AAAAAACT0000025="
+							},
+							"guard": "stallo trovato"
+						}
+					],
+					"groups": [
+						{
+							"_type": "UMLActivityPartition",
+							"_id": "AAAAAACT0000003=",
+							"_parent": {
+								"$ref": "AAAAAACT0000001="
+							},
+							"name": "Automobilista EV"
+						},
+						{
+							"_type": "UMLActivityPartition",
+							"_id": "AAAAAACT0000004=",
+							"_parent": {
+								"$ref": "AAAAAACT0000001="
+							},
+							"name": "Sistema VoltPark"
+						},
+						{
+							"_type": "UMLActivityPartition",
+							"_id": "AAAAAACT0000005=",
+							"_parent": {
+								"$ref": "AAAAAACT0000001="
+							},
+							"name": "Smart Grid"
+						},
+						{
+							"_type": "UMLInterruptibleActivityRegion",
+							"_id": "AAAAAACT0000014=",
+							"_parent": {
+								"$ref": "AAAAAACT0000001="
+							},
+							"name": "Attesa del veicolo"
+						}
+					]
 				}
 			]
 		}
