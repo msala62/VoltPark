@@ -28618,7 +28618,7 @@
 																					"font": "Arial;13;0",
 																					"left": 580,
 																					"top": 515,
-																					"width": 360,
+																					"width": 455,
 																					"height": 25,
 																					"stereotypeLabel": {
 																						"$ref": "AAAAANICFSMLV0135="
@@ -28703,7 +28703,7 @@
 																					"font": "Arial;13;0",
 																					"left": 580,
 																					"top": 540,
-																					"width": 360,
+																					"width": 455,
 																					"height": 55
 																				},
 																				{
@@ -28715,14 +28715,33 @@
 																					"model": {
 																						"$ref": "AAAAANICFSMST0018="
 																					},
-																					"subViews": [],
-																					"visible": false,
+																					"subViews": [
+																						{
+																							"_type": "UMLInternalTransitionView",
+																							"_id": "AAAAANICFIXIT0003=",
+																							"_parent": {
+																								"$ref": "AAAAANICFSMIT0140="
+																							},
+																							"model": {
+																								"$ref": "AAAAANICFSMTR0069="
+																							},
+																							"fillColor": "#e8f5e9",
+																							"font": "Arial;13;0",
+																							"left": 585,
+																							"top": 603,
+																							"width": 445,
+																							"height": 13,
+																							"text": "avanzaTempo(minuti) [socPercentuale < 100%] / incrementaEnergiaESoc(kwh)",
+																							"horizontalAlignment": 0
+																						}
+																					],
+																					"visible": true,
 																					"fillColor": "#e8f5e9",
 																					"font": "Arial;13;0",
 																					"left": 580,
-																					"top": 595,
-																					"width": 360,
-																					"height": 10
+																					"top": 598,
+																					"width": 455,
+																					"height": 26
 																				},
 																				{
 																					"_type": "UMLDecompositionCompartmentView",
@@ -28739,7 +28758,7 @@
 																					"font": "Arial;13;0",
 																					"left": 580,
 																					"top": 595,
-																					"width": 360,
+																					"width": 455,
 																					"height": 10
 																				}
 																			],
@@ -28747,8 +28766,8 @@
 																			"font": "Arial;13;0",
 																			"left": 580,
 																			"top": 515,
-																			"width": 360,
-																			"height": 100,
+																			"width": 455,
+																			"height": 115,
 																			"autoResize": true,
 																			"nameCompartment": {
 																				"$ref": "AAAAANICFSMNC0134="
@@ -29278,7 +29297,7 @@
 																					"font": "Arial;13;0",
 																					"left": 1340,
 																					"top": 840,
-																					"width": 370,
+																					"width": 400,
 																					"height": 25,
 																					"stereotypeLabel": {
 																						"$ref": "AAAAANICFSMLV0170="
@@ -29345,7 +29364,7 @@
 																					"font": "Arial;13;0",
 																					"left": 1340,
 																					"top": 865,
-																					"width": 370,
+																					"width": 400,
 																					"height": 40
 																				},
 																				{
@@ -29357,14 +29376,33 @@
 																					"model": {
 																						"$ref": "AAAAANICFSMST0029="
 																					},
-																					"subViews": [],
-																					"visible": false,
+																					"subViews": [
+																						{
+																							"_type": "UMLInternalTransitionView",
+																							"_id": "AAAAANICFIXIT0005=",
+																							"_parent": {
+																								"$ref": "AAAAANICFSMIT0175="
+																							},
+																							"model": {
+																								"$ref": "AAAAANICFSMTR0081="
+																							},
+																							"fillColor": "#fce8e6",
+																							"font": "Arial;13;0",
+																							"left": 1345,
+																							"top": 912,
+																							"width": 390,
+																							"height": 13,
+																							"text": "avanzaTempo(minuti) / incrementaMinutiOverstay(minuti)",
+																							"horizontalAlignment": 0
+																						}
+																					],
+																					"visible": true,
 																					"fillColor": "#fce8e6",
 																					"font": "Arial;13;0",
 																					"left": 1340,
-																					"top": 905,
-																					"width": 370,
-																					"height": 10
+																					"top": 907,
+																					"width": 400,
+																					"height": 26
 																				},
 																				{
 																					"_type": "UMLDecompositionCompartmentView",
@@ -29381,7 +29419,7 @@
 																					"font": "Arial;13;0",
 																					"left": 1340,
 																					"top": 905,
-																					"width": 370,
+																					"width": 400,
 																					"height": 10
 																				}
 																			],
@@ -29389,8 +29427,8 @@
 																			"font": "Arial;13;0",
 																			"left": 1340,
 																			"top": 840,
-																			"width": 370,
-																			"height": 85,
+																			"width": 400,
+																			"height": 99,
 																			"autoResize": true,
 																			"nameCompartment": {
 																				"$ref": "AAAAANICFSMNC0169="
@@ -30517,7 +30555,7 @@
 																					},
 																					"edgePosition": 1,
 																					"wordWrap": false,
-																					"text": "ribilancia()"
+																					"text": "/ ribilancia()"
 																				},
 																				{
 																					"_type": "EdgeLabelView",
@@ -30754,102 +30792,6 @@
 																		},
 																		{
 																			"_type": "UMLTransitionView",
-																			"_id": "AAAAANICFSMET0235=",
-																			"_parent": {
-																				"$ref": "AAAAANICFSMSD0003="
-																			},
-																			"model": {
-																				"$ref": "AAAAANICFSMTR0069="
-																			},
-																			"subViews": [
-																				{
-																					"_type": "EdgeLabelView",
-																					"_id": "AAAAANICFSMEL0236=",
-																					"_parent": {
-																						"$ref": "AAAAANICFSMET0235="
-																					},
-																					"model": {
-																						"$ref": "AAAAANICFSMTR0069="
-																					},
-																					"visible": false,
-																					"font": "Arial;13;0",
-																					"left": 0,
-																					"top": 0,
-																					"height": 13,
-																					"alpha": 1.5707963267948966,
-																					"distance": 30,
-																					"hostEdge": {
-																						"$ref": "AAAAANICFSMET0235="
-																					},
-																					"edgePosition": 1
-																				},
-																				{
-																					"_type": "EdgeLabelView",
-																					"_id": "AAAAANICFSMEL0237=",
-																					"_parent": {
-																						"$ref": "AAAAANICFSMET0235="
-																					},
-																					"model": {
-																						"$ref": "AAAAANICFSMTR0069="
-																					},
-																					"visible": true,
-																					"font": "Arial;13;0",
-																					"left": 0,
-																					"top": 0,
-																					"width": 300,
-																					"height": 13,
-																					"alpha": 1.5707963267948966,
-																					"distance": 20,
-																					"hostEdge": {
-																						"$ref": "AAAAANICFSMET0235="
-																					},
-																					"edgePosition": 1,
-																					"wordWrap": true,
-																					"text": "avanzaTempo(minuti) [socPercentuale < 100%] / incrementaEnergiaESoc(kwh)"
-																				},
-																				{
-																					"_type": "EdgeLabelView",
-																					"_id": "AAAAANICFSMEL0238=",
-																					"_parent": {
-																						"$ref": "AAAAANICFSMET0235="
-																					},
-																					"model": {
-																						"$ref": "AAAAANICFSMTR0069="
-																					},
-																					"visible": false,
-																					"font": "Arial;13;0",
-																					"left": 0,
-																					"top": 0,
-																					"height": 13,
-																					"alpha": -1.5707963267948966,
-																					"distance": 15,
-																					"hostEdge": {
-																						"$ref": "AAAAANICFSMET0235="
-																					},
-																					"edgePosition": 1
-																				}
-																			],
-																			"font": "Arial;13;0",
-																			"head": {
-																				"$ref": "AAAAANICFSMSV0133="
-																			},
-																			"tail": {
-																				"$ref": "AAAAANICFSMSV0133="
-																			},
-																			"lineStyle": 0,
-																			"points": "690:515;690:445;830:445;830:515",
-																			"nameLabel": {
-																				"$ref": "AAAAANICFSMEL0237="
-																			},
-																			"stereotypeLabel": {
-																				"$ref": "AAAAANICFSMEL0236="
-																			},
-																			"propertyLabel": {
-																				"$ref": "AAAAANICFSMEL0238="
-																			}
-																		},
-																		{
-																			"_type": "UMLTransitionView",
 																			"_id": "AAAAANICFSMET0239=",
 																			"_parent": {
 																				"$ref": "AAAAANICFSMSD0003="
@@ -30933,7 +30875,7 @@
 																				"$ref": "AAAAANICFSMSV0133="
 																			},
 																			"lineStyle": 0,
-																			"points": "640:615;640:840",
+																			"points": "640:630;640:840",
 																			"nameLabel": {
 																				"$ref": "AAAAANICFSMEL0241="
 																			},
@@ -31029,7 +30971,7 @@
 																				"$ref": "AAAAANICFSMSV0145="
 																			},
 																			"lineStyle": 0,
-																			"points": "880:840;880:615",
+																			"points": "880:840;880:630",
 																			"nameLabel": {
 																				"$ref": "AAAAANICFSMEL0245="
 																			},
@@ -31125,7 +31067,7 @@
 																				"$ref": "AAAAANICFSMSV0133="
 																			},
 																			"lineStyle": 1,
-																			"points": "940:568;1340:568",
+																			"points": "1035:568;1340:568",
 																			"nameLabel": {
 																				"$ref": "AAAAANICFSMEL0249="
 																			},
@@ -31230,102 +31172,6 @@
 																			},
 																			"propertyLabel": {
 																				"$ref": "AAAAANICFSMEL0254="
-																			}
-																		},
-																		{
-																			"_type": "UMLTransitionView",
-																			"_id": "AAAAANICFSMET0255=",
-																			"_parent": {
-																				"$ref": "AAAAANICFSMSD0003="
-																			},
-																			"model": {
-																				"$ref": "AAAAANICFSMTR0081="
-																			},
-																			"subViews": [
-																				{
-																					"_type": "EdgeLabelView",
-																					"_id": "AAAAANICFSMEL0256=",
-																					"_parent": {
-																						"$ref": "AAAAANICFSMET0255="
-																					},
-																					"model": {
-																						"$ref": "AAAAANICFSMTR0081="
-																					},
-																					"visible": false,
-																					"font": "Arial;13;0",
-																					"left": 0,
-																					"top": 0,
-																					"height": 13,
-																					"alpha": 1.5707963267948966,
-																					"distance": 30,
-																					"hostEdge": {
-																						"$ref": "AAAAANICFSMET0255="
-																					},
-																					"edgePosition": 1
-																				},
-																				{
-																					"_type": "EdgeLabelView",
-																					"_id": "AAAAANICFSMEL0257=",
-																					"_parent": {
-																						"$ref": "AAAAANICFSMET0255="
-																					},
-																					"model": {
-																						"$ref": "AAAAANICFSMTR0081="
-																					},
-																					"visible": true,
-																					"font": "Arial;13;0",
-																					"left": 0,
-																					"top": 0,
-																					"width": 290,
-																					"height": 13,
-																					"alpha": 1.5707963267948966,
-																					"distance": 20,
-																					"hostEdge": {
-																						"$ref": "AAAAANICFSMET0255="
-																					},
-																					"edgePosition": 1,
-																					"wordWrap": true,
-																					"text": "avanzaTempo(minuti) / incrementaMinutiOverstay(minuti)"
-																				},
-																				{
-																					"_type": "EdgeLabelView",
-																					"_id": "AAAAANICFSMEL0258=",
-																					"_parent": {
-																						"$ref": "AAAAANICFSMET0255="
-																					},
-																					"model": {
-																						"$ref": "AAAAANICFSMTR0081="
-																					},
-																					"visible": false,
-																					"font": "Arial;13;0",
-																					"left": 0,
-																					"top": 0,
-																					"height": 13,
-																					"alpha": -1.5707963267948966,
-																					"distance": 15,
-																					"hostEdge": {
-																						"$ref": "AAAAANICFSMET0255="
-																					},
-																					"edgePosition": 1
-																				}
-																			],
-																			"font": "Arial;13;0",
-																			"head": {
-																				"$ref": "AAAAANICFSMSV0168="
-																			},
-																			"tail": {
-																				"$ref": "AAAAANICFSMSV0168="
-																			},
-																			"lineStyle": 0,
-																			"points": "1600:925;1600:985;1450:985;1450:925",
-																			"nameLabel": {
-																				"$ref": "AAAAANICFSMEL0257="
-																			},
-																			"stereotypeLabel": {
-																				"$ref": "AAAAANICFSMEL0256="
-																			},
-																			"propertyLabel": {
-																				"$ref": "AAAAANICFSMEL0258="
 																			}
 																		}
 																	]
@@ -31529,6 +31375,54 @@
 																									},
 																									"name": "setPotenzaAllocataKw(0.0)"
 																								}
+																							],
+																							"regions": [
+																								{
+																									"_type": "UMLRegion",
+																									"_id": "AAAAANICFIXRG0002=",
+																									"_parent": {
+																										"$ref": "AAAAANICFSMST0018="
+																									},
+																									"vertices": [],
+																									"transitions": [
+																										{
+																											"_type": "UMLTransition",
+																											"_id": "AAAAANICFSMTR0069=",
+																											"_parent": {
+																												"$ref": "AAAAANICFIXRG0002="
+																											},
+																											"source": {
+																												"$ref": "AAAAANICFSMST0018="
+																											},
+																											"target": {
+																												"$ref": "AAAAANICFSMST0018="
+																											},
+																											"kind": "internal",
+																											"guard": "socPercentuale < 100%",
+																											"triggers": [
+																												{
+																													"_type": "UMLEvent",
+																													"_id": "AAAAANICFSMEV0070=",
+																													"_parent": {
+																														"$ref": "AAAAANICFSMTR0069="
+																													},
+																													"name": "avanzaTempo(minuti)",
+																													"kind": "call"
+																												}
+																											],
+																											"effects": [
+																												{
+																													"_type": "UMLOpaqueBehavior",
+																													"_id": "AAAAANICFSMOB0071=",
+																													"_parent": {
+																														"$ref": "AAAAANICFSMTR0069="
+																													},
+																													"name": "incrementaEnergiaESoc(kwh)"
+																												}
+																											]
+																										}
+																									]
+																								}
 																							]
 																						},
 																						{
@@ -31621,6 +31515,53 @@
 																									},
 																									"name": "accumulaPenaleOverstay()"
 																								}
+																							],
+																							"regions": [
+																								{
+																									"_type": "UMLRegion",
+																									"_id": "AAAAANICFIXRG0004=",
+																									"_parent": {
+																										"$ref": "AAAAANICFSMST0029="
+																									},
+																									"vertices": [],
+																									"transitions": [
+																										{
+																											"_type": "UMLTransition",
+																											"_id": "AAAAANICFSMTR0081=",
+																											"_parent": {
+																												"$ref": "AAAAANICFIXRG0004="
+																											},
+																											"source": {
+																												"$ref": "AAAAANICFSMST0029="
+																											},
+																											"target": {
+																												"$ref": "AAAAANICFSMST0029="
+																											},
+																											"kind": "internal",
+																											"triggers": [
+																												{
+																													"_type": "UMLEvent",
+																													"_id": "AAAAANICFSMEV0082=",
+																													"_parent": {
+																														"$ref": "AAAAANICFSMTR0081="
+																													},
+																													"name": "avanzaTempo(minuti)",
+																													"kind": "call"
+																												}
+																											],
+																											"effects": [
+																												{
+																													"_type": "UMLOpaqueBehavior",
+																													"_id": "AAAAANICFSMOB0083=",
+																													"_parent": {
+																														"$ref": "AAAAANICFSMTR0081="
+																													},
+																													"name": "incrementaMinutiOverstay(minuti)"
+																												}
+																											]
+																										}
+																									]
+																								}
 																							]
 																						}
 																					],
@@ -31638,15 +31579,14 @@
 																								"$ref": "AAAAANICFSMPS0017="
 																							},
 																							"kind": "external",
-																							"triggers": [
+																							"effects": [
 																								{
-																									"_type": "UMLEvent",
-																									"_id": "AAAAANICFSMEV0064=",
+																									"_type": "UMLOpaqueBehavior",
+																									"_id": "AAAAANICFIXOB0001=",
 																									"_parent": {
 																										"$ref": "AAAAANICFSMTR0063="
 																									},
-																									"name": "ribilancia()",
-																									"kind": "call"
+																									"name": "ribilancia()"
 																								}
 																							]
 																						},
@@ -31697,42 +31637,6 @@
 																										"$ref": "AAAAANICFSMTR0067="
 																									},
 																									"name": "setPotenzaAllocataKw(0.0)"
-																								}
-																							]
-																						},
-																						{
-																							"_type": "UMLTransition",
-																							"_id": "AAAAANICFSMTR0069=",
-																							"_parent": {
-																								"$ref": "AAAAANICFSMRG0015="
-																							},
-																							"source": {
-																								"$ref": "AAAAANICFSMST0018="
-																							},
-																							"target": {
-																								"$ref": "AAAAANICFSMST0018="
-																							},
-																							"kind": "external",
-																							"guard": "socPercentuale < 100%",
-																							"triggers": [
-																								{
-																									"_type": "UMLEvent",
-																									"_id": "AAAAANICFSMEV0070=",
-																									"_parent": {
-																										"$ref": "AAAAANICFSMTR0069="
-																									},
-																									"name": "avanzaTempo(minuti)",
-																									"kind": "call"
-																								}
-																							],
-																							"effects": [
-																								{
-																									"_type": "UMLOpaqueBehavior",
-																									"_id": "AAAAANICFSMOB0071=",
-																									"_parent": {
-																										"$ref": "AAAAANICFSMTR0069="
-																									},
-																									"name": "incrementaEnergiaESoc(kwh)"
 																								}
 																							]
 																						},
@@ -31847,41 +31751,6 @@
 																									},
 																									"name": "after(15 min)",
 																									"kind": "time"
-																								}
-																							]
-																						},
-																						{
-																							"_type": "UMLTransition",
-																							"_id": "AAAAANICFSMTR0081=",
-																							"_parent": {
-																								"$ref": "AAAAANICFSMRG0015="
-																							},
-																							"source": {
-																								"$ref": "AAAAANICFSMST0029="
-																							},
-																							"target": {
-																								"$ref": "AAAAANICFSMST0029="
-																							},
-																							"kind": "external",
-																							"triggers": [
-																								{
-																									"_type": "UMLEvent",
-																									"_id": "AAAAANICFSMEV0082=",
-																									"_parent": {
-																										"$ref": "AAAAANICFSMTR0081="
-																									},
-																									"name": "avanzaTempo(minuti)",
-																									"kind": "call"
-																								}
-																							],
-																							"effects": [
-																								{
-																									"_type": "UMLOpaqueBehavior",
-																									"_id": "AAAAANICFSMOB0083=",
-																									"_parent": {
-																										"$ref": "AAAAANICFSMTR0081="
-																									},
-																									"name": "incrementaMinutiOverstay(minuti)"
 																								}
 																							]
 																						}
