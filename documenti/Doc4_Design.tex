@@ -245,30 +245,30 @@ La Figura~\ref{fig:cc-view} illustra la vista \emph{Component \& Connector} seco
   jdbc/.style={-{Stealth[length=5pt]}, draw=vpTeal, line width=0.9pt},
   lbl/.style={font=\scriptsize\sffamily, fill=white, inner sep=1.5pt}
 ]
-  \node[comp, fill=vpAmberBg, draw=vpAmber] (web) at (0, 4.4) {\textbf{«component»}\\\textbf{VoltPark Control Room}\\\scriptsize(\code{VP\_web}: Vaadin 24 / Spring Boot)};
-  \node[comp] (facade) at (0, 2.2) {\textbf{«component»}\\\textbf{Application Facade}\\\scriptsize(\code{service.VoltParkFacade})};
+  \node[comp, fill=vpAmberBg, draw=vpAmber] (web) at (0, 5.2) {\textbf{«component»}\\\textbf{VoltPark Control Room}\\\scriptsize(\code{VP\_web}: Vaadin 24 / Spring Boot)};
+  \node[comp] (facade) at (0, 2.8) {\textbf{«component»}\\\textbf{Application Facade}\\\scriptsize(\code{service.VoltParkFacade})};
 
-  \node[comp] (grid) at (-5.0, 0) {\textbf{«component»}\\\textbf{Smart Grid Engine}\\\scriptsize(\code{grid.LoadBalancer} + Strategy)};
+  \node[comp] (grid) at (-5.8, 0) {\textbf{«component»}\\\textbf{Smart Grid Engine}\\\scriptsize(\code{grid.LoadBalancer} + Strategy)};
   \node[comp] (model) at (0, 0) {\textbf{«component»}\\\textbf{Domain \& State Core}\\\scriptsize(\code{model} + \code{state})};
-  \node[comp] (billing) at (5.0, 0) {\textbf{«component»}\\\textbf{Billing Engine}\\\scriptsize(\code{billing.PricingStrategy})};
+  \node[comp] (billing) at (5.8, 0) {\textbf{«component»}\\\textbf{Billing Engine}\\\scriptsize(\code{billing.PricingStrategy})};
 
-  \node[comp] (pers) at (5.0, -2.5) {\textbf{«component»}\\\textbf{Persistence Adapter}\\\scriptsize(\code{H2RicevutaRepository})};
-  \node[ext] (h2) at (0, -2.5) {\textbf{«datastore»}\\\textbf{H2 Embedded DB}\\\scriptsize(\code{./data/voltpark\_db})};
-  \node[ext] (log) at (-5.0, -2.5) {\textbf{«library»}\\\textbf{Apache Log4j2}\\\scriptsize(\code{logs/voltpark.log})};
+  \node[comp] (pers) at (5.8, -3.4) {\textbf{«component»}\\\textbf{Persistence Adapter}\\\scriptsize(\code{H2RicevutaRepository})};
+  \node[ext] (h2) at (0, -3.4) {\textbf{«datastore»}\\\textbf{H2 Embedded DB}\\\scriptsize(\code{./data/voltpark\_db})};
+  \node[ext] (log) at (-5.8, -3.4) {\textbf{«library»}\\\textbf{Apache Log4j2}\\\scriptsize(\code{logs/voltpark.log})};
 
   \draw[sync] (web) -- node[lbl, right] {HTTP/Vaadin $\rightarrow$ API \code{VoltParkFacade}} (facade);
-  \draw[sync] (facade) -- node[lbl, above left] {config / ribilancia} (grid);
-  \draw[sync] (facade) -- node[lbl, right] {stalli / avanzaTempo} (model);
-  \draw[sync] (facade) -- node[lbl, above right] {calcolaRicevuta} (billing);
-  \draw[sync] (facade) to[bend left=18] node[lbl, right] {\code{RicevutaRepository}} (pers);
+  \draw[sync] (facade.south west) -- node[lbl, above left] {config / ribilancia} (grid.north east);
+  \draw[sync] (facade.south) -- node[lbl] {stalli / avanzaTempo} (model.north);
+  \draw[sync] (facade.south east) -- node[lbl, above right] {calcolaRicevuta} (billing.north west);
+  \draw[sync] (facade.east) -- node[lbl, above, pos=0.45] {\code{RicevutaRepository}} (8.4, 2.8) |- (pers.east);
 
-  \draw[sync] (grid) -- node[lbl, above] {ripartisce} (model);
-  \draw[evt] (model.south west) to[bend left=22] node[lbl, below] {\code{GridEventListener}} (grid.south east);
-  \draw[sync] (billing) -- node[lbl, above] {legge sosta/kWh} (model);
+  \draw[sync] (grid.east) -- node[lbl, above] {ripartisce} (model.west);
+  \draw[evt] (model.south west) -- ++(0, -0.75) -| node[lbl, below, pos=0.25] {\code{GridEventListener}} (grid.south east);
+  \draw[sync] (billing.west) -- node[lbl, above] {legge sosta/kWh} (model.east);
 
-  \draw[jdbc] (pers) -- node[lbl, above] {JDBC / SQL} (h2);
-  \draw[evt] (grid) -- node[lbl, left] {eventi log} (log);
-  \draw[evt] (model) -- node[lbl, above left] {transizioni stato} (log);
+  \draw[jdbc] (pers.west) -- node[lbl, above] {JDBC / SQL} (h2.east);
+  \draw[evt] (grid.south) -- node[lbl, left] {eventi log} (log.north);
+  \draw[evt] (model.south) -- ++(0, -1.55) -| node[lbl, below, pos=0.25] {transizioni stato} (log.north east);
 \end{tikzpicture}%
 }
 \caption{Vista \emph{Component \& Connector} dell'architettura VoltPark (Sez. 11.4). \emph{Nota: l'esportazione grafica dedicata del Component Diagram in StarUML \`e pianificata per la versione 1.0.0.}}
@@ -288,14 +288,14 @@ Come richiesto dal corso, le dipendenze esterne sono dichiarate nei file \code{p
 \begin{table}[htbp]
 \centering
 \renewcommand{\arraystretch}{1.18}
-\begin{tabularx}{\textwidth}{@{}p{3.4cm} p{3.6cm} p{2.0cm} X@{}}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{2.3cm} >{\raggedright\arraybackslash}p{4.3cm} p{2.0cm} X@{}}
   \toprule
   \rowcolor{vpIce}
   \textbf{Modulo} & \textbf{Libreria (Maven)} & \textbf{Versione} & \textbf{Ruolo nel progetto} \\
   \midrule
-  \code{VP\_core\_db} & \code{org.apache.logging.log4j} (\code{log4j-core}, \code{log4j-api}) & \code{2.23.1} & Logging strutturato di dominio, rete elettrica e persistenza su console e \code{logs/voltpark.log}. \\
+  \code{VP\_core\_db} & \code{org.apache.logging.log4j}\newline(\code{log4j-core}, \code{log4j-api}) & \code{2.23.1} & Logging strutturato di dominio, rete elettrica e persistenza su console e \code{logs/voltpark.log}. \\
   \code{VP\_core\_db} & \code{com.h2database:h2} & \code{2.2.224} & Database relazionale embedded per persistenza ricevute e test in-memory. \\
-  \code{VP\_core\_db} & \code{org.junit.jupiter:junit-jupiter} & \code{5.10.2} & Suite di unit e integration test in \code{src/test/java} (scope \code{test}). \\
+  \code{VP\_core\_db} & \code{org.junit.jupiter:}\newline\code{junit-jupiter} & \code{5.10.2} & Suite di unit e integration test in \code{src/test/java} (scope \code{test}). \\
   \code{VP\_core\_db} & \code{jacoco-maven-plugin} & \code{0.8.12} & Generazione automatica del report di copertura in \code{target/site/jacoco}. \\
   \code{VP\_web} \emph{(TB3)} & Vaadin 24 + Spring Boot & \code{24.3.10} / \code{3.2.5} & Framework frontend 100\% Java per la dashboard operativa \emph{Control Room}. \\
   \bottomrule
@@ -323,7 +323,7 @@ La Figura~\ref{fig:class-diagram} riporta il \emph{Class Diagram} completo di Vo
 \end{figure}
 
 \subsection{Generazione del codice da UML (MDA con StarUML Rebel)}
-In ottemperanza al requisito del corso che richiede di generare almeno parte delle classi dal \emph{Class Diagram} e di indicarle esplicitamente nella relazione, la Tabella~\ref{tab:mda} distingue i moduli generati tramite il plugin **Rebel 2.4.1** di StarUML v5 da quelli sviluppati manualmente.
+In ottemperanza al requisito del corso che richiede di generare almeno parte delle classi dal \emph{Class Diagram} e di indicarle esplicitamente nella relazione, la Tabella~\ref{tab:mda} distingue i moduli generati tramite il plugin \textbf{Rebel 2.4.1} di StarUML v5 da quelli sviluppati manualmente.
 
 \begin{table}[htbp]
 \centering
@@ -377,7 +377,7 @@ Le Figure~\ref{fig:activity-main} e~\ref{fig:activity-balance} modellano il flus
 
 \begin{figure}[htbp]
   \centering
-  \includegraphics[width=0.96\textwidth]{VoltPark_ActivityDiagram.png}
+  \includegraphics[width=0.90\textwidth, height=0.82\textheight, keepaspectratio]{VoltPark_ActivityDiagram.png}
   \caption{\emph{Activity Diagram} principale: ciclo completo di sosta con ricarica EV.}
   \label{fig:activity-main}
 \end{figure}
