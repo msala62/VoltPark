@@ -14,6 +14,9 @@ import it.unibg.voltpark.model.Stallo;
 // ----------- >>
 
 // ----------- << class.annotations@AAAAAPIF0000020= >>
+/**
+ * Contratto Strategy per il calcolo della tariffa e l'emissione della ricevuta al checkout.
+ */
 // ----------- >>
 public interface PricingStrategy {
     /**
