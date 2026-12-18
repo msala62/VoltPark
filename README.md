@@ -45,19 +45,19 @@ VoltPark modella il ciclo di vita completo della sosta e della ricarica EV nel r
 
 * **Gestione stalli (10 postazioni predefinite):**
   * 4 stalli standard (`STD-01` .. `STD-04`), tariffa oraria **1,50 €/h**.
-  * 6 stalli EV (`EV-01` .. `EV-06`), tariffa oraria **2,00 €/h**, ciascuno dotato di una `Colonnina` da potenza nominale massima $P_{\text{nom}} = 22{,}0\text{ kW}$.
+  * 6 stalli EV (`EV-01` .. `EV-06`), tariffa oraria **2,00 €/h**, ciascuno dotato di una `Colonnina` da potenza nominale massima $P_{\text{nom}} = 22\text{ kW}$.
   * Prenotazione associata alla targa con validità predefinita di **30 minuti** e scadenza automatica; gestione stato di manutenzione (`FUORI_SERVIZIO` / rimessa in servizio).
 * **Sessioni di ricarica EV e gestione overstay:**
   * Profili selezionabili: `ECO` (priorità `1`, **0,45 €/kWh**) e `FAST` (priorità `2`, **0,65 €/kWh**).
   * Avanzamento del tempo simulato con aggiornamento energetico $\Delta E = P_{\text{allocata}} \cdot \Delta t$ e stato di carica (`SoC`) fino al 100%.
-  * Al raggiungimento di $\text{SoC} = 100\%$: potenza azzerata, transizione a `CARICA_COMPLETATA`, notifica alla rete e **grace period di 15 minuti**; oltre la soglia di grazia senza checkout, passaggio a `OCCUPAZIONE_ABUSIVA` con accumulo minuti di penale.
+  * Al raggiungimento del **100% di `SoC`**: potenza azzerata, transizione a `CARICA_COMPLETATA`, notifica alla rete e **grace period di 15 minuti**; oltre la soglia di grazia senza checkout, passaggio a `OCCUPAZIONE_ABUSIVA` con accumulo minuti di penale.
 * **Smart Grid Load Balancing:**
-  * Tetto massimo di potenza complessiva $P_{\max}$ (default **60,0 kW**, modificabile a runtime) con invariante $\sum_i P_i \le P_{\max}$ e $P_i \le 22{,}0\text{ kW}$.
-  * Soglia minima tecnica garantita $P_{\min}$ configurabile in $[1{,}5\text{ kW},\; 11{,}0\text{ kW}]$ (default **3,7 kW**, vincolo $P_{\min} \le P_{\max}$).
+  * Tetto massimo di potenza complessiva $P_{\max}$ (default **60,0 kW**, modificabile a runtime) con invariante $\sum_i P_i \le P_{\max}$ e $P_i \le 22\text{ kW}$.
+  * Soglia minima tecnica garantita $P_{\min}$ configurabile in **[1,5 kW – 11,0 kW]** (default **3,7 kW**, vincolo $P_{\min} \le P_{\max}$).
   * **Sospensione sotto soglia:** nessuna colonnina eroga mai potenza sub-soglia; se la quota calcolata è inferiore a $P_{\min}$, la colonnina passa in `SOSPESA_PER_SOVRACCARICO` (0 kW) e si riattiva automaticamente non appena si libera potenza $\ge P_{\min}$.
   * **3 strategie intercambiabili a runtime:** `EqualSplitStrategy`, `PriorityTierStrategy` (Strict Priority Tier `FAST`/`ECO`) e `FCFSStrategy` (*First Come First Served*).
 * **Tariffazione e persistenza embedded:**
-  * Calcolo ricevuta al checkout: $C_{\text{tot}} = (T_{\text{sosta\_ore}} \cdot c_{\text{ora}}) + (E_{\text{kWh}} \cdot c_{\text{kWh}}) + (\text{minutiOverstay} \cdot 0{,}20\text{ €/min})$.
+  * Calcolo ricevuta al checkout: $C_{\text{tot}} = (T_{\text{ore}} \cdot c_{\text{ora}}) + (E_{\text{kWh}} \cdot c_{\text{kWh}}) + (\text{minutiOverstay} \cdot 0\text{,}20\text{ €/min})$.
   * Persistenza dello storico su database embedded **H2** con percorso relativo (`jdbc:h2:./data/voltpark_db`), senza alcun DBMS o servizio esterno da installare.
 
 ---
@@ -193,9 +193,9 @@ Tutti i documenti e il modello StarUML risiedono nella cartella [`documenti/`](d
 | **Use Case Diagram** | [`VoltPark_UseCaseDiagram.png`](documenti/VoltPark_UseCaseDiagram.png) | Completato |
 | **Sequence Diagram** | [`VoltPark_SequenceDiagram.png`](documenti/VoltPark_SequenceDiagram.png) | Completato |
 | **Activity Diagram** | [`VoltPark_ActivityDiagram.png`](documenti/VoltPark_ActivityDiagram.png), [`VoltPark_ActivityDiagram_BilanciaCarico.png`](documenti/VoltPark_ActivityDiagram_BilanciaCarico.png) | Completato |
-| **Package Diagram** | *Pianificato (TB2)* | Da completare |
-| **Component Diagram** | *Pianificato (TB2)* | Da completare |
-| **State Machine Diagram** | *Pianificato (TB2)* | Da completare |
+| **Package Diagram** | [`VoltPark Package Diagram.png`](documenti/VoltPark%20Package%20Diagram.png) | Completato |
+| **Component Diagram** | [`VoltPark_ComponentDiagram.png`](documenti/VoltPark_ComponentDiagram.png) | Completato |
+| **State Machine Diagram** | [`VoltPark_StateMachineDiagram.png`](documenti/VoltPark_StateMachineDiagram.png) | Completato |
 | **Timing Diagram** | [`VoltPark_TimingDiagram.png`](documenti/VoltPark_TimingDiagram.png) | Completato |
 
 ---
