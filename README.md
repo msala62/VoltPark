@@ -193,9 +193,9 @@ Tutti i documenti e il modello StarUML risiedono nella cartella [`documenti/`](d
 | **Use Case Diagram** | [`VoltPark_UseCaseDiagram.png`](documenti/VoltPark_UseCaseDiagram.png) | Completato |
 | **Sequence Diagram** | [`VoltPark_SequenceDiagram.png`](documenti/VoltPark_SequenceDiagram.png) | Completato |
 | **Activity Diagram** | [`VoltPark_ActivityDiagram.png`](documenti/VoltPark_ActivityDiagram.png), [`VoltPark_ActivityDiagram_BilanciaCarico.png`](documenti/VoltPark_ActivityDiagram_BilanciaCarico.png) | Completato |
-| **Package Diagram** | *Pianificato (TB2)* | Da completare |
-| **Component Diagram** | *Pianificato (TB2)* | Da completare |
-| **State Machine Diagram** | *Pianificato (TB2)* | Da completare |
+| **Package Diagram** | [`VoltPark Package Diagram.png`](documenti/VoltPark%20Package%20Diagram.png) | Completato |
+| **Component Diagram** | [`VoltPark_ComponentDiagram.png`](documenti/VoltPark_ComponentDiagram.png) | Completato |
+| **State Machine Diagram** | [`VoltPark_StateMachineDiagram.png`](documenti/VoltPark_StateMachineDiagram.png) | Completato |
 | **Timing Diagram** | [`VoltPark_TimingDiagram.png`](documenti/VoltPark_TimingDiagram.png) | Completato |
 
 ---
