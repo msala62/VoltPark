@@ -1,0 +1,485 @@
+% !TEX program = pdflatex
+% ==============================================================================
+% VoltPark - Documento 4: Design
+% Corso di Ingegneria del Software - A.A. 2026/27 (Universita' degli Studi di Bergamo)
+% Contenuti: Modelling UML (UML @ Classroom), Software Architecture (Cap. 11),
+%            Software Design, Design Pattern e Metriche (Cap. 12)
+% ==============================================================================
+\documentclass[11pt,a4paper]{article}
+
+% --- Codifica, lingua e tipografia ---
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[italian]{babel}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{csquotes}
+
+% --- Impaginazione ---
+\usepackage[
+  top=2.4cm,
+  bottom=2.4cm,
+  left=2.3cm,
+  right=2.3cm,
+  headheight=15pt
+]{geometry}
+\usepackage{parskip}
+\usepackage{setspace}
+\setstretch{1.08}
+
+% --- Palette colori VoltPark (coerente con Doc 1, Doc 2 e Doc 3) ---
+\usepackage[table]{xcolor}
+\definecolor{vpNavy}{HTML}{123456}
+\definecolor{vpTeal}{HTML}{0E7C7B}
+\definecolor{vpIce}{HTML}{F2F7FA}
+\definecolor{vpGray}{HTML}{4A5568}
+\definecolor{vpLightGray}{HTML}{CBD5E1}
+\definecolor{vpAmber}{HTML}{B45309}
+\definecolor{vpAmberBg}{HTML}{FFFBEB}
+\definecolor{vpGreen}{HTML}{166534}
+\definecolor{vpGreenBg}{HTML}{F0FDF4}
+
+% --- Tabelle, didascalie, liste, box, grafica, header/footer ---
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{caption}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{lastpage}
+\usepackage{titlesec}
+\usepackage[most]{tcolorbox}
+\usepackage[pdfencoding=auto]{hyperref}
+\usepackage{graphicx}
+\usepackage{grffile}
+\usepackage{amsmath}
+\usepackage{eurosym}
+\usepackage{tikz}
+\usetikzlibrary{shapes.geometric, arrows.meta, positioning, fit, backgrounds}
+
+% Elimina gli spazi bianchi tra \rowcolor e le righe di booktabs
+\setlength{\aboverulesep}{0pt}
+\setlength{\belowrulesep}{0pt}
+\setlength{\extrarowheight}{2.5pt}
+
+% Didascalie coerenti con la palette del documento
+\captionsetup{
+  font=small,
+  labelfont={bf, color=vpNavy},
+  skip=6pt
+}
+
+% --- Collegamenti ipertestuali ---
+\hypersetup{
+  colorlinks=true,
+  linkcolor=vpNavy,
+  urlcolor=vpTeal,
+  citecolor=vpNavy,
+  pdftitle={VoltPark - Documento 4: Design},
+  pdfauthor={Matteo Sala, Niccolo' Angotti, Davide Donini}
+}
+
+% --- Stile dei titoli ---
+\titleformat{\section}
+  {\Large\bfseries\color{vpNavy}}
+  {\thesection.}{0.5em}{}[\vspace{-0.35em}{\color{vpTeal}\titlerule[1pt]}]
+\titleformat{\subsection}
+  {\large\bfseries\color{vpNavy}}
+  {\thesubsection}{0.5em}{}
+\titleformat{\subsubsection}
+  {\normalsize\bfseries\color{vpTeal}}
+  {\thesubsubsection}{0.5em}{}
+
+% --- Intestazione e pie' di pagina ---
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\textcolor{vpGray}{\textsc{VoltPark} -- Documento 4: Design}}
+\fancyhead[R]{\small\textcolor{vpGray}{Ingegneria del Software, A.A. 2026/27}}
+\fancyfoot[L]{\small\textcolor{vpGray}{M.\,Sala, N.\,Angotti, D.\,Donini}}
+\fancyfoot[R]{\small\textcolor{vpGray}{Pagina \thepage\ di \pageref{LastPage}}}
+\renewcommand{\headrulewidth}{0.5pt}
+\renewcommand{\footrulewidth}{0.4pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{vpLightGray}\leaders\hrule height \headrulewidth\hfill}}
+\renewcommand{\footrule}{\hbox to\headwidth{\color{vpLightGray}\leaders\hrule height \footrulewidth\hfill}}
+
+% --- Box di nota ---
+\newtcolorbox{vpNote}[1]{
+  colback=vpIce,
+  colframe=vpTeal,
+  fonttitle=\small\bfseries\color{white},
+  coltitle=white,
+  colbacktitle=vpTeal,
+  title=#1,
+  boxrule=0.7pt,
+  arc=2.5pt,
+  left=8pt, right=8pt, top=6pt, bottom=6pt
+}
+
+% --- Macro utili ---
+\newcommand{\code}[1]{\texttt{\small\color{vpNavy}#1}}
+\newcommand{\badge}[2]{\colorbox{#1}{\textcolor{white}{\scriptsize\bfseries\,#2\,}}}
+
+\begin{document}
+
+% ==============================================================================
+% COPERTINA COMPATTA E CRONOLOGIA VERSIONI
+% ==============================================================================
+\thispagestyle{empty}
+
+\begin{tcolorbox}[
+  colback=vpNavy,
+  colframe=vpNavy,
+  arc=3pt,
+  left=14pt, right=14pt, top=14pt, bottom=14pt
+]
+  {\small\color{vpLightGray}\textsc{Universit\`a degli Studi di Bergamo -- Corso di Ingegneria del Software (A.A. 2026/27)}}\\[5pt]
+  {\LARGE\bfseries\color{white} VoltPark -- Documento 4: Design}\\[5pt]
+  {\normalsize\color{vpLightGray} Architettura Software, Modellazione UML (MDA), Design Pattern e Metriche di Qualit\`a}
+\end{tcolorbox}
+
+\vspace{0.35cm}
+
+\begin{tcolorbox}[
+  colback=vpIce,
+  colframe=vpLightGray,
+  arc=2.5pt,
+  left=10pt, right=10pt, top=6pt, bottom=6pt
+]
+\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\linewidth}{@{}>{\bfseries\color{vpNavy}}l X >{\bfseries\color{vpNavy}}l X@{}}
+  Progetto: & VoltPark (Smart Parking \& EV Charging) & Versione: & 0.9.0 \\
+  Autori: & N.\,Angotti (resp.), M.\,Sala, D.\,Donini & Data: & 17/12/2026 \\
+  Docenti: & Prof.\,A.\,Gargantini, Dott.ssa S.\,Bonfanti & Repository: & \code{github.com/msala62/VoltPark} \\
+\end{tabularx}
+\end{tcolorbox}
+
+\vspace{0.35cm}
+
+\subsection*{Cronologia delle versioni}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\textwidth}{@{}l l l X@{}}
+  \toprule
+  \rowcolor{vpIce}
+  \textbf{Versione} & \textbf{Data} & \textbf{Autore} & \textbf{Descrizione delle modifiche} \\
+  \midrule
+  0.9.0 & 17/12/2026 & N.\,Angotti & Stesura completa di architettura software (3 viste), modellazione UML (Class, Package, State Machine, Sequence, Activity, Timing), generazione MDA, Design Pattern GoF, metriche di accoppiamento DAG e complessit\`a ciclomatica di McCabe. \\
+  1.0.0 & \textit{in corso} & N.\,Angotti & Inserimento export PNG definitivo del \emph{Component Diagram} StarUML e consuntivo delle metriche statiche post-sviluppo di \code{VP\_web} (TB3/TB4). \\
+  \bottomrule
+\end{tabularx}
+
+\vspace{0.4cm}
+\tableofcontents
+\newpage
+
+% ==============================================================================
+% SEZIONE 1 - INTRODUZIONE
+% ==============================================================================
+\section{Introduzione}
+
+Il presente documento costituisce il \textbf{Documento 4 -- Design} del sistema \textbf{VoltPark} e documenta l'architettura software (Capitolo~11 del corso), la progettazione dettagliata orientata agli oggetti, i diagrammi UML realizzati in StarUML v5, i Design Pattern adottati e le prime misurazioni statiche sul codice (Capitolo~12).
+
+\subsection{Organizzazione degli artefatti di modellazione}
+Tutti i sorgenti di modellazione e le immagini esportate in alta risoluzione risiedono nella cartella \code{documenti/} del repository:
+\begin{itemize}[leftmargin=1.5em, itemsep=2pt]
+  \item \code{documenti/VoltPark\_Model.mdj}: progetto unico StarUML v5 contenente i modelli e gli otto diagrammi realizzati finora (\emph{Class}, \emph{Package}, \emph{Use Case}, \emph{State Machine}, \emph{Sequence}, due \emph{Activity} e \emph{Timing}).
+  \item \code{documenti/VoltPark\_*.png} e \code{documenti/VoltPark Package Diagram.png}: immagini esportate direttamente da StarUML v5 e incluse nel presente documento e nel Documento~3 (\emph{Requisiti}).
+  \item \code{codice/VP\_core\_db/} e \code{codice/VP\_web/}: i due progetti Eclipse Maven che traducono in Java 21 l'architettura progettata.
+\end{itemize}
+
+Per lo \emph{Use Case Diagram} e le relative schede operative si rimanda al Documento~3 (\code{documenti/Requisiti.pdf}, Sezione~3), nel quale il diagramma \`e stato integrato insieme alla specifica IEEE~830.
+
+% ==============================================================================
+% SEZIONE 2 - SOFTWARE ARCHITECTURE (Capitolo 11)
+% ==============================================================================
+\section{Architettura Software}
+\label{sec:architettura}
+
+L'architettura di VoltPark \`e guidata dai quattro attributi di qualit\`a prioritari stabiliti nel \emph{Project Plan}: \textbf{Affidabilit\`a}, \textbf{Manutenibilit\`a}, \textbf{Testabilit\`a} e \textbf{Portabilit\`a}. La scelta fondamentale consiste nel separare nettamente la logica di dominio, di rete e di persistenza (\code{VP\_core\_db}) dallo strato di presentazione web (\code{VP\_web}), evitando qualsiasi dipendenza circolare tra i package.
+
+\subsection{Stili architetturali e Architectural Views}
+Il sistema combina due stili architetturali principali:
+\begin{itemize}[leftmargin=1.5em, itemsep=3pt]
+  \item \textbf{Layered Architecture (Multistrato):} ogni strato utilizza esclusivamente le astrazioni esposte dagli strati sottostanti, imponendo una struttura strettamente gerarchica e aciclica (\emph{Directed Acyclic Graph}, DAG).
+  \item \textbf{Event-Driven / Publish-Subscribe:} le colonnine EV (\code{model}) non invocano direttamente il gestore di rete, ma notificano eventi di cambio stato tramite l'interfaccia \code{GridEventListener}; il \code{LoadBalancer} (\code{grid}) reagisce in modo asincrono dal punto di vista logico (e sincrono nella simulazione deterministica) rieseguendo il ribilanciamento.
+\end{itemize}
+
+In conformit\`a al Capitolo~11, l'architettura \`e descritta attraverso tre viste complementari (\emph{Module View}, \emph{Component \& Connector View} e \emph{Deployment View}).
+
+\subsubsection{Vista Logica / Moduli (Package Diagram)}
+La Figura~\ref{fig:package} mostra il \emph{Package Diagram} modellato in StarUML v5. L'architettura si articola in sette package sotto \code{it.unibg.voltpark}:
+\begin{enumerate}[leftmargin=1.6em, itemsep=2pt]
+  \item \code{state}: definisce il contratto \code{StatoColonnina}, l'interfaccia di inversione delle dipendenze \code{ColonninaContext} e i 7 stati concreti; non ha alcuna dipendenza interna.
+  \item \code{model}: racchiude le entit\`a di dominio (\code{Stallo}, \code{StalloStandard}, \code{StalloEV}, \code{Colonnina}, \code{SessioneRicarica}, \code{Prenotazione}) e l'interfaccia \code{GridEventListener}; dipende solo da \code{state}.
+  \item \code{grid}: contiene \code{LoadBalancer} e le strategie di bilanciamento (\code{LoadBalancingStrategy}); dipende da \code{model} e \code{state}.
+  \item \code{billing}: definisce \code{RicevutaPagamento}, \code{PricingStrategy} e \code{StandardPricingStrategy}; dipende da \code{model} e \code{state}.
+  \item \code{persistence}: espone \code{RicevutaRepository} e l'implementazione JDBC \code{H2RicevutaRepository}; dipende solo da \code{billing} e \code{model} (nessuna dipendenza da \code{grid} o \code{service}).
+  \item \code{service}: ospita \code{VoltParkFacade}, punto di ingresso unificato che coordina i cinque strati sottostanti.
+  \item \code{web} (modulo \code{VP\_web}): ospita l'applicazione Spring Boot / Vaadin 24 (\code{VoltParkWebApplication}, \code{MainView}) e dipende unidirezionalmente da \code{service}, \code{model}, \code{grid} e \code{billing}.
+\end{enumerate}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.92\textwidth]{VoltPark Package Diagram.png}
+  \caption{Vista logica dei moduli: \emph{Package Diagram} di VoltPark con architettura DAG aciclica.}
+  \label{fig:package}
+\end{figure}
+
+\begin{vpNote}{Eliminazione dei cicli tra \code{model} e \code{state}}
+In un'implementazione ingenua dello State Pattern, le classi stato in \code{state} dovrebbero importare \code{Colonnina} da \code{model}, creando un ciclo bidirezionale \code{model} $\leftrightarrow$ \code{state}. VoltPark risolve il problema applicando il \emph{Dependency Inversion Principle}: \code{state} definisce l'interfaccia \code{ColonninaContext} e \code{Colonnina} in \code{model} la implementa, garantendo dipendenza unidirezionale \code{model} $\rightarrow$ \code{state}.
+\end{vpNote}
+
+\subsubsection{Vista Componenti e Connettori (Sez. 11.4)}
+La Figura~\ref{fig:cc-view} illustra la vista \emph{Component \& Connector} secondo lo stile multistrato combinato con \emph{Facade} e \emph{Publish-Subscribe}. I componenti interagiscono mediante tre tipologie di connettori: chiamate procedurali sincrone verso le interfacce esposte, notifica di eventi \emph{Observer} (\code{GridEventListener}) e connessioni JDBC locali verso il database embedded H2.
+
+\begin{figure}[htbp]
+\centering
+\resizebox{0.97\textwidth}{!}{%
+\begin{tikzpicture}[
+  font=\footnotesize\sffamily,
+  comp/.style={rectangle, rounded corners=4pt, draw=vpNavy, fill=vpIce, line width=1pt,
+               align=center, minimum width=3.4cm, minimum height=1.25cm, inner sep=6pt},
+  ext/.style={rectangle, rounded corners=4pt, draw=vpTeal, fill=vpGreenBg, dashed, line width=1pt,
+              align=center, minimum width=3.1cm, minimum height=1.1cm, inner sep=6pt},
+  sync/.style={-{Stealth[length=5pt]}, draw=vpNavy, line width=0.9pt},
+  evt/.style={-{Stealth[length=5pt]}, draw=vpAmber, dashed, line width=0.9pt},
+  jdbc/.style={-{Stealth[length=5pt]}, draw=vpTeal, line width=0.9pt},
+  lbl/.style={font=\scriptsize\sffamily, fill=white, inner sep=1.5pt}
+]
+  \node[comp, fill=vpAmberBg, draw=vpAmber] (web) at (0, 5.2) {\textbf{«component»}\\\textbf{VoltPark Control Room}\\\scriptsize(\code{VP\_web}: Vaadin 24 / Spring Boot)};
+  \node[comp] (facade) at (0, 2.8) {\textbf{«component»}\\\textbf{Application Facade}\\\scriptsize(\code{service.VoltParkFacade})};
+
+  \node[comp] (grid) at (-5.8, 0) {\textbf{«component»}\\\textbf{Smart Grid Engine}\\\scriptsize(\code{grid.LoadBalancer} + Strategy)};
+  \node[comp] (model) at (0, 0) {\textbf{«component»}\\\textbf{Domain \& State Core}\\\scriptsize(\code{model} + \code{state})};
+  \node[comp] (billing) at (5.8, 0) {\textbf{«component»}\\\textbf{Billing Engine}\\\scriptsize(\code{billing.PricingStrategy})};
+
+  \node[comp] (pers) at (5.8, -3.4) {\textbf{«component»}\\\textbf{Persistence Adapter}\\\scriptsize(\code{H2RicevutaRepository})};
+  \node[ext] (h2) at (0, -3.4) {\textbf{«datastore»}\\\textbf{H2 Embedded DB}\\\scriptsize(\code{./data/voltpark\_db})};
+  \node[ext] (log) at (-5.8, -3.4) {\textbf{«library»}\\\textbf{Apache Log4j2}\\\scriptsize(\code{logs/voltpark.log})};
+
+  \draw[sync] (web) -- node[lbl, right] {HTTP/Vaadin $\rightarrow$ API \code{VoltParkFacade}} (facade);
+  \draw[sync] (facade.south west) -- node[lbl, above left] {config / ribilancia} (grid.north east);
+  \draw[sync] (facade.south) -- node[lbl] {stalli / avanzaTempo} (model.north);
+  \draw[sync] (facade.south east) -- node[lbl, above right] {calcolaRicevuta} (billing.north west);
+  \draw[sync] (facade.east) -- node[lbl, above, pos=0.45] {\code{RicevutaRepository}} (8.4, 2.8) |- (pers.east);
+
+  \draw[sync] (grid.east) -- node[lbl, above] {ripartisce} (model.west);
+  \draw[evt] (model.south west) -- ++(0, -0.75) -| node[lbl, below, pos=0.25] {\code{GridEventListener}} (grid.south east);
+  \draw[sync] (billing.west) -- node[lbl, above] {legge sosta/kWh} (model.east);
+
+  \draw[jdbc] (pers.west) -- node[lbl, above] {JDBC / SQL} (h2.east);
+  \draw[evt] (grid.south) -- node[lbl, left] {eventi log} (log.north);
+  \draw[evt] (model.south) -- ++(0, -1.55) -| node[lbl, below, pos=0.25] {transizioni stato} (log.north east);
+\end{tikzpicture}%
+}
+\caption{Vista \emph{Component \& Connector} dell'architettura VoltPark (Sez. 11.4). \emph{Nota: l'esportazione grafica dedicata del Component Diagram in StarUML \`e pianificata per la versione 1.0.0.}}
+\label{fig:cc-view}
+\end{figure}
+
+\subsubsection{Vista di Deployment / Esecuzione}
+In coerenza con il requisito di portabilit\`a senza servizi esterni, l'intera applicazione viene eseguita localmente sulla stessa JVM (Java 21):
+\begin{itemize}[leftmargin=1.5em, itemsep=2pt]
+  \item \textbf{Nodo Web (\code{VP\_web}):} applicazione Spring Boot con container Tomcat embedded in ascolto su \code{http://localhost:8080}, che include \code{VP\_core\_db} come dipendenza Maven (\code{0.0.1-SNAPSHOT}).
+  \item \textbf{Storage locale embedded:} database H2 su file relativo (\code{jdbc:h2:./data/voltpark\_db;AUTO\_SERVER=FALSE}) e file di log Log4j2 (\code{logs/voltpark.log}), entrambi esclusi dal controllo di versione Git tramite \code{.gitignore}.
+\end{itemize}
+
+\subsection{Librerie esterne gestite tramite Maven}
+Come richiesto dal corso, le dipendenze esterne sono dichiarate nei file \code{pom.xml} e risolte automaticamente da Maven (Tabella~\ref{tab:maven}).
+
+\begin{table}[htbp]
+\centering
+\renewcommand{\arraystretch}{1.18}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{2.3cm} >{\raggedright\arraybackslash}p{4.3cm} p{2.0cm} X@{}}
+  \toprule
+  \rowcolor{vpIce}
+  \textbf{Modulo} & \textbf{Libreria (Maven)} & \textbf{Versione} & \textbf{Ruolo nel progetto} \\
+  \midrule
+  \code{VP\_core\_db} & \code{org.apache.logging.log4j}\newline(\code{log4j-core}, \code{log4j-api}) & \code{2.23.1} & Logging strutturato di dominio, rete elettrica e persistenza su console e \code{logs/voltpark.log}. \\
+  \code{VP\_core\_db} & \code{com.h2database:h2} & \code{2.2.224} & Database relazionale embedded per persistenza ricevute e test in-memory. \\
+  \code{VP\_core\_db} & \code{org.junit.jupiter:}\newline\code{junit-jupiter} & \code{5.10.2} & Suite di unit e integration test in \code{src/test/java} (scope \code{test}). \\
+  \code{VP\_core\_db} & \code{jacoco-maven-plugin} & \code{0.8.12} & Generazione automatica del report di copertura in \code{target/site/jacoco}. \\
+  \code{VP\_web} \emph{(TB3)} & Vaadin 24 + Spring Boot & \code{24.3.10} / \code{3.2.5} & Framework frontend 100\% Java per la dashboard operativa \emph{Control Room}. \\
+  \bottomrule
+\end{tabularx}
+\caption{Librerie e plugin Maven configurati nei progetti Eclipse di VoltPark.}
+\label{tab:maven}
+\end{table}
+
+% ==============================================================================
+% SEZIONE 3 - MODELLAZIONE UML E APPROCCIO MDA
+% ==============================================================================
+\section{Modellazione UML e Approccio MDA}
+\label{sec:uml}
+
+L'intera modellazione strutturale e comportamentale \`e raccolta nel progetto unico \code{documenti/VoltPark\_Model.mdj} (StarUML v5). Di seguito vengono presentati i diagrammi di progettazione e il bilancio tra codice generato via MDA e codice implementato manualmente.
+
+\subsection{Class Diagram}
+La Figura~\ref{fig:class-diagram} riporta il \emph{Class Diagram} completo di VoltPark (31 tipi tra classi, interfacce, \code{record} ed \code{enum} distribuiti nei 7 package), consolidato attraverso tre iterazioni incrementali su GitHub (PR \#13, \#15 e \#17). Rispetto alla bozza iniziale di TB1, il diagramma introduce esplicitamente l'entit\`a \code{SessioneRicarica} (con \code{istanteAvvio} simulato), l'astrazione \code{RicevutaRepository} davanti a \code{H2RicevutaRepository}, la \code{PricingStrategy} e tutte le relazioni verso gli enumerati \code{StatoStallo} e \code{ProfiloRicarica}.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{VoltPark_ClassDiagram.png}
+  \caption{\emph{Class Diagram} completo di VoltPark sui 7 package architetturali (StarUML v5).}
+  \label{fig:class-diagram}
+\end{figure}
+
+\subsection{Generazione del codice da UML (MDA con StarUML Rebel)}
+In ottemperanza al requisito del corso che richiede di generare almeno parte delle classi dal \emph{Class Diagram} e di indicarle esplicitamente nella relazione, la Tabella~\ref{tab:mda} distingue i moduli generati tramite il plugin \textbf{Rebel 2.4.1} di StarUML v5 da quelli sviluppati manualmente.
+
+\begin{table}[htbp]
+\centering
+\renewcommand{\arraystretch}{1.18}
+\begin{tabularx}{\textwidth}{@{}p{3.0cm} p{3.8cm} X@{}}
+  \toprule
+  \rowcolor{vpIce}
+  \textbf{Package} & \textbf{Classi / Interfacce} & \textbf{Modalit\`a di generazione e raffinamento} \\
+  \midrule
+  \code{grid} & \code{LoadBalancingStrategy}, \code{EqualSplitStrategy}, \code{PriorityTierStrategy}, \code{FCFSStrategy}, \code{LoadBalancer} & \textbf{Generazione MDA da StarUML} con Rebel 2.4.1 (commit \code{aac374d}, PR \#19); corpi dei metodi, logging Log4j2 e 4 suite di test JUnit~5 implementati manualmente preservando i blocchi marcati da Rebel. \\
+  \code{state}, \code{model} & \code{StatoColonnina}, \code{ColonninaContext}, 7 stati concreti, \code{Stallo*}, \code{Colonnina}, \code{Prenotazione}, \code{ProfiloRicarica} & \textbf{Scrittura manuale iniziale} in TB1, poi riallineata bidirezionalmente nel \emph{Class Diagram} (PR \#15 e \#17, con estrazione di \code{SessioneRicarica} prevista nel refactoring TB3). \\
+  \code{billing}, \code{persistence}, \code{service}, \code{web} & \code{PricingStrategy}, \code{RicevutaPagamento}, \code{H2RicevutaRepository}, \code{VoltParkFacade}, \code{MainView} & Modellate nel \emph{Class Diagram}; generazione scheletri con Rebel e implementazione pianificate in TB3. \\
+  \bottomrule
+\end{tabularx}
+\caption{Tracciabilit\`a tra \emph{Class Diagram} StarUML e codice Java (approccio MDA).}
+\label{tab:mda}
+\end{table}
+
+\subsection{State Machine Diagram (\code{Colonnina})}
+La Figura~\ref{fig:fsm} rappresenta il ciclo di vita completo della \code{Colonnina} (\code{VoltPark State Machine Diagram - Colonnina} associato a \code{model.Colonnina}). Il diagramma utilizza gli elementi avanzati della notazione UML~2.x:
+\begin{itemize}[leftmargin=1.5em, itemsep=2pt]
+  \item \textbf{Stati semplici} con azioni \code{entry}/\code{do}: \code{Libera}, \code{Prenotata} e \code{FuoriServizio}.
+  \item \textbf{Stato composto \code{SessioneAttiva}} (\code{entry / creaSessioneRicarica(...)}, \code{exit / resetParametriSessione()}) con regione interna contenente lo pseudostato \code{initial}, lo pseudostato \code{choice} (\code{/ ribilancia()} con guardie \code{[quotaKw >= Pmin]} e \code{[quotaKw < Pmin]}) e i quattro sottostati \code{InErogazione}, \code{SospesaPerSovraccarico}, \code{CaricaCompletata} e \code{OccupazioneAbusiva}.
+  \item \textbf{Transizioni \code{internal}:} l'avanzamento del tempo \code{avanzaTempo(minuti)} dentro \code{InErogazione} (con guardia \code{[socPercentuale < 100\%]}) e dentro \code{OccupazioneAbusiva} \`e modellato come transizione interna, evitando la riesecuzione indesiderata di \code{entry}/\code{exit} a ogni tick simulato.
+  \item \textbf{Eventi temporali e group transitions:} \code{after(30 min) [prenotazione.isScaduta()]} su \code{Prenotata}, \code{after(15 min) [minutiPostCarica > 15]} da \code{CaricaCompletata} a \code{OccupazioneAbusiva}, e transizioni dai bordi di \code{SessioneAttiva} per \code{terminaSessione()} e \code{impostaManutenzione()}.
+\end{itemize}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{VoltPark_StateMachineDiagram.png}
+  \caption{\emph{State Machine Diagram} della \code{Colonnina} con stato composto \code{SessioneAttiva}, \code{choice} ed eventi temporali.}
+  \label{fig:fsm}
+\end{figure}
+
+\subsection{Sequence Diagram}
+La Figura~\ref{fig:sequence} descrive l'interazione end-to-end tra le otto \emph{lifeline} (\code{utente}, \code{view}, \code{facade}, \code{col}, \code{sessione}, \code{stato}, \code{lb}, \code{strat}) lungo l'intero scenario di ricarica EV: configurazione e avvio della \code{SessioneRicarica}, notifica \emph{Observer} al \code{LoadBalancer}, delega polimorfica alla \code{LoadBalancingStrategy}, transizione sullo State Pattern (\code{riprendiErogazione} o \code{sospendiPerSovraccarico}), avanzamento temporale fino al raggiungimento di $\text{SoC} = 100\%$ e ribilanciamento al checkout.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{VoltPark_SequenceDiagram.png}
+  \caption{\emph{Sequence Diagram}: scenario completo di ricarica EV e \emph{Smart Grid Load Balancing}.}
+  \label{fig:sequence}
+\end{figure}
+
+\subsection{Activity Diagrams}
+Le Figure~\ref{fig:activity-main} e~\ref{fig:activity-balance} modellano il flusso comportamentale del sistema a due livelli di dettaglio:
+\begin{itemize}[leftmargin=1.5em, itemsep=2pt]
+  \item \textbf{Flusso complessivo di sosta e ricarica EV} (Figura~\ref{fig:activity-main}, organizzato in partizioni/swimlane per \emph{Automobilista EV}, \emph{Sistema VoltPark} e \emph{Smart Grid}, con nodi decisionali, fork/join per il monitoraggio parallelo di sosta e ricarica, e sotto-attivit\`a strutturate per attesa ed erogazione).
+  \item \textbf{Sotto-flusso algoritmico di bilanciamento del carico} (Figura~\ref{fig:activity-balance}), che esplicita la selezione della strategia, il controllo della soglia minima $P_{\min}$ e lo \emph{shedding} delle colonnine eccedenti.
+\end{itemize}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.90\textwidth, height=0.82\textheight, keepaspectratio]{VoltPark_ActivityDiagram.png}
+  \caption{\emph{Activity Diagram} principale: ciclo completo di sosta con ricarica EV.}
+  \label{fig:activity-main}
+\end{figure}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.78\textwidth]{VoltPark_ActivityDiagram_BilanciaCarico.png}
+  \caption{\emph{Activity Diagram} di dettaglio per l'attivit\`a \emph{Bilancia carico}.}
+  \label{fig:activity-balance}
+\end{figure}
+
+\subsection{Timing Diagram}
+Per soddisfare il requisito di presentare almeno un diagramma tra \emph{Communication} e \emph{Timing Diagram}, la Figura~\ref{fig:timing} illustra l'evoluzione temporale dello stato e della potenza allocata tra sei lifeline in uno scenario di sovraccarico della rete con priorit\`a \code{FAST}/\code{ECO}, mostrando visivamente la sospensione sotto $P_{\min}$ e la riattivazione automatica alla liberazione di carico.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{VoltPark_TimingDiagram.png}
+  \caption{\emph{Timing Diagram}: evoluzione temporale delle colonnine in scenario di sovraccarico e priorit\`a \code{FAST}.}
+  \label{fig:timing}
+\end{figure}
+
+% ==============================================================================
+% SEZIONE 4 - DESIGN PATTERN APPLICATI (Capitolo 12)
+% ==============================================================================
+\section{Design Pattern Applicati}
+\label{sec:pattern}
+
+In linea con i principi di basso accoppiamento ed estensibilit\`a (Capitolo~12), il progetto applica quattro pattern progettuali consolidati, riepilogati nella Tabella~\ref{tab:patterns}.
+
+\begin{table}[htbp]
+\centering
+\renewcommand{\arraystretch}{1.2}
+\begin{tabularx}{\textwidth}{@{}p{3.0cm} p{4.2cm} X@{}}
+  \toprule
+  \rowcolor{vpIce}
+  \textbf{Pattern} & \textbf{Partecipanti in VoltPark} & \textbf{Problema risolto e vantaggio progettuale} \\
+  \midrule
+  \textbf{State (GoF)} & \code{Colonnina} (Context), \code{ColonninaContext}, \code{StatoColonnina} (State), 7 classi \code{Stato*} (ConcreteState) & Elimina blocchi \code{switch}/\code{if} monolitici nella gestione dei 7 stati della colonnina; ogni stato incapsula le proprie transizioni lecite e lancia \code{IllegalStateException} per operazioni invalide. \\
+  \textbf{Strategy (GoF)} & \code{LoadBalancer} / \code{VoltParkFacade} (Context), \code{LoadBalancingStrategy}, \code{EqualSplitStrategy}, \code{PriorityTierStrategy}, \code{FCFSStrategy}; \code{PricingStrategy}, \code{StandardPricingStrategy} & Rende intercambiabili a runtime sia gli algoritmi di ripartizione del carico elettrico sia le politiche tariffarie senza modificare il \code{LoadBalancer} o la \code{VoltParkFacade} (principio Open/Closed). \\
+  \textbf{Observer (GoF)} & \code{Colonnina} (Subject), \code{GridEventListener} (Observer), \code{LoadBalancer} (ConcreteObserver) & Disaccoppia il modello delle colonnine dal motore di rete: ogni avvio, completamento carica, checkout o manutenzione notifica automaticamente il \code{LoadBalancer} senza cicli tra package. \\
+  \textbf{Facade \& Repository} & \code{VoltParkFacade} (\code{service}), \code{RicevutaRepository} e \code{H2RicevutaRepository} (\code{persistence}) & \code{Facade} offre alla UI Vaadin un punto d'accesso unico e coerente verso i sottosistemi; \code{Repository} isola JDBC/H2 dietro un'interfaccia sostituibile nei test unitari. \\
+  \bottomrule
+\end{tabularx}
+\caption{Design Pattern adottati nell'architettura di VoltPark.}
+\label{tab:patterns}
+\end{table}
+
+% ==============================================================================
+% SEZIONE 5 - METRICHE DI DESIGN E COMPLESSITA' (Capitolo 12)
+% ==============================================================================
+\section{Metriche di Design e Complessit\`a Ciclomatica}
+\label{sec:metriche}
+
+In questa sezione vengono riportate le prime misurazioni statiche sul design dei package e sul codice gi\`a implementato in \code{codice/VP\_core\_db/}, in attesa della suite di misurazione completa con JDepend, SonarLint, PMD e JaCoCo prevista nel Timebox~4 (Documenti~5 e~6).
+
+\subsection{Metriche di accoppiamento e stabilit\`a dei package (DAG)}
+A partire dalle dipendenze tra package formalizzate in \code{VoltPark\_Model.mdj}, la Tabella~\ref{tab:pkg-metrics} calcola per ciascun package l'accoppiamento afferente ($C_a$, numero di package esterni che dipendono dal package), l'accoppiamento efferente ($C_e$, numero di package esterni da cui il package dipende) e l'indice di instabilit\`a di Martin:
+\[
+  I = \frac{C_e}{C_a + C_e} \in [0,\, 1]
+\]
+
+\begin{table}[htbp]
+\centering
+\renewcommand{\arraystretch}{1.18}
+\begin{tabularx}{\textwidth}{@{}p{2.4cm} c c c c X@{}}
+  \toprule
+  \rowcolor{vpIce}
+  \textbf{Package} & \textbf{Tipi UML} & \textbf{$C_a$} & \textbf{$C_e$} & \textbf{Instabilit\`a $I$} & \textbf{Osservazioni architetturali} \\
+  \midrule
+  \code{state} & 9 & 4 & 0 & $0{,}00$ & Nucleo massimamente stabile (\code{ColonninaContext}, \code{StatoColonnina}). \\
+  \code{model} & 9 & 5 & 1 & $0{,}17$ & Modello di dominio riusabile da tutti gli strati superiori. \\
+  \code{billing} & 3 & 3 & 2 & $0{,}40$ & Dipende solo da \code{model}/\code{state}; espone \code{RicevutaPagamento}. \\
+  \code{grid} & 5 & 2 & 2 & $0{,}50$ & Motore di carico isolato dietro \code{GridEventListener}. \\
+  \code{persistence} & 2 & 1 & 2 & $0{,}67$ & Adattatore H2 isolato da \code{grid} e \code{service}. \\
+  \code{service} & 1 & 1 & 5 & $0{,}83$ & Orchestratore applicativo (\code{VoltParkFacade}). \\
+  \code{web} & 2 & 0 & 4 & $1{,}00$ & Strato di presentazione puro (massimamente flessibile). \\
+  \bottomrule
+\end{tabularx}
+\caption{Metriche di accoppiamento ($C_a$, $C_e$) e instabilit\`a ($I$) sui 7 package di VoltPark (0 cicli).}
+\label{tab:pkg-metrics}
+\end{table}
+
+I valori di $I$ crescono monotonicamente dagli strati interni ($0{,}00$--$0{,}17$) verso lo strato di presentazione ($1{,}00$): ci\`o conferma il rispetto dello \emph{Stable Dependencies Principle} (SDP), secondo cui ogni package dipende esclusivamente da package pi\`u stabili di s\'e. Sul codice sorgente gi\`a implementato in \code{codice/VP\_core\_db/src/main/java} si contano attualmente 22 file Java (1\,136 righe non vuote complessive): \code{state} (9 file, 302 righe), \code{model} (8 file, 319 righe) e \code{grid} (5 file, 515 righe).
+
+\subsection{Calcolo della complessit\`a ciclomatica di McCabe}
+Come richiesto dal Capitolo~12, calcoliamo la complessit\`a ciclomatica di McCabe $V(G)$ su due metodi rappresentativi del cuore algoritmico in \code{it.unibg.voltpark.grid}:
+
+\begin{enumerate}[leftmargin=1.6em, itemsep=4pt]
+  \item \textbf{\code{LoadBalancer.ribilancia()}:}
+  il metodo raccoglie le colonnine richiedenti tramite Stream API, verifica se la lista \`e vuota (\code{if}, $+1$), itera sulle colonnine (\code{for}, $+1$) e seleziona sospensione o ripresa in base alla soglia $P_{\min}$ (\code{if}, $+1$). La complessit\`a risulta quindi:
+  \[
+    V(G) = 1 + 3 = \mathbf{4}
+  \]
+  valore molto contenuto che garantisce piena leggibilit\`a e facilit\`a di copertura dei rami.
+
+  \item \textbf{\code{PriorityTierStrategy.calcolaAllocazioni(...)}:}
+  il metodo gestisce la validazione dei parametri e l'allocazione sequenziale sui due tier \code{FAST} ed \code{ECO}. Contando i singoli costrutti di controllo nel corpo del metodo (\code{if} validazione soglia, \code{if} lista nulla/vuota, \code{if} presenza tier \code{FAST} con operatore ternario e \code{for} + ternario di assegnazione, e struttura analoga per il tier \code{ECO}), si ottiene $V(G) = 1 + 10 = \mathbf{11}$ a livello di rami strutturali; includendo anche gli operatori logici cortocircuitati nei due controlli iniziali ($2$ \code{||} nella guardia su \code{sogliaMinimaKw} e $1$ \code{||} nel controllo su lista nulla/vuota), la complessit\`a sui predicati atomici sale a:
+  \[
+    V(G)_{\text{atomica}} = 1 + 10 + 3 = \mathbf{14}
+  \]
+\end{enumerate}
+
+L'analisi evidenzia che \code{PriorityTierStrategy.calcolaAllocazioni} presenta la complessit\`a maggiore all'interno del package \code{grid} (pur restando entro soglie gestibili) e costituisce quindi un candidato naturale per un'eventuale estrazione di un metodo helper condiviso tra le strategie durante le attivit\`a di refactoring del Timebox~4 (documentate nel Documento~6).
+
+\end{document}
