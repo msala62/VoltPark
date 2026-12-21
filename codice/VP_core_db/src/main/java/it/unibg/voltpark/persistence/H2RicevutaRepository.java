@@ -11,26 +11,40 @@ import java.time.*;
 
 import it.unibg.voltpark.billing.RicevutaPagamento;
 // ----------- << imports@AAAAADDV0000218= >>
+import it.unibg.voltpark.model.ProfiloRicarica;
+import java.sql.Connection;
+import java.sql.DriverManager;
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
+import java.sql.SQLException;
+import java.sql.Statement;
+import java.sql.Timestamp;
+import java.sql.Types;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 // ----------- >>
 
 // ----------- << class.annotations@AAAAADDV0000218= >>
+/**
+ * Implementazione JDBC del repository delle ricevute basata su database embedded H2.
+ */
 // ----------- >>
 public class H2RicevutaRepository implements RicevutaRepository {
     // ----------- << attribute.annotations@AAAAADDV0000219= >>
     // ----------- >>
-    private static String DEFAULT_JDBC_URL;
+    public static final String DEFAULT_JDBC_URL = "jdbc:h2:./data/voltpark_db";
 
     // ----------- << attribute.annotations@AAAAADDV0000220= >>
     // ----------- >>
-    private String jdbcUrl;
+    private final String jdbcUrl;
 
     // ----------- << attribute.annotations@AAAAADDV0000221= >>
     // ----------- >>
-    private String utente;
+    private final String utente;
 
     // ----------- << attribute.annotations@AAAAADDV0000222= >>
     // ----------- >>
-    private String password;
+    private final String password;
 
     private String getJdbcUrl() {
         return jdbcUrl;
@@ -48,6 +62,7 @@ public class H2RicevutaRepository implements RicevutaRepository {
     // ----------- >>
     public H2RicevutaRepository() {
     // ----------- << method.body@AAAAADDV0000223= >>
+        this(DEFAULT_JDBC_URL, DEFAULT_UTENTE, DEFAULT_PASSWORD);
     // ----------- >>
     }
     /**
@@ -60,18 +75,40 @@ public class H2RicevutaRepository implements RicevutaRepository {
     // ----------- >>
     public H2RicevutaRepository(String jdbcUrl, String utente, String password) {
     // ----------- << method.body@AAAAADDV0000224= >>
+        if (jdbcUrl == null || jdbcUrl.isBlank()) {
+            throw new IllegalArgumentException("L'URL JDBC non puo' essere vuoto.");
+        }
+        if (utente == null) {
+            throw new IllegalArgumentException("L'utente del database non puo' essere nullo.");
+        }
+        if (password == null) {
+            throw new IllegalArgumentException("La password del database non puo' essere nulla.");
+        }
+        this.jdbcUrl = jdbcUrl;
+        this.utente = utente;
+        this.password = password;
+        inizializzaSchema();
     // ----------- >>
     }
     // ----------- << method.annotations@AAAAADDV0000228= >>
     // ----------- >>
     private void inizializzaSchema() {
     // ----------- << method.body@AAAAADDV0000228= >>
+        try (Connection conn = apriConnessione();
+             Statement stmt = conn.createStatement()) {
+            stmt.execute(SQL_CREATE_TABLE);
+            logger.info("Schema database H2 inizializzato correttamente ({}).", getJdbcUrl());
+        } catch (SQLException e) {
+            logger.error("Errore durante l'inizializzazione dello schema H2 ({}).", getJdbcUrl(), e);
+            throw new IllegalStateException("Impossibile inizializzare lo schema del database H2.", e);
+        }
     // ----------- >>
     }
     // ----------- << method.annotations@AAAAADDV0000230= >>
     // ----------- >>
-    private Connection apriConnessione() {
+    private Connection apriConnessione() throws SQLException {
     // ----------- << method.body@AAAAADDV0000230= >>
+        return DriverManager.getConnection(getJdbcUrl(), getUtente(), getPassword());
     // ----------- >>
     }
     /**
@@ -80,8 +117,28 @@ public class H2RicevutaRepository implements RicevutaRepository {
 
     // ----------- << method.annotations@AAAAADDV0000232= >>
     // ----------- >>
-    private RicevutaPagamento mappaRicevuta(ResultSet riga) {
+    private RicevutaPagamento mappaRicevuta(ResultSet riga) throws SQLException {
     // ----------- << method.body@AAAAADDV0000232= >>
+        String profiloStr = riga.getString("profilo_ricarica");
+        ProfiloRicarica profilo = (profiloStr == null || profiloStr.isBlank())
+                ? null
+                : ProfiloRicarica.valueOf(profiloStr);
+        Timestamp ts = riga.getTimestamp("istante_emissione");
+        LocalDateTime istanteEmissione = ts != null ? ts.toLocalDateTime() : null;
+
+        return new RicevutaPagamento(
+                riga.getString("id_ricevuta"),
+                riga.getString("codice_stallo"),
+                riga.getString("targa_veicolo"),
+                istanteEmissione,
+                riga.getInt("minuti_sosta"),
+                riga.getDouble("kwh_erogati"),
+                profilo,
+                riga.getInt("minuti_overstay"),
+                riga.getDouble("costo_sosta"),
+                riga.getDouble("costo_energia"),
+                riga.getDouble("penale_overstay"),
+                riga.getDouble("importo_totale"));
     // ----------- >>
     }
     /**
@@ -93,6 +150,38 @@ public class H2RicevutaRepository implements RicevutaRepository {
     // ----------- >>
     public void salva(RicevutaPagamento ricevuta) {
     // ----------- << method.body@AAAAADDV0000235= >>
+        if (ricevuta == null) {
+            throw new IllegalArgumentException("La ricevuta da salvare non puo' essere nulla.");
+        }
+        try (Connection conn = apriConnessione();
+             PreparedStatement ps = conn.prepareStatement(SQL_INSERT)) {
+            ps.setString(1, ricevuta.idRicevuta());
+            ps.setString(2, ricevuta.codiceStallo());
+            ps.setString(3, ricevuta.targaVeicolo());
+            ps.setTimestamp(4, Timestamp.valueOf(ricevuta.istanteEmissione()));
+            ps.setInt(5, ricevuta.minutiSosta());
+            ps.setDouble(6, ricevuta.kwhErogati());
+            if (ricevuta.profiloRicarica() != null) {
+                ps.setString(7, ricevuta.profiloRicarica().name());
+            } else {
+                ps.setNull(7, Types.VARCHAR);
+            }
+            ps.setInt(8, ricevuta.minutiOverstay());
+            ps.setDouble(9, ricevuta.costoSosta());
+            ps.setDouble(10, ricevuta.costoEnergia());
+            ps.setDouble(11, ricevuta.penaleOverstay());
+            ps.setDouble(12, ricevuta.importoTotale());
+            ps.executeUpdate();
+            logger.info("Ricevuta {} salvata su H2 (stallo {}, targa {}, totale {} EUR).",
+                    ricevuta.idRicevuta(),
+                    ricevuta.codiceStallo(),
+                    ricevuta.targaVeicolo(),
+                    String.format(Locale.ROOT, "%.2f", ricevuta.importoTotale()));
+        } catch (SQLException e) {
+            logger.error("Errore durante il salvataggio della ricevuta {}.", ricevuta.idRicevuta(), e);
+            throw new IllegalStateException(
+                    "Impossibile salvare la ricevuta " + ricevuta.idRicevuta() + " su database H2.", e);
+        }
     // ----------- >>
     }
     @Override
@@ -100,6 +189,18 @@ public class H2RicevutaRepository implements RicevutaRepository {
     // ----------- >>
     public List<RicevutaPagamento> trovaTutte() {
     // ----------- << method.body@AAAAADDV0000238= >>
+        List<RicevutaPagamento> risultati = new ArrayList<>();
+        try (Connection conn = apriConnessione();
+             PreparedStatement ps = conn.prepareStatement(SQL_SELECT_ALL);
+             ResultSet rs = ps.executeQuery()) {
+            while (rs.next()) {
+                risultati.add(mappaRicevuta(rs));
+            }
+            return List.copyOf(risultati);
+        } catch (SQLException e) {
+            logger.error("Errore durante la lettura di tutte le ricevute da H2.", e);
+            throw new IllegalStateException("Impossibile recuperare lo storico delle ricevute da H2.", e);
+        }
     // ----------- >>
     }
     /**
@@ -111,6 +212,22 @@ public class H2RicevutaRepository implements RicevutaRepository {
     // ----------- >>
     public Optional<RicevutaPagamento> trovaPerId(String idRicevuta) {
     // ----------- << method.body@AAAAADDV0000240= >>
+        if (idRicevuta == null || idRicevuta.isBlank()) {
+            return Optional.empty();
+        }
+        try (Connection conn = apriConnessione();
+             PreparedStatement ps = conn.prepareStatement(SQL_SELECT_BY_ID)) {
+            ps.setString(1, idRicevuta);
+            try (ResultSet rs = ps.executeQuery()) {
+                if (rs.next()) {
+                    return Optional.of(mappaRicevuta(rs));
+                }
+                return Optional.empty();
+            }
+        } catch (SQLException e) {
+            logger.error("Errore durante la ricerca della ricevuta {}.", idRicevuta, e);
+            throw new IllegalStateException("Impossibile cercare la ricevuta " + idRicevuta + " su H2.", e);
+        }
     // ----------- >>
     }
     /**
@@ -122,8 +239,62 @@ public class H2RicevutaRepository implements RicevutaRepository {
     // ----------- >>
     public List<RicevutaPagamento> trovaPerTarga(String targa) {
     // ----------- << method.body@AAAAADDV0000243= >>
+        if (targa == null || targa.isBlank()) {
+            return List.of();
+        }
+        List<RicevutaPagamento> risultati = new ArrayList<>();
+        try (Connection conn = apriConnessione();
+             PreparedStatement ps = conn.prepareStatement(SQL_SELECT_BY_TARGA)) {
+            ps.setString(1, targa.trim());
+            try (ResultSet rs = ps.executeQuery()) {
+                while (rs.next()) {
+                    risultati.add(mappaRicevuta(rs));
+                }
+            }
+            return List.copyOf(risultati);
+        } catch (SQLException e) {
+            logger.error("Errore durante la ricerca delle ricevute per targa {}.", targa, e);
+            throw new IllegalStateException("Impossibile cercare le ricevute per targa " + targa + " su H2.", e);
+        }
     // ----------- >>
     }
 // ----------- << class.extras@AAAAADDV0000218= >>
+    private static final Logger logger = LogManager.getLogger(H2RicevutaRepository.class);
+    private static final String DEFAULT_UTENTE = "sa";
+    private static final String DEFAULT_PASSWORD = "";
+
+    private static final String COLONNE =
+            "id_ricevuta, codice_stallo, targa_veicolo, istante_emissione, minuti_sosta, "
+            + "kwh_erogati, profilo_ricarica, minuti_overstay, costo_sosta, costo_energia, "
+            + "penale_overstay, importo_totale";
+
+    private static final String SQL_CREATE_TABLE =
+            "CREATE TABLE IF NOT EXISTS RICEVUTE ("
+            + "id_ricevuta VARCHAR(64) PRIMARY KEY, "
+            + "codice_stallo VARCHAR(32) NOT NULL, "
+            + "targa_veicolo VARCHAR(32) NOT NULL, "
+            + "istante_emissione TIMESTAMP NOT NULL, "
+            + "minuti_sosta INT NOT NULL, "
+            + "kwh_erogati DOUBLE PRECISION NOT NULL, "
+            + "profilo_ricarica VARCHAR(16), "
+            + "minuti_overstay INT NOT NULL, "
+            + "costo_sosta DOUBLE PRECISION NOT NULL, "
+            + "costo_energia DOUBLE PRECISION NOT NULL, "
+            + "penale_overstay DOUBLE PRECISION NOT NULL, "
+            + "importo_totale DOUBLE PRECISION NOT NULL"
+            + ")";
+
+    private static final String SQL_INSERT =
+            "INSERT INTO RICEVUTE (" + COLONNE + ") VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";
+
+    private static final String SQL_SELECT_ALL =
+            "SELECT " + COLONNE + " FROM RICEVUTE ORDER BY istante_emissione DESC, id_ricevuta DESC";
+
+    private static final String SQL_SELECT_BY_ID =
+            "SELECT " + COLONNE + " FROM RICEVUTE WHERE id_ricevuta = ?";
+
+    private static final String SQL_SELECT_BY_TARGA =
+            "SELECT " + COLONNE + " FROM RICEVUTE WHERE UPPER(targa_veicolo) = UPPER(?) "
+            + "ORDER BY istante_emissione DESC, id_ricevuta DESC";
 // ----------- >>
 }

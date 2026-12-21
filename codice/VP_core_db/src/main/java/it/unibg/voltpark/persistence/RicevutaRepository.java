@@ -14,6 +14,9 @@ import it.unibg.voltpark.billing.RicevutaPagamento;
 // ----------- >>
 
 // ----------- << class.annotations@AAAAADDV0000206= >>
+/**
+ * Contratto Repository per la persistenza e la consultazione dello storico delle ricevute di pagamento.
+ */
 // ----------- >>
 public interface RicevutaRepository {
     /**
