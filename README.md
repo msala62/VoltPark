@@ -162,7 +162,7 @@ cd VoltPark
 cd codice/VP_core_db
 mvn test
 ```
-* **Risultato atteso attuale:** `121/121` test JUnit 5 superati (`model` + `grid`).
+* **Risultato atteso attuale:** `167/167` test JUnit 5 superati (`state`, `model`, `grid`, `billing`).
 * **Report di copertura JaCoCo:** generato automaticamente in `codice/VP_core_db/target/site/jacoco/index.html`.
 * **File di log:** generato in percorso relativo `codice/VP_core_db/logs/voltpark.log` (escluso da Git via `.gitignore`).
 
@@ -182,7 +182,7 @@ Tutti i documenti e il modello StarUML risiedono nella cartella [`documenti/`](d
 | 2 | **Gestione del progetto** | Software Life Cycle, Configuration Management, People Management | [`Gestione_Progetto.pdf`](documenti/Gestione_Progetto.pdf) | `v0.9.0` *(consuntivi in TB4)* |
 | 3 | **Requisiti** | Requirements Engineering (IEEE 830), Use Case, Software Quality | [`Requisiti.pdf`](documenti/Requisiti.pdf) | Completato (`v1.0.0`) |
 | 4 | **Design** | Modelling UML, Software Architecture, Design Pattern, MDA, Metriche | *In preparazione (TB2)* | In corso |
-| 5 | **Testing** | Piano di test, casi JUnit 5, coverage JaCoCo | *Pianificato (TB4)* | Pianificato |
+| 5 | **Testing** | Piano di test, casi JUnit 5, coverage JaCoCo | [`Doc5_Testing.tex`](documenti/Doc5_Testing.tex) | `v0.1.0` *(in corso)* |
 | 6 | **Maintenance** | Attività di refactoring documentate | *Pianificato (TB4)* | Pianificato |
 
 ### Modello StarUML v5 ([`VoltPark_Model.mdj`](documenti/VoltPark_Model.mdj))
