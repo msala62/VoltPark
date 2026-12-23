@@ -1,0 +1,372 @@
+% !TEX program = pdflatex
+% ==============================================================================
+% VoltPark - Documento 5: Testing
+% Corso di Ingegneria del Software - A.A. 2026/27 (Universita' degli Studi di Bergamo)
+% Contenuti: Software Testing (Cap. 13), test di unita' JUnit 5 e copertura JaCoCo
+% ==============================================================================
+\documentclass[11pt,a4paper]{article}
+
+% --- Codifica, lingua e tipografia ---
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[italian]{babel}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{csquotes}
+
+% --- Impaginazione ---
+\usepackage[
+  top=2.4cm,
+  bottom=2.4cm,
+  left=2.3cm,
+  right=2.3cm,
+  headheight=22pt
+]{geometry}
+\usepackage{parskip}
+\usepackage{setspace}
+\setstretch{1.08}
+
+% --- Palette colori VoltPark (coerente con gli altri documenti) ---
+\usepackage[table]{xcolor}
+\definecolor{vpNavy}{HTML}{123456}
+\definecolor{vpTeal}{HTML}{0E7C7B}
+\definecolor{vpIce}{HTML}{F2F7FA}
+\definecolor{vpGray}{HTML}{4A5568}
+\definecolor{vpLightGray}{HTML}{CBD5E1}
+\definecolor{vpAmber}{HTML}{B45309}
+\definecolor{vpAmberBg}{HTML}{FFFBEB}
+\definecolor{vpGreen}{HTML}{166534}
+\definecolor{vpGreenBg}{HTML}{F0FDF4}
+
+% --- Tabelle, didascalie, liste, box, header/footer ---
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{float}
+\usepackage{caption}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{lastpage}
+\usepackage{titlesec}
+\usepackage[most]{tcolorbox}
+\usepackage[pdfencoding=auto]{hyperref}
+\usepackage{amsmath}
+
+% Elimina gli spazi bianchi tra \rowcolor e le righe di booktabs
+\setlength{\aboverulesep}{0pt}
+\setlength{\belowrulesep}{0pt}
+\setlength{\extrarowheight}{2.5pt}
+
+% Colonne allineate a sinistra (niente spazi larghi nelle celle strette)
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+
+% Didascalie coerenti con la palette del documento
+\captionsetup{
+  font=small,
+  labelfont={bf, color=vpNavy},
+  skip=6pt
+}
+
+% --- Collegamenti ipertestuali ---
+\hypersetup{
+  colorlinks=true,
+  linkcolor=vpNavy,
+  urlcolor=vpTeal,
+  citecolor=vpNavy,
+  pdftitle={VoltPark - Documento 5: Testing},
+  pdfauthor={Matteo Sala, Niccolo' Angotti, Davide Donini}
+}
+
+% --- Stile dei titoli ---
+\titleformat{\section}
+  {\Large\bfseries\color{vpNavy}}
+  {\thesection.}{0.5em}{}[\vspace{-0.35em}{\color{vpTeal}\titlerule[1pt]}]
+\titleformat{\subsection}
+  {\large\bfseries\color{vpNavy}}
+  {\thesubsection}{0.5em}{}
+\titleformat{\subsubsection}
+  {\normalsize\bfseries\color{vpTeal}}
+  {\thesubsubsection}{0.5em}{}
+
+% --- Intestazione e pie' di pagina ---
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\textcolor{vpGray}{\textsc{VoltPark} -- Documento 5: Testing}}
+\fancyhead[R]{\small\textcolor{vpGray}{Ingegneria del Software, A.A. 2026/27}}
+\fancyfoot[L]{\small\textcolor{vpGray}{M.\,Sala, N.\,Angotti, D.\,Donini}}
+\fancyfoot[R]{\small\textcolor{vpGray}{Pagina \thepage\ di \pageref{LastPage}}}
+\renewcommand{\headrulewidth}{0.5pt}
+\renewcommand{\footrulewidth}{0.4pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{vpLightGray}\leaders\hrule height \headrulewidth\hfill}}
+\renewcommand{\footrule}{\hbox to\headwidth{\color{vpLightGray}\leaders\hrule height \footrulewidth\hfill}}
+
+% --- Box di nota ---
+\newtcolorbox{vpNote}[1]{
+  colback=vpIce,
+  colframe=vpTeal,
+  fonttitle=\small\bfseries\color{white},
+  coltitle=white,
+  colbacktitle=vpTeal,
+  title=#1,
+  boxrule=0.7pt,
+  arc=2.5pt,
+  left=8pt, right=8pt, top=6pt, bottom=6pt
+}
+
+% --- Macro utili ---
+\newcommand{\code}[1]{\texttt{\small\color{vpNavy}#1}}
+\newcommand{\todo}{\colorbox{vpAmberBg}{\textcolor{vpAmber}{\small\itshape da completare nel TB4}}}
+
+\begin{document}
+
+% ==============================================================================
+% COPERTINA COMPATTA E CRONOLOGIA VERSIONI
+% ==============================================================================
+\thispagestyle{empty}
+
+\begin{tcolorbox}[
+  colback=vpNavy,
+  colframe=vpNavy,
+  arc=3pt,
+  left=14pt, right=14pt, top=14pt, bottom=14pt
+]
+  {\small\color{vpLightGray}\textsc{Universit\`a degli Studi di Bergamo -- Corso di Ingegneria del Software (A.A. 2026/27)}}\\[5pt]
+  {\LARGE\bfseries\color{white} VoltPark -- Documento 5: Testing}\\[5pt]
+  {\normalsize\color{vpLightGray} Piano di test, casi di test di unit\`a JUnit 5 e misure di copertura}
+\end{tcolorbox}
+
+\vspace{0.35cm}
+
+\begin{tcolorbox}[
+  colback=vpIce,
+  colframe=vpLightGray,
+  arc=2.5pt,
+  left=10pt, right=10pt, top=6pt, bottom=6pt
+]
+\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\linewidth}{@{}>{\bfseries\color{vpNavy}}l X >{\bfseries\color{vpNavy}}l X@{}}
+  Progetto: & VoltPark (Smart Parking \& EV Charging) & Versione: & 0.1.0 \\
+  Autori: & D.\,Donini (resp.), M.\,Sala, N.\,Angotti & Data: & 23/12/2026 \\
+  Docenti: & Prof.\,A.\,Gargantini, Dott.ssa S.\,Bonfanti & Repository: & \code{github.com/msala62/VoltPark} \\
+\end{tabularx}
+\end{tcolorbox}
+
+\vspace{0.35cm}
+
+\subsection*{Cronologia delle versioni}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\textwidth}{@{}l l l X@{}}
+  \toprule
+  \rowcolor{vpIce}
+  \textbf{Versione} & \textbf{Data} & \textbf{Autore} & \textbf{Descrizione delle modifiche} \\
+  \midrule
+  0.1.0 & 23/12/2026 & D.\,Donini & Prima stesura: piano di test, casi di test di \code{Colonnina} e degli stati della colonnina, prime misure di copertura, prima anomalia rilevata. \\
+  \bottomrule
+\end{tabularx}
+
+\vspace{0.4cm}
+\tableofcontents
+\newpage
+
+% ==============================================================================
+% SEZIONE 1 - INTRODUZIONE
+% ==============================================================================
+\section{Introduzione}
+
+Questo documento descrive come verifichiamo il codice di VoltPark: cosa testiamo, con quali strumenti e criteri, quali casi di test abbiamo scritto e quali risultati abbiamo ottenuto. Fa riferimento al Capitolo~13 del corso (\emph{Software Testing}, Sez.~13.1--13.3) e ai lucidi su JUnit e copertura del codice.
+
+Il documento cresce insieme al codice: ogni pull request che aggiunge test aggiorna anche la sezione corrispondente. Le parti non ancora scritte sono segnate con \todo.
+
+\subsection{Documenti di riferimento}
+\begin{itemize}[leftmargin=1.5em, itemsep=2pt]
+  \item \textbf{Documento 3 -- Requisiti}: requisiti funzionali (\code{RF-*}) e non funzionali (\code{RNF-*}) verificati dai test.
+  \item \textbf{Documento 4 -- Design}: package, design pattern (State, Strategy, Observer) e complessit\`a ciclomatica.
+  \item \textbf{State Machine Diagram} della \code{Colonnina} in \code{documenti/VoltPark\_Model.mdj}: da qui ricaviamo le transizioni da testare.
+\end{itemize}
+
+\subsection{Terminologia}
+Usiamo i termini dello standard IEEE ripresi nel Capitolo~13:
+\begin{itemize}[leftmargin=1.5em, itemsep=2pt]
+  \item \textbf{errore}: l'azione umana che produce un risultato sbagliato;
+  \item \textbf{anomalia} (\emph{fault}, bug): la manifestazione dell'errore nel codice;
+  \item \textbf{fallimento} (\emph{failure}): il comportamento scorretto osservato quando si esegue il codice che contiene l'anomalia;
+  \item \textbf{caso di test}: un input con il relativo risultato atteso; il risultato atteso \`e fornito dall'\textbf{oracolo}, che per noi sono i requisiti del Documento~3 e la state machine.
+\end{itemize}
+
+La struttura del documento segue in forma ridotta i componenti della documentazione di test dello standard IEEE~829 (Tabella~13.4 del corso): piano di test (Sezione~\ref{sec:piano}), specifica dei casi di test (Sezione~\ref{sec:casi}), rapporto riepilogativo (Sezione~\ref{sec:risultati}) e rapporto sulle anomalie (Sezione~\ref{sec:anomalie}).
+
+% ==============================================================================
+% SEZIONE 2 - PIANO DI TEST
+% ==============================================================================
+\section{Piano di test}
+\label{sec:piano}
+
+\subsection{Obiettivi e approccio}
+Il nostro obiettivo principale \`e trovare anomalie (modello orientato alla \emph{distruzione}): un test \`e utile soprattutto quando fa emergere un difetto. Per scegliere i casi di test usiamo due fonti di informazione:
+\begin{itemize}[leftmargin=1.5em, itemsep=2pt]
+  \item \textbf{black-box}: partiamo dai requisiti del Documento~3 e dalle transizioni della state machine; per gli input numerici scegliamo \emph{classi di equivalenza} e \emph{valori limite} (ad esempio SoC iniziale $-1$, $0$, $99$ e $100\%$, o la soglia di tolleranza di $15$~minuti);
+  \item \textbf{white-box}: dopo aver eseguito i test guardiamo il report di copertura e aggiungiamo i casi per le istruzioni e i rami non ancora eseguiti.
+\end{itemize}
+
+Di norma i test vengono scritti insieme al codice che verificano. \code{Colonnina} e gli stati, invece, erano gi\`a stati scritti senza test dedicati: li aggiungiamo ora, \emph{prima} del refactoring previsto (estrazione di \code{SessioneRicarica}, Documento~6): in questo modo fanno da \textbf{test di regressione} e ci dicono se il refactoring cambia il comportamento.
+
+\subsection{Livello di test e strumenti}
+In questa fase facciamo test di \textbf{unit\`a}. Quando una classe dipende da un'altra non ancora pronta, o che non vogliamo coinvolgere, la sostituiamo con uno \textbf{stub}.
+\begin{itemize}[leftmargin=1.5em, itemsep=2pt]
+  \item \textbf{JUnit 5.10.2} (\code{junit-jupiter}), con test parametrici (\code{@ParameterizedTest});
+  \item \textbf{JaCoCo 0.8.12} per la copertura (lo stesso motore usato da EclEmma in Eclipse); il report \`e in \code{target/site/jacoco};
+  \item \textbf{Maven}: \code{mvn -B test} dalla cartella \code{codice/VP\_core\_db};
+  \item \textbf{GitHub Actions}: la CI esegue tutti i test a ogni pull request verso \code{master}; uniamo una pull request solo se la CI \`e verde e un compagno l'ha approvata.
+\end{itemize}
+
+\subsection{Criterio di adeguatezza}
+Usiamo due criteri di copertura del Capitolo~13:
+\begin{itemize}[leftmargin=1.5em, itemsep=2pt]
+  \item \textbf{copertura delle istruzioni}: ogni istruzione \`e eseguita da almeno un test;
+  \item \textbf{copertura delle decisioni} (rami): ogni condizione \`e valutata almeno una volta vera e una volta falsa. Questo criterio \emph{sussume} il precedente.
+\end{itemize}
+Come richiesto da \code{RNF-06}, consideriamo adeguata la suite quando la copertura di istruzioni e rami del progetto \code{VP\_core\_db} \`e almeno dell'$80\%$. Il criterio \`e usato come \emph{misura}: lo riportiamo a ogni versione del documento.
+
+\subsection{Organizzazione dei test}
+I test si trovano in \code{codice/VP\_core\_db/src/test/java}, separati dal codice ma negli stessi package delle classi che verificano. Di norma i test della classe \code{X} sono in \code{XTest}; i sette stati, molto simili tra loro, sono raccolti in un'unica classe.
+
+\begin{table}[htbp]
+\centering
+\renewcommand{\arraystretch}{1.18}
+\begin{tabularx}{\textwidth}{@{}L{2.4cm} Y L{3.6cm}@{}}
+  \toprule
+  \rowcolor{vpIce}
+  \textbf{Package} & \textbf{Classi di test} & \textbf{Autori} \\
+  \midrule
+  \code{state} & \code{StatiColonninaTest} & D.\,Donini \\
+  \code{model} & \code{ColonninaTest}, \code{StalloTest}, \code{StalloEVTest}, \code{StalloStandardTest}, \code{PrenotazioneTest}, \code{ProfiloRicaricaTest} & D.\,Donini, M.\,Sala (\code{Stallo}, \code{StalloEV}) \\
+  \code{grid} & \code{LoadBalancerTest}, \code{EqualSplitStrategyTest}, \code{PriorityTierStrategyTest}, \code{FCFSStrategyTest} & M.\,Sala \\
+  \code{billing} & \code{StandardPricingStrategyTest}, \code{RicevutaPagamentoTest} & M.\,Sala \\
+  \code{persistence}, \code{service} & \multicolumn{2}{l}{\todo} \\
+  \bottomrule
+\end{tabularx}
+\caption{Classi di test per package.}
+\label{tab:organizzazione}
+\end{table}
+
+% ==============================================================================
+% SEZIONE 3 - SPECIFICA DEI CASI DI TEST
+% ==============================================================================
+\section{Specifica dei casi di test}
+\label{sec:casi}
+
+Per ogni caso di test indichiamo cosa viene fatto, il risultato atteso e il requisito del Documento~3 che verifica.
+
+\subsection{\code{ColonninaTest}}
+Verifica il ciclo di vita di una sessione di ricarica sulla \code{Colonnina} vera, attraversando gli stati (pattern State) e controllando le notifiche alla rete (pattern Observer). I casi sono elencati nell'ordine in cui compaiono nella classe. Al posto del \code{LoadBalancer} registriamo come \code{GridEventListener} uno stub (una lambda) che salva in una lista ogni notifica ricevuta. Prima di ogni test (\code{@BeforeEach}) si crea una colonnina nuova, cos\`i i test sono indipendenti tra loro.
+
+\begin{table}[htbp]
+\centering
+\small
+\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\textwidth}{@{}L{0.8cm} L{4.5cm} Y L{1.9cm}@{}}
+  \toprule
+  \rowcolor{vpIce}
+  \textbf{ID} & \textbf{Caso di test} & \textbf{Risultato atteso} & \textbf{Requisito} \\
+  \midrule
+  C-01 & Colonnina appena creata & \code{LIBERA}, 0 kW, SoC 0\%, nessuna sessione, non richiede potenza & -- \\
+  C-02 & Avvio con capacit\`a $0$ o $-10$ kWh, oppure SoC $-1$ o $100\%$ (test parametrico, valori limite) & \code{IllegalArgumentException}, resta \code{LIBERA}, nessuna notifica & \code{RF-EV-01} \\
+  C-03 & Avvio valido (60 kWh, 20\%, \code{FAST}) & \code{IN\_EROGAZIONE}, profilo e SoC salvati, una notifica & \code{RF-EV-01} \\
+  C-04 & Listener registrato due volte e listener \code{null} & Una sola notifica per listener, nessun errore & \code{RF-GRID-01} \\
+  C-05 & Potenza richiesta 30 kW e poi $-5$ kW & Limitata a 22 kW e a 0 kW & \code{RF-GRID-02} \\
+  C-06 & 44 kWh al 50\%, 22 kW per 30 min & 11 kWh erogati, SoC 75\%, resta \code{IN\_EROGAZIONE} & \code{RF-EV-02} \\
+  C-07 & Come C-06 ma per 90 min & Energia limitata a 22 kWh, SoC 100\%, \code{CARICA\_COMPLETATA}, 0 kW, seconda notifica & \code{RF-EV-02}, \code{RF-EV-03} \\
+  C-08 & Dopo il 100\%: avanzamento di 15, poi 5, poi 10 min & A 15 min ancora in tolleranza; a 20 min \code{OCCUPAZIONE\_ABUSIVA} con 5 min di overstay; poi 15 min & \code{RF-EV-04} \\
+  C-09 & Sospensione, 60 min di attesa, ripresa a 11 kW & Da sospesa 0 kW e SoC fermo; poi \code{IN\_EROGAZIONE} a 11 kW & \code{RF-GRID-04} \\
+  C-10 & Chiusura durante l'erogazione & \code{LIBERA}, dati della sessione azzerati, notifica & \code{RF-GRID-01} \\
+  C-11 & Chiusura a carica completata & \code{LIBERA}, nessuna nuova notifica (la colonnina era gi\`a a 0 kW) & \code{RF-EV-03} \\
+  C-12 & Energia $0$ o negativa & SoC ed energia invariati & \code{RF-EV-02} \\
+  C-13 & Manutenzione durante l'erogazione, poi nuovo avvio & \code{FUORI\_SERVIZIO}, 0 kW, notifica; il nuovo avvio \`e rifiutato & \code{RF-EV-05}, \code{RF-GRID-01} \\
+  C-14 & Avvio con SoC $0$ o $99\%$ (test parametrico, limiti ammessi) & \code{IN\_EROGAZIONE}, SoC salvato & \code{RF-EV-01} \\
+  \bottomrule
+\end{tabularx}
+\caption{Casi di test di \code{ColonninaTest}.}
+\label{tab:casi-colonnina}
+\end{table}
+
+\subsection{\code{StatiColonninaTest}}
+Verifica i sette stati della colonnina uno alla volta, senza usare la \code{Colonnina} vera: al suo posto c'\`e uno stub di \code{ColonninaContext} (classe interna \code{ContestoFinto}) che memorizza stato, potenza, contatori e numero di notifiche. Cos\`i il test resta nel package \code{state} e non introduce una dipendenza verso \code{model}. Per ogni stato ci sono due test: le operazioni ammesse (con le transizioni della state machine) e quelle non ammesse, che devono lanciare \code{IllegalStateException}.
+
+\begin{table}[htbp]
+\centering
+\small
+\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\textwidth}{@{}L{1.3cm} L{3.0cm} Y L{3.0cm}@{}}
+  \toprule
+  \rowcolor{vpIce}
+  \textbf{ID} & \textbf{Stato} & \textbf{Operazioni ammesse: risultato atteso} & \textbf{Non ammesse} \\
+  \midrule
+  S-01/02 & \code{LIBERA} & prenota $\rightarrow$ \code{PRENOTATA}; manutenzione $\rightarrow$ \code{FUORI\_SERVIZIO}; tempo e chiusura senza effetto; nessuna notifica & sospendi, riprendi \\
+  S-03/04 & \code{PRENOTATA} & avvio $\rightarrow$ \code{IN\_EROGAZIONE} con notifica; chiusura $\rightarrow$ \code{LIBERA}; manutenzione $\rightarrow$ \code{FUORI\_SERVIZIO} & prenota, sospendi, riprendi \\
+  S-05/06 & \code{IN\_EROGAZIONE} & 30 min a 22 kW: 11 kWh, resta in erogazione, nessuna notifica & prenota, avvia \\
+  S-07/08 & \code{SOSPESA\_PER\_ SOVRACCARICO} & resta a 0 kW; chiusura $\rightarrow$ \code{LIBERA} e manutenzione $\rightarrow$ \code{FUORI\_SERVIZIO}, entrambe con notifica & prenota, avvia \\
+  S-09/10 & \code{CARICA\_ COMPLETATA} & resta a 0 kW anche se riceve potenza; chiusura $\rightarrow$ \code{LIBERA} senza notifica; manutenzione $\rightarrow$ \code{FUORI\_SERVIZIO} & prenota, avvia \\
+  S-11/12 & \code{OCCUPAZIONE\_ ABUSIVA} & 10 min: +10 min di overstay, 0 kW; chiusura $\rightarrow$ \code{LIBERA} senza notifica; manutenzione $\rightarrow$ \code{FUORI\_SERVIZIO} & prenota, avvia \\
+  S-13/14 & \code{FUORI\_SERVIZIO} & tempo e nuova manutenzione senza effetto; chiusura (rimessa in servizio) $\rightarrow$ \code{LIBERA} & prenota, avvia, riprendi \\
+  \bottomrule
+\end{tabularx}
+\caption{Casi di test di \code{StatiColonninaTest}. Tutti verificano \code{RF-EV-05}; le transizioni ammesse verificano anche i requisiti dei casi C-xx corrispondenti.}
+\label{tab:casi-stati}
+\end{table}
+
+\subsection{Altre classi di test}
+\todo: \code{Stallo}, \code{StalloEV}, \code{StalloStandard}, \code{Prenotazione}, \code{ProfiloRicarica}, package \code{grid}, \code{billing}, \code{persistence} e \code{service}.
+
+% ==============================================================================
+% SEZIONE 4 - RISULTATI E COPERTURA
+% ==============================================================================
+\section{Risultati e copertura}
+\label{sec:risultati}
+
+\subsection{Esecuzione}
+Al 23/12/2026 \code{mvn -B test} esegue \textbf{167 test, tutti superati} (0 falliti, 0 in errore). Di questi, 18 sono in \code{ColonninaTest} (14 metodi, di cui due parametrici con 4 e 2 casi) e 14 in \code{StatiColonninaTest}.
+
+\subsection{Copertura di \code{Colonnina} e degli stati}
+La Tabella~\ref{tab:copertura} confronta la copertura misurata con JaCoCo prima (135 test su \code{master}) e dopo l'aggiunta delle due classi di test. Prima, queste classi erano eseguite solo indirettamente, dai test di \code{StalloEV}, \code{grid} e \code{billing}.
+
+\begin{table}[H]
+\centering
+\renewcommand{\arraystretch}{1.18}
+\begin{tabular}{@{}l c c c c@{}}
+  \toprule
+  \rowcolor{vpIce}
+  & \multicolumn{2}{c}{\textbf{Prima}} & \multicolumn{2}{c}{\textbf{Dopo}} \\
+  \rowcolor{vpIce}
+  \textbf{Classe / package} & \textbf{Righe} & \textbf{Rami} & \textbf{Righe} & \textbf{Rami} \\
+  \midrule
+  \code{model.Colonnina} & 63/64 & 12/18 & 64/64 & 18/18 \\
+  package \code{state} (7 stati) & 59/118 & 4/4 & 118/118 & 4/4 \\
+  \bottomrule
+\end{tabular}
+\caption{Copertura di righe e rami (decisioni) prima e dopo \code{ColonninaTest} e \code{StatiColonninaTest}.}
+\label{tab:copertura}
+\end{table}
+
+\subsection{Copertura complessiva}
+Sui package presenti oggi (\code{state}, \code{model}, \code{grid}, \code{billing}) la copertura \`e del $100\%$ delle istruzioni (2047/2047) e del $94{,}4\%$ dei rami (187/198), sopra la soglia dell'$80\%$ di \code{RNF-06}. Gli 11 rami scoperti sono in \code{StandardPricingStrategy} (5), \code{RicevutaPagamento} (2), \code{Stallo} (2), \code{LoadBalancer} (1) e \code{PriorityTierStrategy} (1).
+
+Una copertura alta non dimostra l'assenza di anomalie: la riga che causa l'anomalia A-01 (Sezione~\ref{sec:anomalie}) \`e coperta, ma nessun test ne controlla ancora l'effetto.
+
+Misura finale, con \code{persistence} e \code{service}: \todo.
+
+% ==============================================================================
+% SEZIONE 5 - ANOMALIE RILEVATE
+% ==============================================================================
+\section{Anomalie rilevate}
+\label{sec:anomalie}
+
+\begin{vpNote}{A-01 -- Dati della sessione sovrascritti quando l'avvio \`e rifiutato}
+\textbf{Dove:} \code{Colonnina.configuraEAvviaSessione(...)}.\\
+\textbf{Anomalia:} il metodo salva capacit\`a, SoC, profilo e istante di avvio \emph{prima} di chiedere allo stato corrente di avviare la ricarica. Se lo stato rifiuta l'avvio (ad esempio \code{IN\_EROGAZIONE} o \code{FUORI\_SERVIZIO}), viene lanciata \code{IllegalStateException}, ma i dati sono gi\`a stati cambiati.\\
+\textbf{Fallimento:} una richiesta di avvio sbagliata su una colonnina che sta gi\`a caricando azzera l'energia erogata e sostituisce i dati della sessione in corso, quindi cambia anche il costo calcolato al checkout. Esempio riprodotto: sessione \code{FAST} con 11 kWh erogati e SoC 75\%; dopo un secondo avvio rifiutato (\code{ECO}, SoC 10\%) risultano 0 kWh, SoC 10\% e profilo \code{ECO}.\\
+\textbf{Come l'abbiamo trovata:} rileggendo il metodo mentre scrivevamo i casi di test di \code{ColonninaTest}; l'abbiamo poi confermata eseguendo l'esempio qui sopra.\\
+\textbf{Stato:} aperta. Verr\`a corretta nel refactoring \code{SessioneRicarica} (Documento~6): prima scriveremo un test che riproduce il fallimento e fallisce, poi correggeremo il codice fino a farlo passare.
+\end{vpNote}
+
+\end{document}
