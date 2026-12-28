@@ -147,7 +147,7 @@
 \renewcommand{\arraystretch}{1.15}
 \begin{tabularx}{\linewidth}{@{}>{\bfseries\color{vpNavy}}l X >{\bfseries\color{vpNavy}}l X@{}}
   Progetto: & VoltPark (Smart Parking \& EV Charging) & Versione: & 0.1.0 \\
-  Autori: & D.\,Donini (resp.), M.\,Sala, N.\,Angotti & Data: & 23/12/2026 \\
+  Autori: & D.\,Donini (resp.), M.\,Sala, N.\,Angotti & Data: & 28/12/2026 \\
   Docenti: & Prof.\,A.\,Gargantini, Dott.ssa S.\,Bonfanti & Repository: & \code{github.com/msala62/VoltPark} \\
 \end{tabularx}
 \end{tcolorbox}
@@ -161,7 +161,7 @@
   \rowcolor{vpIce}
   \textbf{Versione} & \textbf{Data} & \textbf{Autore} & \textbf{Descrizione delle modifiche} \\
   \midrule
-  0.1.0 & 23/12/2026 & D.\,Donini & Prima stesura: piano di test, casi di test di \code{Colonnina} e degli stati della colonnina, prime misure di copertura, prime anomalie rilevate. \\
+  0.1.0 & 28/12/2026 & D.\,Donini & Prima stesura: piano di test, casi di test di \code{Colonnina} e degli stati della colonnina, prime misure di copertura, prime anomalie rilevate. \\
   \bottomrule
 \end{tabularx}
 
@@ -245,7 +245,8 @@ I test si trovano in \code{codice/VP\_core\_db/src/test/java}, separati dal codi
   \code{model} & \code{ColonninaTest}, \code{StalloTest}, \code{StalloEVTest}, \code{StalloStandardTest}, \code{PrenotazioneTest}, \code{ProfiloRicaricaTest} & D.\,Donini, M.\,Sala (\code{Stallo}, \code{StalloEV}) \\
   \code{grid} & \code{LoadBalancerTest}, \code{EqualSplitStrategyTest}, \code{PriorityTierStrategyTest}, \code{FCFSStrategyTest} & M.\,Sala \\
   \code{billing} & \code{StandardPricingStrategyTest}, \code{RicevutaPagamentoTest} & M.\,Sala \\
-  \code{persistence}, \code{service} & \multicolumn{2}{l}{\todo} \\
+  \code{persistence} & \code{H2RicevutaRepositoryTest} & M.\,Sala \\
+  \code{service} & \multicolumn{2}{l}{\todo} \\
   \bottomrule
 \end{tabularx}
 \caption{Classi di test per package.}
@@ -327,10 +328,10 @@ Verifica i sette stati della colonnina uno alla volta, senza usare la \code{Colo
 \label{sec:risultati}
 
 \subsection{Esecuzione}
-Al 23/12/2026 \code{mvn -B test} esegue \textbf{167 test, tutti superati} (0 falliti, 0 in errore). Di questi, 18 sono in \code{ColonninaTest} (14 metodi, di cui due parametrici con 4 e 2 casi) e 14 in \code{StatiColonninaTest}.
+Al 28/12/2026 \code{mvn -B test} esegue \textbf{177 test, tutti superati} (0 falliti, 0 in errore). Di questi, 18 sono in \code{ColonninaTest} (14 metodi, di cui due parametrici con 4 e 2 casi) e 14 in \code{StatiColonninaTest}.
 
 \subsection{Copertura di \code{Colonnina} e degli stati}
-La Tabella~\ref{tab:copertura} confronta la copertura misurata con JaCoCo prima (135 test su \code{master}) e dopo l'aggiunta delle due classi di test. Prima, queste classi erano eseguite solo indirettamente, dai test di \code{StalloEV}, \code{grid} e \code{billing}.
+La Tabella~\ref{tab:copertura} confronta la copertura misurata con JaCoCo prima e dopo l'aggiunta delle due classi di test. Prima, queste classi erano eseguite solo indirettamente, dai test di \code{StalloEV}, \code{grid} e \code{billing}.
 
 \begin{table}[H]
 \centering
@@ -351,11 +352,11 @@ La Tabella~\ref{tab:copertura} confronta la copertura misurata con JaCoCo prima 
 \end{table}
 
 \subsection{Copertura complessiva}
-Sui package presenti oggi (\code{state}, \code{model}, \code{grid}, \code{billing}) la copertura \`e del $100\%$ delle istruzioni (2047/2047) e del $94{,}4\%$ dei rami (187/198), sopra la soglia dell'$80\%$ di \code{RNF-06}. Gli 11 rami scoperti sono in \code{StandardPricingStrategy} (5), \code{RicevutaPagamento} (2), \code{Stallo} (2), \code{LoadBalancer} (1) e \code{PriorityTierStrategy} (1).
+Sui package presenti oggi (\code{state}, \code{model}, \code{grid}, \code{billing}, \code{persistence}) la copertura \`e del $97{,}7\%$ delle istruzioni (2424/2481) e del $93{,}2\%$ dei rami (220/236), sopra la soglia dell'$80\%$ di \code{RNF-06}. Le istruzioni scoperte sono tutte in \code{H2RicevutaRepository}, soprattutto nella gestione degli errori del database. I 16 rami scoperti sono in \code{StandardPricingStrategy} (5), \code{H2RicevutaRepository} (5), \code{RicevutaPagamento} (2), \code{Stallo} (2), \code{LoadBalancer} (1) e \code{PriorityTierStrategy} (1).
 
 Una copertura alta non dimostra l'assenza di anomalie: la riga che causa l'anomalia A-01 (Sezione~\ref{sec:anomalie}) \`e coperta, ma nessun test ne controlla ancora l'effetto.
 
-Misura finale, con \code{persistence} e \code{service}: \todo.
+Misura finale, con \code{service}: \todo.
 
 % ==============================================================================
 % SEZIONE 5 - ANOMALIE RILEVATE
