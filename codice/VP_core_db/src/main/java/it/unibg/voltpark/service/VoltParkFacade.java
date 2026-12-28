@@ -17,67 +17,56 @@ import it.unibg.voltpark.model.ProfiloRicarica;
 import it.unibg.voltpark.model.Stallo;
 import it.unibg.voltpark.persistence.RicevutaRepository;
 // ----------- << imports@AAAAAPCL0000022= >>
+import it.unibg.voltpark.billing.StandardPricingStrategy;
+import it.unibg.voltpark.model.Colonnina;
+import it.unibg.voltpark.model.StalloEV;
+import it.unibg.voltpark.model.StalloStandard;
+import it.unibg.voltpark.model.StatoStallo;
+import it.unibg.voltpark.persistence.H2RicevutaRepository;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 // ----------- >>
 
 // ----------- << class.annotations@AAAAAPCL0000022= >>
+/**
+ * Facade applicativa principale di VoltPark: coordina stalli, colonnine EV,
+ * LoadBalancer della Smart Grid, strategia tariffaria, tempo simulato e persistenza H2.
+ */
 // ----------- >>
 public class VoltParkFacade {
     // ----------- << attribute.annotations@AAAAAPAT0000127= >>
     // ----------- >>
-    private static int MINUTI_VALIDITA_PRENOTAZIONE_DEFAULT;
+    public static final int MINUTI_VALIDITA_PRENOTAZIONE_DEFAULT = 30;
 
     // ----------- << attribute.annotations@AAAAAPAT0000128= >>
     // ----------- >>
-    private List<Stallo> stalli;
+    private final List<Stallo> stalli = new ArrayList<>();
 
     // ----------- << attribute.annotations@AAAAAPAT0000129= >>
     // ----------- >>
-    private LoadBalancer loadBalancer;
+    private final LoadBalancer loadBalancer;
 
     // ----------- << attribute.annotations@AAAAAPAT0000130= >>
     // ----------- >>
-    private PricingStrategy pricingStrategy;
+    private final PricingStrategy pricingStrategy;
 
     // ----------- << attribute.annotations@AAAAAPAT0000131= >>
     // ----------- >>
-    private RicevutaRepository ricevutaRepository;
+    private final RicevutaRepository ricevutaRepository;
 
     // ----------- << attribute.annotations@AAAAAPAT0000132= >>
     // ----------- >>
     private LocalDateTime orarioSimulato;
 
-    private List<Stallo> getStalli() {
-        return stalli;
-    }
-
-    private LoadBalancer getLoadBalancer() {
-        return loadBalancer;
-    }
-
-    private PricingStrategy getPricingStrategy() {
-        return pricingStrategy;
-    }
-
-    private RicevutaRepository getRicevutaRepository() {
-        return ricevutaRepository;
-    }
-
-    private LocalDateTime getOrarioSimulato() {
-        return orarioSimulato;
-    }
-
-    private void setPricingStrategy(PricingStrategy pricingStrategy) {
-        this.pricingStrategy = pricingStrategy;
-    }
-
-    private void setOrarioSimulato(LocalDateTime orarioSimulato) {
-        this.orarioSimulato = orarioSimulato;
-    }
-
     // ----------- << method.annotations@AAAAAPOP0000133= >>
     // ----------- >>
     public VoltParkFacade() {
     // ----------- << method.body@AAAAAPOP0000133= >>
+        this(
+                new LoadBalancer(),
+                new StandardPricingStrategy(),
+                new H2RicevutaRepository(),
+                LocalDateTime.now().withSecond(0).withNano(0));
     // ----------- >>
     }
     /**
@@ -91,18 +80,46 @@ public class VoltParkFacade {
     // ----------- >>
     public VoltParkFacade(LoadBalancer loadBalancer, PricingStrategy pricingStrategy, RicevutaRepository ricevutaRepository, LocalDateTime orarioIniziale) {
     // ----------- << method.body@AAAAAPOP0000134= >>
+        if (loadBalancer == null) {
+            throw new IllegalArgumentException("Il LoadBalancer non puo' essere nullo.");
+        }
+        if (pricingStrategy == null) {
+            throw new IllegalArgumentException("La strategia tariffaria non puo' essere nulla.");
+        }
+        if (ricevutaRepository == null) {
+            throw new IllegalArgumentException("Il repository delle ricevute non puo' essere nullo.");
+        }
+        if (orarioIniziale == null) {
+            throw new IllegalArgumentException("L'orario simulato iniziale non puo' essere nullo.");
+        }
+        this.loadBalancer = loadBalancer;
+        this.pricingStrategy = pricingStrategy;
+        this.ricevutaRepository = ricevutaRepository;
+        this.orarioSimulato = orarioIniziale;
+        inizializzaParcheggio();
     // ----------- >>
     }
     // ----------- << method.annotations@AAAAAPOP0000139= >>
     // ----------- >>
     private void inizializzaParcheggio() {
     // ----------- << method.body@AAAAAPOP0000139= >>
+        for (int i = 1; i <= NUMERO_STALLI_STANDARD; i++) {
+            stalli.add(new StalloStandard(String.format(Locale.ROOT, "STD-%02d", i)));
+        }
+        for (int i = 1; i <= NUMERO_STALLI_EV; i++) {
+            Colonnina colonnina = new Colonnina(String.format(Locale.ROOT, "COL-%02d", i));
+            loadBalancer.registraColonnina(colonnina);
+            stalli.add(new StalloEV(String.format(Locale.ROOT, "EV-%02d", i), colonnina));
+        }
+        logger.info("Parcheggio VoltPark inizializzato: {} stalli standard e {} stalli EV (orario={}).",
+                NUMERO_STALLI_STANDARD, NUMERO_STALLI_EV, orarioSimulato);
     // ----------- >>
     }
     // ----------- << method.annotations@AAAAAPOP0000141= >>
     // ----------- >>
     public List<Stallo> getStalli() {
     // ----------- << method.body@AAAAAPOP0000141= >>
+        return Collections.unmodifiableList(stalli);
     // ----------- >>
     }
     /**
@@ -113,6 +130,13 @@ public class VoltParkFacade {
     // ----------- >>
     public Optional<Stallo> trovaStallo(String codiceStallo) {
     // ----------- << method.body@AAAAAPOP0000143= >>
+        if (codiceStallo == null || codiceStallo.isBlank()) {
+            return Optional.empty();
+        }
+        String codiceNorm = codiceStallo.trim();
+        return stalli.stream()
+                .filter(s -> s.getCodice().equalsIgnoreCase(codiceNorm))
+                .findFirst();
     // ----------- >>
     }
     /**
@@ -124,6 +148,13 @@ public class VoltParkFacade {
     // ----------- >>
     public void prenotaStallo(String codiceStallo, String targa) {
     // ----------- << method.body@AAAAAPOP0000146= >>
+        String targaNorm = normalizzaTarga(targa);
+        verificaScadenzePrenotazioni();
+        verificaVeicoloNonPresente(targaNorm);
+        Stallo stallo = trovaStalloObbligatorio(codiceStallo);
+        stallo.prenota(targaNorm, orarioSimulato, MINUTI_VALIDITA_PRENOTAZIONE_DEFAULT);
+        logger.info("Stallo {} prenotato per targa {} fino alle {}.",
+                stallo.getCodice(), targaNorm, orarioSimulato.plusMinutes(MINUTI_VALIDITA_PRENOTAZIONE_DEFAULT));
     // ----------- >>
     }
     /**
@@ -135,6 +166,17 @@ public class VoltParkFacade {
     // ----------- >>
     public Stallo registraIngresso(String targa, boolean richiedeEV) {
     // ----------- << method.body@AAAAAPOP0000150= >>
+        String targaNorm = normalizzaTarga(targa);
+        verificaScadenzePrenotazioni();
+        verificaVeicoloNonOccupante(targaNorm);
+
+        Stallo stalloScelto = trovaStalloPrenotatoPerTarga(targaNorm)
+                .orElseGet(() -> trovaPrimoStalloLibero(richiedeEV));
+
+        stalloScelto.occupa(targaNorm);
+        logger.info("Ingresso registrato per targa {} sullo stallo {} (EV={}).",
+                targaNorm, stalloScelto.getCodice(), stalloScelto.supportaRicaricaEV());
+        return stalloScelto;
     // ----------- >>
     }
     /**
@@ -148,6 +190,21 @@ public class VoltParkFacade {
     // ----------- >>
     public void avviaRicarica(String codiceStalloEV, double capacitaBatteriaKwh, double socIniziale, ProfiloRicarica profilo) {
     // ----------- << method.body@AAAAAPOP0000154= >>
+        if (profilo == null) {
+            throw new IllegalArgumentException("Il profilo di ricarica non puo' essere nullo.");
+        }
+        Stallo stallo = trovaStalloObbligatorio(codiceStalloEV);
+        if (!(stallo instanceof StalloEV stalloEV)) {
+            throw new IllegalArgumentException(
+                    "Lo stallo " + stallo.getCodice() + " non supporta la ricarica EV.");
+        }
+        if (stalloEV.getStato() != StatoStallo.OCCUPATO) {
+            throw new IllegalStateException(
+                    "Impossibile avviare la ricarica: lo stallo " + stalloEV.getCodice() + " non e' occupato.");
+        }
+        stalloEV.getColonnina().configuraEAvviaSessione(capacitaBatteriaKwh, socIniziale, profilo);
+        logger.info("Ricarica avviata su stallo {} (batteria={} kWh, SoC={}%, profilo={}).",
+                stalloEV.getCodice(), capacitaBatteriaKwh, socIniziale, profilo);
     // ----------- >>
     }
     /**
@@ -158,6 +215,27 @@ public class VoltParkFacade {
     // ----------- >>
     public void avanzaTempoSimulato(int minuti) {
     // ----------- << method.body@AAAAAPOP0000160= >>
+        if (minuti <= 0) {
+            throw new IllegalArgumentException("I minuti di avanzamento devono essere strettamente positivi.");
+        }
+        orarioSimulato = orarioSimulato.plusMinutes(minuti);
+        Set<String> sospeseIniziali = new HashSet<>();
+        for (Stallo stallo : stalli) {
+            if (stallo instanceof StalloEV stalloEV
+                    && "SOSPESA_PER_SOVRACCARICO".equals(stalloEV.getColonnina().getStatoCorrente().getNomeStato())) {
+                sospeseIniziali.add(stalloEV.getCodice());
+            }
+        }
+        for (Stallo stallo : stalli) {
+            stallo.verificaEScadutaPrenotazione(orarioSimulato);
+            if (stallo.getStato() == StatoStallo.OCCUPATO) {
+                stallo.avanzaTempoSosta(minuti);
+                if (stallo instanceof StalloEV stalloEV && !sospeseIniziali.contains(stalloEV.getCodice())) {
+                    stalloEV.getColonnina().avanzaSimulazione(minuti);
+                }
+            }
+        }
+        logger.info("Tempo simulato avanzato di {} minuti (nuovo orario={}).", minuti, orarioSimulato);
     // ----------- >>
     }
     /**
@@ -169,6 +247,13 @@ public class VoltParkFacade {
     // ----------- >>
     public void impostaManutenzioneStallo(String codiceStallo, boolean fuoriServizio) {
     // ----------- << method.body@AAAAAPOP0000163= >>
+        Stallo stallo = trovaStalloObbligatorio(codiceStallo);
+        if (fuoriServizio) {
+            stallo.mettiFuoriServizio();
+        } else {
+            stallo.rimettiInServizio();
+        }
+        logger.info("Manutenzione stallo {}: stato attuale={}.", stallo.getCodice(), stallo.getStato());
     // ----------- >>
     }
     /**
@@ -179,6 +264,19 @@ public class VoltParkFacade {
     // ----------- >>
     public RicevutaPagamento effettuaCheckout(String codiceStallo) {
     // ----------- << method.body@AAAAAPOP0000167= >>
+        Stallo stallo = trovaStalloObbligatorio(codiceStallo);
+        if (stallo.getStato() != StatoStallo.OCCUPATO) {
+            throw new IllegalStateException(
+                    "Impossibile effettuare il checkout: lo stallo " + stallo.getCodice() + " non e' occupato.");
+        }
+        RicevutaPagamento ricevuta = pricingStrategy.calcolaRicevuta(stallo, orarioSimulato);
+        ricevutaRepository.salva(ricevuta);
+        stallo.libera();
+        logger.info("Checkout completato su stallo {}: ricevuta {} (totale {} EUR).",
+                stallo.getCodice(),
+                ricevuta.idRicevuta(),
+                String.format(Locale.ROOT, "%.2f", ricevuta.importoTotale()));
+        return ricevuta;
     // ----------- >>
     }
     /**
@@ -189,6 +287,7 @@ public class VoltParkFacade {
     // ----------- >>
     public void cambiaStrategiaBilanciamento(LoadBalancingStrategy strategia) {
     // ----------- << method.body@AAAAAPOP0000170= >>
+        loadBalancer.setStrategia(strategia);
     // ----------- >>
     }
     /**
@@ -199,6 +298,7 @@ public class VoltParkFacade {
     // ----------- >>
     public void aggiornaPotenzaMassimaRete(double potenzaMassimaKw) {
     // ----------- << method.body@AAAAAPOP0000173= >>
+        loadBalancer.setPotenzaMassimaKw(potenzaMassimaKw);
     // ----------- >>
     }
     /**
@@ -209,26 +309,85 @@ public class VoltParkFacade {
     // ----------- >>
     public void aggiornaSogliaMinimaRete(double sogliaMinimaKw) {
     // ----------- << method.body@AAAAAPOP0000176= >>
+        loadBalancer.setSogliaMinimaKw(sogliaMinimaKw);
     // ----------- >>
     }
     // ----------- << method.annotations@AAAAAPOP0000179= >>
     // ----------- >>
     public List<RicevutaPagamento> getStoricoRicevute() {
     // ----------- << method.body@AAAAAPOP0000179= >>
+        return ricevutaRepository.trovaTutte();
     // ----------- >>
     }
     // ----------- << method.annotations@AAAAAPOP0000181= >>
     // ----------- >>
     public LoadBalancer getLoadBalancer() {
     // ----------- << method.body@AAAAAPOP0000181= >>
+        return loadBalancer;
     // ----------- >>
     }
     // ----------- << method.annotations@AAAAAPOP0000183= >>
     // ----------- >>
     public LocalDateTime getOrarioSimulato() {
     // ----------- << method.body@AAAAAPOP0000183= >>
+        return orarioSimulato;
     // ----------- >>
     }
 // ----------- << class.extras@AAAAAPCL0000022= >>
+    private static final Logger logger = LogManager.getLogger(VoltParkFacade.class);
+    private static final int NUMERO_STALLI_STANDARD = 4;
+    private static final int NUMERO_STALLI_EV = 6;
+
+    private static String normalizzaTarga(String targa) {
+        if (targa == null || targa.isBlank()) {
+            throw new IllegalArgumentException("La targa del veicolo non puo' essere vuota.");
+        }
+        return targa.trim().toUpperCase(Locale.ROOT);
+    }
+
+    private Stallo trovaStalloObbligatorio(String codiceStallo) {
+        return trovaStallo(codiceStallo)
+                .orElseThrow(() -> new IllegalArgumentException("Stallo non trovato: " + codiceStallo));
+    }
+
+    private void verificaScadenzePrenotazioni() {
+        for (Stallo stallo : stalli) {
+            stallo.verificaEScadutaPrenotazione(orarioSimulato);
+        }
+    }
+
+    private void verificaVeicoloNonOccupante(String targaNorm) {
+        boolean giaOccupante = stalli.stream()
+                .anyMatch(s -> s.getTargaOccupante()
+                        .map(t -> t.equalsIgnoreCase(targaNorm))
+                        .orElse(false));
+        if (giaOccupante) {
+            throw new IllegalStateException("Il veicolo " + targaNorm + " e' gia' presente nel parcheggio.");
+        }
+    }
+
+    private void verificaVeicoloNonPresente(String targaNorm) {
+        verificaVeicoloNonOccupante(targaNorm);
+        if (trovaStalloPrenotatoPerTarga(targaNorm).isPresent()) {
+            throw new IllegalStateException("Il veicolo " + targaNorm + " ha gia' una prenotazione attiva.");
+        }
+    }
+
+    private Optional<Stallo> trovaStalloPrenotatoPerTarga(String targaNorm) {
+        return stalli.stream()
+                .filter(s -> s.getStato() == StatoStallo.PRENOTATO)
+                .filter(s -> s.getPrenotazioneAttiva()
+                        .map(p -> p.targaVeicolo().equalsIgnoreCase(targaNorm))
+                        .orElse(false))
+                .findFirst();
+    }
+
+    private Stallo trovaPrimoStalloLibero(boolean richiedeEV) {
+        return stalli.stream()
+                .filter(s -> s.getStato() == StatoStallo.LIBERO && s.supportaRicaricaEV() == richiedeEV)
+                .findFirst()
+                .orElseThrow(() -> new IllegalStateException(
+                        "Nessuno stallo " + (richiedeEV ? "EV" : "standard") + " disponibile."));
+    }
 // ----------- >>
 }
