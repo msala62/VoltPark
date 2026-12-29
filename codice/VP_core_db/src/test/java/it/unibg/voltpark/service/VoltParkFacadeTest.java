@@ -183,4 +183,68 @@ class VoltParkFacadeTest {
 
         assertThrows(IllegalStateException.class, () -> facade.registraIngresso("S5", false));
     }
+
+    // Rete da 20 kW: due auto in carica ricevono 10 kW ciascuna. In 30 minuti una finisce,
+    // l'altra deve ricevere 10 kW * 0,5 h = 5 kWh qualunque sia l'ordine degli stalli.
+
+    @Test
+    void seFinisceLaPrimaLaSecondaAvanzaConLaPotenzaCheAveva() {
+        preparaDueAutoConReteDa20Kw();
+        facade.avviaRicarica("EV-01", 10.0, 50.0, ProfiloRicarica.ECO);
+        facade.avviaRicarica("EV-02", 100.0, 50.0, ProfiloRicarica.ECO);
+
+        verificaMezzOraDiCarica(colonnina("EV-01"), colonnina("EV-02"));
+    }
+
+    @Test
+    void seFinisceLaSecondaLaPrimaAvanzaConLaPotenzaCheAveva() {
+        preparaDueAutoConReteDa20Kw();
+        facade.avviaRicarica("EV-01", 100.0, 50.0, ProfiloRicarica.ECO);
+        facade.avviaRicarica("EV-02", 10.0, 50.0, ProfiloRicarica.ECO);
+
+        verificaMezzOraDiCarica(colonnina("EV-02"), colonnina("EV-01"));
+    }
+
+    @Test
+    void colonninaSospesaRiprendeSenzaEnergiaPerIlTempoGiaPassato() {
+        // Pmax 10 e Pmin 6: carica solo EV-01 (FAST), EV-02 (ECO) resta sospesa
+        facade.registraIngresso("AA111AA", true);
+        facade.registraIngresso("BB222BB", true);
+        facade.cambiaStrategiaBilanciamento(new PriorityTierStrategy());
+        facade.aggiornaSogliaMinimaRete(6.0);
+        facade.aggiornaPotenzaMassimaRete(10.0);
+        facade.avviaRicarica("EV-01", 10.0, 50.0, ProfiloRicarica.FAST);
+        facade.avviaRicarica("EV-02", 100.0, 50.0, ProfiloRicarica.ECO);
+        Colonnina sospesa = colonnina("EV-02");
+        assertEquals("SOSPESA_PER_SOVRACCARICO", sospesa.getStatoCorrente().getNomeStato());
+
+        facade.avanzaTempoSimulato(30);
+
+        assertEquals("IN_EROGAZIONE", sospesa.getStatoCorrente().getNomeStato());
+        assertEquals(10.0, sospesa.getPotenzaAllocataKw(), 1e-9);
+        assertEquals(0.0, sospesa.getKwhTotaliErogati(), 1e-9);
+    }
+
+    private void preparaDueAutoConReteDa20Kw() {
+        facade.aggiornaPotenzaMassimaRete(20.0);
+        facade.registraIngresso("AA111AA", true); // EV-01
+        facade.registraIngresso("BB222BB", true); // EV-02
+    }
+
+    private void verificaMezzOraDiCarica(Colonnina cheFinisce, Colonnina cheContinua) {
+        assertEquals(10.0, cheFinisce.getPotenzaAllocataKw(), 1e-9);
+        assertEquals(10.0, cheContinua.getPotenzaAllocataKw(), 1e-9);
+
+        facade.avanzaTempoSimulato(30);
+
+        assertEquals("CARICA_COMPLETATA", cheFinisce.getStatoCorrente().getNomeStato());
+        assertEquals(5.0, cheFinisce.getKwhTotaliErogati(), 1e-9);
+        assertEquals(5.0, cheContinua.getKwhTotaliErogati(), 1e-9);
+        // la potenza liberata vale dal prossimo avanzamento
+        assertEquals(20.0, cheContinua.getPotenzaAllocataKw(), 1e-9);
+    }
+
+    private Colonnina colonnina(String codiceStallo) {
+        return ((StalloEV) facade.trovaStallo(codiceStallo).orElseThrow()).getColonnina();
+    }
 }
