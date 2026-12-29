@@ -219,22 +219,24 @@ public class VoltParkFacade {
             throw new IllegalArgumentException("I minuti di avanzamento devono essere strettamente positivi.");
         }
         orarioSimulato = orarioSimulato.plusMinutes(minuti);
-        Set<String> sospeseIniziali = new HashSet<>();
-        for (Stallo stallo : stalli) {
-            if (stallo instanceof StalloEV stalloEV
-                    && "SOSPESA_PER_SOVRACCARICO".equals(stalloEV.getColonnina().getStatoCorrente().getNomeStato())) {
-                sospeseIniziali.add(stalloEV.getCodice());
-            }
+        // Se una colonnina finisce la carica nel ciclo, il ribilanciamento cambia le potenze delle altre:
+        // per questo intervallo valgono quelle iniziali (0 kW per le sospese).
+        Map<Colonnina, Double> potenzeIniziali = new HashMap<>();
+        for (Colonnina colonnina : loadBalancer.getColonnineRegistrate()) {
+            potenzeIniziali.put(colonnina, colonnina.getPotenzaAllocataKw());
         }
         for (Stallo stallo : stalli) {
             stallo.verificaEScadutaPrenotazione(orarioSimulato);
             if (stallo.getStato() == StatoStallo.OCCUPATO) {
                 stallo.avanzaTempoSosta(minuti);
-                if (stallo instanceof StalloEV stalloEV && !sospeseIniziali.contains(stalloEV.getCodice())) {
-                    stalloEV.getColonnina().avanzaSimulazione(minuti);
+                if (stallo instanceof StalloEV stalloEV) {
+                    Colonnina colonnina = stalloEV.getColonnina();
+                    colonnina.setPotenzaAllocataKw(potenzeIniziali.get(colonnina));
+                    colonnina.avanzaSimulazione(minuti);
                 }
             }
         }
+        loadBalancer.ribilancia();
         logger.info("Tempo simulato avanzato di {} minuti (nuovo orario={}).", minuti, orarioSimulato);
     // ----------- >>
     }
