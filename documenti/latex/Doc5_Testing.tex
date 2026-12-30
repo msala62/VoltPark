@@ -146,8 +146,8 @@
 ]
 \renewcommand{\arraystretch}{1.15}
 \begin{tabularx}{\linewidth}{@{}>{\bfseries\color{vpNavy}}l X >{\bfseries\color{vpNavy}}l X@{}}
-  Progetto: & VoltPark (Smart Parking \& EV Charging) & Versione: & 0.1.0 \\
-  Autori: & D.\,Donini (resp.), M.\,Sala, N.\,Angotti & Data: & 28/12/2026 \\
+  Progetto: & VoltPark (Smart Parking \& EV Charging) & Versione: & 0.2.0 \\
+  Autori: & D.\,Donini (resp.), M.\,Sala, N.\,Angotti & Data: & 30/12/2026 \\
   Docenti: & Prof.\,A.\,Gargantini, Dott.ssa S.\,Bonfanti & Repository: & \code{github.com/msala62/VoltPark} \\
 \end{tabularx}
 \end{tcolorbox}
@@ -162,10 +162,11 @@
   \textbf{Versione} & \textbf{Data} & \textbf{Autore} & \textbf{Descrizione delle modifiche} \\
   \midrule
   0.1.0 & 28/12/2026 & D.\,Donini & Prima stesura: piano di test, casi di test di \code{Colonnina} e degli stati della colonnina, prime misure di copertura, prime anomalie rilevate. \\
+  0.2.0 & 30/12/2026 & D.\,Donini & Casi di test di \code{VoltParkFacade}, anomalia A-03, copertura aggiornata con il package \code{service}. \\
   \bottomrule
 \end{tabularx}
 
-\vspace{0.4cm}
+\newpage
 \tableofcontents
 \newpage
 
@@ -182,7 +183,7 @@ Il documento cresce insieme al codice: lo aggiorniamo man mano che si aggiungono
 \begin{itemize}[leftmargin=1.5em, itemsep=2pt]
   \item \textbf{Documento 3 -- Requisiti}: requisiti funzionali (\code{RF-*}) e non funzionali (\code{RNF-*}) verificati dai test.
   \item \textbf{Documento 4 -- Design}: package, design pattern (State, Strategy, Observer) e complessit\`a ciclomatica.
-  \item \textbf{State Machine Diagram} della \code{Colonnina} in \code{documenti/VoltPark\_Model.mdj}: da qui ricaviamo le transizioni da testare.
+  \item \textbf{State Machine Diagram} della \code{Colonnina} in \code{documenti/diagrammi/VoltPark\_Model.mdj}: da qui ricaviamo le transizioni da testare.
 \end{itemize}
 
 \subsection{Terminologia}
@@ -212,7 +213,7 @@ Il nostro obiettivo principale \`e trovare anomalie (modello orientato alla \emp
 Di norma i test vengono scritti insieme al codice che verificano. \code{Colonnina} e gli stati, invece, erano gi\`a stati scritti senza test dedicati: li aggiungiamo ora, \emph{prima} del refactoring previsto (estrazione di \code{SessioneRicarica}, Documento~6): in questo modo fanno da \textbf{test di regressione} e ci dicono se il refactoring cambia il comportamento.
 
 \subsection{Livello di test e strumenti}
-In questa fase facciamo test di \textbf{unit\`a}. Quando una classe dipende da un'altra non ancora pronta, o che non vogliamo coinvolgere, la sostituiamo con uno \textbf{stub}.
+I test sono soprattutto di \textbf{unit\`a}; quelli di \code{VoltParkFacade} e di \code{H2RicevutaRepository} usano anche il database H2 in memoria. Quando una classe dipende da un'altra non ancora pronta, o che non vogliamo coinvolgere, la sostituiamo con uno \textbf{stub}.
 \begin{itemize}[leftmargin=1.5em, itemsep=2pt]
   \item \textbf{JUnit 5.10.2} (\code{junit-jupiter}), con test parametrici (\code{@ParameterizedTest});
   \item \textbf{JaCoCo 0.8.12} per la copertura (lo stesso motore usato da EclEmma in Eclipse); il report \`e in \code{target/site/jacoco};
@@ -246,7 +247,7 @@ I test si trovano in \code{codice/VP\_core\_db/src/test/java}, separati dal codi
   \code{grid} & \code{LoadBalancerTest}, \code{EqualSplitStrategyTest}, \code{PriorityTierStrategyTest}, \code{FCFSStrategyTest} & M.\,Sala \\
   \code{billing} & \code{StandardPricingStrategyTest}, \code{RicevutaPagamentoTest} & M.\,Sala \\
   \code{persistence} & \code{H2RicevutaRepositoryTest} & M.\,Sala \\
-  \code{service} & \multicolumn{2}{l}{\todo} \\
+  \code{service} & \code{VoltParkFacadeTest} & M.\,Sala, D.\,Donini (F-08, F-09, F-10) \\
   \bottomrule
 \end{tabularx}
 \caption{Classi di test per package.}
@@ -318,8 +319,36 @@ Verifica i sette stati della colonnina uno alla volta, senza usare la \code{Colo
 \label{tab:casi-stati}
 \end{table}
 
+\subsection{\code{VoltParkFacadeTest}}
+Verifica i casi d'uso completi attraverso la \code{VoltParkFacade}, con stalli, colonnine, \code{LoadBalancer} e tariffe veri e con un database H2 in memoria, nuovo per ogni test. Sono quindi test di \textbf{integrazione}. I casi F-08, F-09 e F-10 sono stati aggiunti per l'anomalia A-03: il risultato atteso \`e calcolato a mano ($10\text{ kW} \cdot 0{,}5\text{ h} = 5\text{ kWh}$).
+
+\begin{table}[H]
+\centering
+\small
+\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\textwidth}{@{}L{0.8cm} L{4.5cm} Y L{1.9cm}@{}}
+  \toprule
+  \rowcolor{vpIce}
+  \textbf{ID} & \textbf{Caso di test} & \textbf{Risultato atteso} & \textbf{Requisito} \\
+  \midrule
+  F-01 & Avvio del sistema & 10 stalli (4 standard e 6 EV), 6 colonnine registrate nel \code{LoadBalancer}; un codice inesistente o vuoto non trova nulla & \code{RF-PARK-01} \\
+  F-02 & Costruttore con una dipendenza \code{null} & \code{IllegalArgumentException} & -- \\
+  F-03 & Prenotazione, ingresso con la stessa targa, prenotazione lasciata scadere (31 min) & Assegnato lo stallo prenotato; seconda prenotazione della stessa targa rifiutata; dopo 31 min lo stallo torna \code{LIBERO} & \code{RF-PARK-02}, \code{RF-PARK-03}, \code{RF-PARK-04} \\
+  F-04 & Sosta di 60 min su stallo standard e checkout & Costo 1,50 \texteuro, stallo \code{LIBERO}, ricevuta presente nello storico H2 & \code{RF-PARK-05}, \code{RF-BILL-01}, \code{RF-PERS-02} \\
+  F-05 & Due auto EV con $P_{\max} = 10$ e $P_{\min} = 6$ kW, strategia a priorit\`a, 85 min, checkout & Carica prima la \code{FAST}, poi riprende la \code{ECO}; 10 min di overstay; totale 11,33 \texteuro & \code{RF-GRID-04}, \code{RF-EV-04}, \code{RF-BILL-01} \\
+  F-06 & Manutenzione di uno stallo e operazioni non valide & \code{FUORI\_SERVIZIO} e poi \code{LIBERO}; le operazioni non valide lanciano un'eccezione & \code{RF-PARK-06} \\
+  F-07 & Quinta auto con i 4 stalli standard occupati & \code{IllegalStateException} & \code{RF-PARK-04} \\
+  F-08 & $P_{\max} = 20$ kW, due auto a 10 kW, 30 min: finisce la carica \code{EV-01} & \code{EV-02} riceve 5 kWh e poi passa a 20 kW & \code{RF-EV-02}, \code{RF-EV-03} \\
+  F-09 & Come F-08, ma finisce la carica \code{EV-02} & \code{EV-01} riceve 5 kWh e poi passa a 20 kW & \code{RF-EV-02}, \code{RF-EV-03} \\
+  F-10 & \code{EV-02} sospesa mentre \code{EV-01} finisce la carica & \code{EV-02} riprende a 10 kW, ma con 0 kWh per il tempo gi\`a passato & \code{RF-GRID-04} \\
+  \bottomrule
+\end{tabularx}
+\caption{Casi di test di \code{VoltParkFacadeTest}.}
+\label{tab:casi-facade}
+\end{table}
+
 \subsection{Altre classi di test}
-\todo: \code{Stallo}, \code{StalloEV}, \code{StalloStandard}, \code{Prenotazione}, \code{ProfiloRicarica}, package \code{grid}, \code{billing}, \code{persistence} e \code{service}.
+\todo: \code{Stallo}, \code{StalloEV}, \code{StalloStandard}, \code{Prenotazione}, \code{ProfiloRicarica}, package \code{grid}, \code{billing} e \code{persistence}.
 
 % ==============================================================================
 % SEZIONE 4 - RISULTATI E COPERTURA
@@ -328,7 +357,7 @@ Verifica i sette stati della colonnina uno alla volta, senza usare la \code{Colo
 \label{sec:risultati}
 
 \subsection{Esecuzione}
-Al 28/12/2026 \code{mvn -B test} esegue \textbf{177 test, tutti superati} (0 falliti, 0 in errore). Di questi, 18 sono in \code{ColonninaTest} (14 metodi, di cui due parametrici con 4 e 2 casi) e 14 in \code{StatiColonninaTest}.
+Al 30/12/2026 \code{mvn -B test} esegue \textbf{187 test, tutti superati} (0 falliti, 0 in errore). Di questi, 18 sono in \code{ColonninaTest} (14 metodi, di cui due parametrici con 4 e 2 casi), 14 in \code{StatiColonninaTest} e 10 in \code{VoltParkFacadeTest}.
 
 \subsection{Copertura di \code{Colonnina} e degli stati}
 La Tabella~\ref{tab:copertura} confronta la copertura misurata con JaCoCo prima e dopo l'aggiunta delle due classi di test. Prima, queste classi erano eseguite solo indirettamente, dai test di \code{StalloEV}, \code{grid} e \code{billing}.
@@ -352,11 +381,11 @@ La Tabella~\ref{tab:copertura} confronta la copertura misurata con JaCoCo prima 
 \end{table}
 
 \subsection{Copertura complessiva}
-Sui package presenti oggi (\code{state}, \code{model}, \code{grid}, \code{billing}, \code{persistence}) la copertura \`e del $97{,}7\%$ delle istruzioni (2424/2481) e del $93{,}2\%$ dei rami (220/236), sopra la soglia dell'$80\%$ di \code{RNF-06}. Le istruzioni scoperte sono tutte in \code{H2RicevutaRepository}, soprattutto nella gestione degli errori del database. I 16 rami scoperti sono in \code{StandardPricingStrategy} (5), \code{H2RicevutaRepository} (5), \code{RicevutaPagamento} (2), \code{Stallo} (2), \code{LoadBalancer} (1) e \code{PriorityTierStrategy} (1).
+Sui sei package di \code{VP\_core\_db} la copertura \`e del $97{,}6\%$ delle istruzioni (3044/3120) e del $93{,}8\%$ dei rami (272/290), sopra la soglia dell'$80\%$ di \code{RNF-06}. Restano scoperte 76 istruzioni: 57 in \code{H2RicevutaRepository}, soprattutto nella gestione degli errori del database, e 19 nel costruttore senza parametri di \code{VoltParkFacade}, che apre il database su file. I 18 rami scoperti sono in \code{StandardPricingStrategy} (5), \code{H2RicevutaRepository} (5), \code{VoltParkFacade} (2), \code{RicevutaPagamento} (2), \code{Stallo} (2), \code{LoadBalancer} (1) e \code{PriorityTierStrategy} (1).
 
-Una copertura alta non dimostra l'assenza di anomalie: la riga che causa l'anomalia A-01 (Sezione~\ref{sec:anomalie}) \`e coperta, ma nessun test ne controlla ancora l'effetto.
+Una copertura alta non dimostra l'assenza di anomalie: la riga che causa l'anomalia A-01 (Sezione~\ref{sec:anomalie}) \`e coperta, ma nessun test ne controlla ancora l'effetto. Lo stesso \`e successo con A-03.
 
-Misura finale, con \code{service}: \todo.
+Misura finale, dopo il refactoring: \todo.
 
 % ==============================================================================
 % SEZIONE 5 - ANOMALIE RILEVATE
@@ -378,6 +407,14 @@ Misura finale, con \code{service}: \todo.
 \textbf{Effetto:} nessuno sul riparto della potenza, perch\'e la colonnina \`e gi\`a a 0 kW. I casi C-11, S-09 e S-11 descrivono il comportamento attuale della chiusura; per la manutenzione la notifica non \`e ancora controllata da un test.\\
 \textbf{Come l'abbiamo trovata:} confrontando i risultati attesi dei casi di test con i requisiti del Documento~3.\\
 \textbf{Stato:} aperta. Il gruppo deve decidere se correggere il codice (e questi tre casi di test) o precisare i requisiti.
+\end{vpNote}
+
+\begin{vpNote}{A-03 -- Energia erogata dipendente dall'ordine delle colonnine}
+\textbf{Dove:} \code{VoltParkFacade.avanzaTempoSimulato(...)}.\\
+\textbf{Anomalia:} le colonnine vengono aggiornate una alla volta. Se una completa la carica, il ribilanciamento parte subito e quelle ancora da aggiornare avanzano con la potenza nuova per tutto l'intervallo.\\
+\textbf{Fallimento:} con $P_{\max} = 20$ kW, due auto a 10 kW e un avanzamento di 30 minuti, se finisce prima \code{EV-01} l'altra riceve 10 kWh invece di 5. Se finisce prima \code{EV-02} il risultato \`e corretto.\\
+\textbf{Come l'abbiamo trovata:} provando la \code{VoltParkFacade} durante la revisione della PR \#53. I test presenti eseguivano gi\`a queste istruzioni senza rivelare l'anomalia: la copertura da sola non basta.\\
+\textbf{Stato:} corretta. Prima abbiamo scritto il test che fallisce (atteso 5, ottenuto 10), poi abbiamo cambiato il metodo in modo che usi le potenze di inizio intervallo e ribilanci alla fine. I casi F-08, F-09 e F-10 restano come test di regressione. Rimane un'approssimazione: dentro un avanzamento la potenza \`e costante, quindi se una carica finisce a met\`a intervallo la potenza liberata si usa solo dall'avanzamento successivo.
 \end{vpNote}
 
 \end{document}
