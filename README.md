@@ -91,7 +91,7 @@ flowchart TD
 1. **State Pattern (`it.unibg.voltpark.state`):** interfaccia `StatoColonnina` + 7 stati concreti (`StatoLibera`, `StatoPrenotata`, `StatoInErogazione`, `StatoSospesaSovraccarico`, `StatoCaricaCompletata`, `StatoOccupazioneAbusiva`, `StatoFuoriServizio`), disaccoppiati dal package `model` tramite l'interfaccia `ColonninaContext` per evitare cicli.
 2. **Strategy Pattern (`grid` e `billing`):** `LoadBalancingStrategy` (`EqualSplitStrategy`, `PriorityTierStrategy`, `FCFSStrategy`) e `PricingStrategy` (`StandardPricingStrategy`).
 3. **Observer Pattern (`model` e `grid`):** `Colonnina` notifica i `GridEventListener` registrati (`LoadBalancer`) a ogni variazione rilevante di stato.
-4. **Model-Driven Architecture (MDA):** i moduli di dominio vengono modellati in `documenti/VoltPark_Model.mdj` (StarUML v5) e gli scheletri Java vengono generati mediante l'estensione **Rebel 2.4.1** prima del raffinamento manuale e del testing (es. package `grid` nella PR #19).
+4. **Model-Driven Architecture (MDA):** i moduli di dominio vengono modellati in `documenti/diagrammi/VoltPark_Model.mdj` (StarUML v5) e gli scheletri Java vengono generati mediante l'estensione **Rebel 2.4.1** prima del raffinamento manuale e del testing (es. `grid`, `billing`, `persistence`, `service`).
 
 ---
 
@@ -104,11 +104,13 @@ VoltPark/
 ├── .gitignore                        # Esclude target/, logs/, *.mv.db, .settings/; preserva !.project e !.classpath
 ├── README.md                         # Questo file
 ├── documenti/
-│   ├── Project_Plan.pdf              # Documento 1 - Project Plan (v1.0.0)
-│   ├── Gestione_Progetto.pdf         # Documento 2 - Gestione del progetto (v0.9.0) + sorgente .tex
-│   ├── Requisiti.pdf                 # Documento 3 - Requisiti IEEE 830 (v1.0.0) + sorgente .tex
-│   ├── VoltPark_Model.mdj            # Modello unificato StarUML v5
-│   └── VoltPark_*.png                # Diagrammi UML esportati in PNG
+│   ├── specifiche/                   # Relazione finale in PDF (Doc 1..6)
+│   │   ├── Project_Plan.pdf          # Documento 1 - Project Plan (v1.0.0)
+│   │   ├── Gestione_Progetto.pdf     # Documento 2 - Gestione del progetto (v0.9.0)
+│   │   ├── Requisiti.pdf             # Documento 3 - Requisiti IEEE 830 (v1.0.0)
+│   │   └── Design.pdf                # Documento 4 - Design e Architettura (v0.9.0)
+│   ├── latex/                        # Sorgenti LaTeX (.tex) della relazione
+│   └── diagrammi/                    # Modello StarUML v5 (VoltPark_Model.mdj) ed export PNG
 └── codice/
     ├── VP_core_db/                   # Progetto Eclipse Maven: logica core, Load Balancer, H2, Log4j2, JUnit 5
     │   ├── .project
@@ -172,31 +174,31 @@ mvn test
 
 ## Documentazione e modelli UML
 
-Tutti i documenti e il modello StarUML risiedono nella cartella [`documenti/`](documenti/).
+Tutti i documenti e il modello StarUML sono organizzati in [`documenti/`](documenti/) in tre sottocartelle: [`specifiche/`](documenti/specifiche/) (PDF), [`latex/`](documenti/latex/) (sorgenti `.tex`) e [`diagrammi/`](documenti/diagrammi/) (modello `.mdj` ed export PNG).
 
 ### Relazione finale (6 documenti)
 
 | # | Documento | Contenuto (capitoli del corso) | File | Stato |
 | :---: | :--- | :--- | :--- | :---: |
-| 1 | **Project Plan** | Software Engineering Management | [`Project_Plan.pdf`](documenti/Project_Plan.pdf) | Completato (`v1.0.0`) |
-| 2 | **Gestione del progetto** | Software Life Cycle, Configuration Management, People Management | [`Gestione_Progetto.pdf`](documenti/Gestione_Progetto.pdf) | `v0.9.0` *(consuntivi in TB4)* |
-| 3 | **Requisiti** | Requirements Engineering (IEEE 830), Use Case, Software Quality | [`Requisiti.pdf`](documenti/Requisiti.pdf) | Completato (`v1.0.0`) |
-| 4 | **Design** | Modelling UML, Software Architecture, Design Pattern, MDA, Metriche | *In preparazione (TB2)* | In corso |
-| 5 | **Testing** | Piano di test, casi JUnit 5, coverage JaCoCo | [`Doc5_Testing.tex`](documenti/Doc5_Testing.tex) | `v0.1.0` *(in corso)* |
+| 1 | **Project Plan** | Software Engineering Management | [`Project_Plan.pdf`](documenti/specifiche/Project_Plan.pdf) | Completato (`v1.0.0`) |
+| 2 | **Gestione del progetto** | Software Life Cycle, Configuration Management, People Management | [`Gestione_Progetto.pdf`](documenti/specifiche/Gestione_Progetto.pdf) | `v0.9.0` *(consuntivi in TB4)* |
+| 3 | **Requisiti** | Requirements Engineering (IEEE 830), Use Case, Software Quality | [`Requisiti.pdf`](documenti/specifiche/Requisiti.pdf) | Completato (`v1.0.0`) |
+| 4 | **Design** | Modelling UML, Software Architecture, Design Pattern, MDA, Metriche | [`Design.pdf`](documenti/specifiche/Design.pdf) | `v0.9.0` *(aggiornamento finale in TB4)* |
+| 5 | **Testing** | Piano di test, casi JUnit 5, coverage JaCoCo | [`Doc5_Testing.tex`](documenti/latex/Doc5_Testing.tex) | `v0.1.0` *(in corso)* |
 | 6 | **Maintenance** | Attività di refactoring documentate | *Pianificato (TB4)* | Pianificato |
 
-### Modello StarUML v5 ([`VoltPark_Model.mdj`](documenti/VoltPark_Model.mdj))
+### Modello StarUML v5 ([`VoltPark_Model.mdj`](documenti/diagrammi/VoltPark_Model.mdj))
 
 | Diagramma UML | Export PNG | Stato |
 | :--- | :--- | :---: |
-| **Class Diagram** | [`VoltPark_ClassDiagram.png`](documenti/VoltPark_ClassDiagram.png) | Completato |
-| **Use Case Diagram** | [`VoltPark_UseCaseDiagram.png`](documenti/VoltPark_UseCaseDiagram.png) | Completato |
-| **Sequence Diagram** | [`VoltPark_SequenceDiagram.png`](documenti/VoltPark_SequenceDiagram.png) | Completato |
-| **Activity Diagram** | [`VoltPark_ActivityDiagram.png`](documenti/VoltPark_ActivityDiagram.png), [`VoltPark_ActivityDiagram_BilanciaCarico.png`](documenti/VoltPark_ActivityDiagram_BilanciaCarico.png) | Completato |
-| **Package Diagram** | [`VoltPark Package Diagram.png`](documenti/VoltPark%20Package%20Diagram.png) | Completato |
-| **Component Diagram** | [`VoltPark_ComponentDiagram.png`](documenti/VoltPark_ComponentDiagram.png) | Completato |
-| **State Machine Diagram** | [`VoltPark_StateMachineDiagram.png`](documenti/VoltPark_StateMachineDiagram.png) | Completato |
-| **Timing Diagram** | [`VoltPark_TimingDiagram.png`](documenti/VoltPark_TimingDiagram.png) | Completato |
+| **Class Diagram** | [`VoltPark_ClassDiagram.png`](documenti/diagrammi/VoltPark_ClassDiagram.png) | Completato |
+| **Use Case Diagram** | [`VoltPark_UseCaseDiagram.png`](documenti/diagrammi/VoltPark_UseCaseDiagram.png) | Completato |
+| **Sequence Diagram** | [`VoltPark_SequenceDiagram.png`](documenti/diagrammi/VoltPark_SequenceDiagram.png) | Completato |
+| **Activity Diagram** | [`VoltPark_ActivityDiagram.png`](documenti/diagrammi/VoltPark_ActivityDiagram.png), [`VoltPark_ActivityDiagram_BilanciaCarico.png`](documenti/diagrammi/VoltPark_ActivityDiagram_BilanciaCarico.png) | Completato |
+| **Package Diagram** | [`VoltPark Package Diagram.png`](documenti/diagrammi/VoltPark%20Package%20Diagram.png) | Completato |
+| **Component Diagram** | [`VoltPark_ComponentDiagram.png`](documenti/diagrammi/VoltPark_ComponentDiagram.png) | Completato |
+| **State Machine Diagram** | [`VoltPark_StateMachineDiagram.png`](documenti/diagrammi/VoltPark_StateMachineDiagram.png) | Completato |
+| **Timing Diagram** | [`VoltPark_TimingDiagram.png`](documenti/diagrammi/VoltPark_TimingDiagram.png) | Completato |
 
 ---
 
