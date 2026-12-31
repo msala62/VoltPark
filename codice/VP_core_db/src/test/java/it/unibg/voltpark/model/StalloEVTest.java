@@ -20,6 +20,7 @@ import org.junit.jupiter.api.Test;
 class StalloEVTest {
 
     private static final LocalDateTime T0 = LocalDateTime.of(2026, 11, 20, 9, 0);
+    private static final LocalDateTime AVVIO = LocalDateTime.of(2027, 1, 10, 9, 0);
     private static final String TARGA = "EV123AB";
     private static final String ALTRA_TARGA = "ZZ999ZZ";
 
@@ -56,7 +57,7 @@ class StalloEVTest {
     @DisplayName("mettiFuoriServizio() su stallo occupato fallisce senza alterare la colonnina")
     void mettiFuoriServizioSuOccupatoNonAlteraColonnina() {
         stalloEV.occupa(TARGA);
-        colonnina.configuraEAvviaSessione(50.0, 20.0, ProfiloRicarica.FAST);
+        colonnina.configuraEAvviaSessione(50.0, 20.0, ProfiloRicarica.FAST, AVVIO);
 
         assertThrows(IllegalStateException.class, () -> stalloEV.mettiFuoriServizio());
         assertAll(

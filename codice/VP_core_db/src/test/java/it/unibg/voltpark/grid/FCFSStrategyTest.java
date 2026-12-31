@@ -5,6 +5,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
+import java.time.LocalDateTime;
 import java.util.List;
 import java.util.Map;
 
@@ -23,11 +24,13 @@ import it.unibg.voltpark.model.ProfiloRicarica;
 class FCFSStrategyTest {
 
     private static final double DELTA = 1e-6;
+    private static final LocalDateTime AVVIO = LocalDateTime.of(2027, 1, 10, 9, 0);
     private final FCFSStrategy strategy = new FCFSStrategy();
 
-    private static Colonnina creaColonninaAttiva(String id, ProfiloRicarica profilo) {
+    /** Colonnina avviata {@code minuto} minuti dopo {@link #AVVIO}. */
+    private static Colonnina creaColonninaAttiva(String id, ProfiloRicarica profilo, int minuto) {
         Colonnina c = new Colonnina(id);
-        c.configuraEAvviaSessione(50.0, 20.0, profilo);
+        c.configuraEAvviaSessione(50.0, 20.0, profilo, AVVIO.plusMinutes(minuto));
         return c;
     }
 
@@ -49,15 +52,12 @@ class FCFSStrategyTest {
 
     @Test
     @DisplayName("assegna fino a 22 kW in ordine di arrivo e sospende le colonnine oltre budget")
-    void ordineCronologicoDiArrivo() throws InterruptedException {
+    void ordineCronologicoDiArrivo() {
         // EV-06 arriva PRIMA di EV-01: verifica che prevalga il timestamp sull'ID
-        Colonnina prima = creaColonninaAttiva("EV-06", ProfiloRicarica.ECO);
-        Thread.sleep(5);
-        Colonnina seconda = creaColonninaAttiva("EV-02", ProfiloRicarica.FAST);
-        Thread.sleep(5);
-        Colonnina terza = creaColonninaAttiva("EV-03", ProfiloRicarica.ECO);
-        Thread.sleep(5);
-        Colonnina quarta = creaColonninaAttiva("EV-01", ProfiloRicarica.FAST);
+        Colonnina prima = creaColonninaAttiva("EV-06", ProfiloRicarica.ECO, 0);
+        Colonnina seconda = creaColonninaAttiva("EV-02", ProfiloRicarica.FAST, 1);
+        Colonnina terza = creaColonninaAttiva("EV-03", ProfiloRicarica.ECO, 2);
+        Colonnina quarta = creaColonninaAttiva("EV-01", ProfiloRicarica.FAST, 3);
 
         // Passate in ordine mescolato: FCFS deve servire prima -> seconda -> terza -> quarta
         Map<Colonnina, Double> result = strategy.calcolaAllocazioni(
@@ -72,12 +72,10 @@ class FCFSStrategyTest {
 
     @Test
     @DisplayName("non eroga mai potenza sub-soglia se il residuo e' inferiore a Pmin")
-    void residuoSottoSogliaSospendeColonnina() throws InterruptedException {
-        Colonnina c1 = creaColonninaAttiva("EV-01", ProfiloRicarica.ECO);
-        Thread.sleep(5);
-        Colonnina c2 = creaColonninaAttiva("EV-02", ProfiloRicarica.ECO);
-        Thread.sleep(5);
-        Colonnina c3 = creaColonninaAttiva("EV-03", ProfiloRicarica.ECO);
+    void residuoSottoSogliaSospendeColonnina() {
+        Colonnina c1 = creaColonninaAttiva("EV-01", ProfiloRicarica.ECO, 0);
+        Colonnina c2 = creaColonninaAttiva("EV-02", ProfiloRicarica.ECO, 1);
+        Colonnina c3 = creaColonninaAttiva("EV-03", ProfiloRicarica.ECO, 2);
 
         // Pmax = 47.0 kW: c1=22, c2=22, residuo=3.0 < 3.7 -> c3 sospesa (0.0 kW)
         Map<Colonnina, Double> result = strategy.calcolaAllocazioni(List.of(c1, c2, c3), 47.0, 3.7);
@@ -90,10 +88,9 @@ class FCFSStrategyTest {
 
     @Test
     @DisplayName("assegna esattamente Pmin quando il residuo coincide con Pmin (tolleranza floating-point)")
-    void residuoEsattamenteUgualeAPmin() throws InterruptedException {
-        Colonnina c1 = creaColonninaAttiva("EV-01", ProfiloRicarica.ECO);
-        Thread.sleep(5);
-        Colonnina c2 = creaColonninaAttiva("EV-02", ProfiloRicarica.ECO);
+    void residuoEsattamenteUgualeAPmin() {
+        Colonnina c1 = creaColonninaAttiva("EV-01", ProfiloRicarica.ECO, 0);
+        Colonnina c2 = creaColonninaAttiva("EV-02", ProfiloRicarica.ECO, 1);
 
         // 22.0 + 3.7 = 25.7 kW
         Map<Colonnina, Double> result = strategy.calcolaAllocazioni(List.of(c1, c2), 25.7, 3.7);

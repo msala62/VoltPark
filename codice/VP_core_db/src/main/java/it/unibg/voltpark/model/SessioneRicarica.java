@@ -5,20 +5,21 @@
 */
 package it.unibg.voltpark.model;
 
-import java.util.*;
-import java.time.*;
-
-
+import java.time.LocalDateTime;
 
 // ----------- << imports@AAAAADDV0000028= >>
 // ----------- >>
 
 // ----------- << class.annotations@AAAAADDV0000028= >>
+/**
+ * Dati di una singola ricarica: batteria, energia erogata e minuti trascorsi
+ * dopo il 100%. Vive dall'avvio alla chiusura della sessione sulla {@link Colonnina}.
+ */
 // ----------- >>
 public class SessioneRicarica {
     // ----------- << attribute.annotations@AAAAADDV0000029= >>
     // ----------- >>
-    private double capacitaBatteriaKwh;
+    private final double capacitaBatteriaKwh;
 
     // ----------- << attribute.annotations@AAAAADDV0000030= >>
     // ----------- >>
@@ -30,11 +31,11 @@ public class SessioneRicarica {
 
     // ----------- << attribute.annotations@AAAAADDV0000032= >>
     // ----------- >>
-    private ProfiloRicarica profilo;
+    private final ProfiloRicarica profilo;
 
     // ----------- << attribute.annotations@AAAAADDV0000033= >>
     // ----------- >>
-    private LocalDateTime istanteAvvio;
+    private final LocalDateTime istanteAvvio;
 
     // ----------- << attribute.annotations@AAAAADDV0000034= >>
     // ----------- >>
@@ -43,62 +44,6 @@ public class SessioneRicarica {
     // ----------- << attribute.annotations@AAAAADDV0000035= >>
     // ----------- >>
     private int minutiOverstay;
-
-    // ----------- << attribute.annotations@AAAAANIC0000544= >>
-    // ----------- >>
-    private ProfiloRicarica profilo;
-
-    private double getCapacitaBatteriaKwh() {
-        return capacitaBatteriaKwh;
-    }
-
-    private double getSocPercentuale() {
-        return socPercentuale;
-    }
-
-    private double getKwhTotaliErogati() {
-        return kwhTotaliErogati;
-    }
-
-    private ProfiloRicarica getProfilo() {
-        return profilo;
-    }
-
-    private LocalDateTime getIstanteAvvio() {
-        return istanteAvvio;
-    }
-
-    private int getMinutiPostCarica() {
-        return minutiPostCarica;
-    }
-
-    private int getMinutiOverstay() {
-        return minutiOverstay;
-    }
-
-    public ProfiloRicarica getProfilo() {
-        return profilo;
-    }
-
-    private void setSocPercentuale(double socPercentuale) {
-        this.socPercentuale = socPercentuale;
-    }
-
-    private void setKwhTotaliErogati(double kwhTotaliErogati) {
-        this.kwhTotaliErogati = kwhTotaliErogati;
-    }
-
-    private void setMinutiPostCarica(int minutiPostCarica) {
-        this.minutiPostCarica = minutiPostCarica;
-    }
-
-    private void setMinutiOverstay(int minutiOverstay) {
-        this.minutiOverstay = minutiOverstay;
-    }
-
-    public void setProfilo(ProfiloRicarica profilo) {
-        this.profilo = profilo;
-    }
 
     /**
     * @param capacitaBatteriaKwh 
@@ -111,6 +56,16 @@ public class SessioneRicarica {
     // ----------- >>
     public SessioneRicarica(double capacitaBatteriaKwh, double socIniziale, ProfiloRicarica profilo, LocalDateTime istanteAvvio) {
     // ----------- << method.body@AAAAADDV0000036= >>
+        if (capacitaBatteriaKwh <= 0 || socIniziale < 0 || socIniziale >= 100) {
+            throw new IllegalArgumentException("Parametri batteria non validi.");
+        }
+        if (profilo == null || istanteAvvio == null) {
+            throw new IllegalArgumentException("Profilo e istante di avvio sono obbligatori.");
+        }
+        this.capacitaBatteriaKwh = capacitaBatteriaKwh;
+        this.socPercentuale = socIniziale;
+        this.profilo = profilo;
+        this.istanteAvvio = istanteAvvio;
     // ----------- >>
     }
     /**
@@ -121,6 +76,13 @@ public class SessioneRicarica {
     // ----------- >>
     public void incrementaEnergia(double kwhErogati) {
     // ----------- << method.body@AAAAADDV0000041= >>
+        if (kwhErogati <= 0) {
+            return;
+        }
+        double kwhMancantiAl100 = capacitaBatteriaKwh * ((100.0 - socPercentuale) / 100.0);
+        double kwhEffettivi = Math.min(kwhErogati, kwhMancantiAl100);
+        kwhTotaliErogati += kwhEffettivi;
+        socPercentuale = Math.min(100.0, socPercentuale + (kwhEffettivi / capacitaBatteriaKwh) * 100.0);
     // ----------- >>
     }
     /**
@@ -131,6 +93,7 @@ public class SessioneRicarica {
     // ----------- >>
     public void incrementaMinutiPostCarica(int minuti) {
     // ----------- << method.body@AAAAADDV0000044= >>
+        minutiPostCarica += minuti;
     // ----------- >>
     }
     /**
@@ -141,54 +104,63 @@ public class SessioneRicarica {
     // ----------- >>
     public void incrementaMinutiOverstay(int minuti) {
     // ----------- << method.body@AAAAADDV0000047= >>
+        minutiOverstay += minuti;
     // ----------- >>
     }
     // ----------- << method.annotations@AAAAADDV0000050= >>
     // ----------- >>
     public boolean isCompletata() {
     // ----------- << method.body@AAAAADDV0000050= >>
+        return socPercentuale >= 100.0;
     // ----------- >>
     }
     // ----------- << method.annotations@AAAAADDV0000052= >>
     // ----------- >>
     public double getCapacitaBatteriaKwh() {
     // ----------- << method.body@AAAAADDV0000052= >>
+        return capacitaBatteriaKwh;
     // ----------- >>
     }
     // ----------- << method.annotations@AAAAADDV0000054= >>
     // ----------- >>
     public double getSocPercentuale() {
     // ----------- << method.body@AAAAADDV0000054= >>
+        return socPercentuale;
     // ----------- >>
     }
     // ----------- << method.annotations@AAAAADDV0000056= >>
     // ----------- >>
     public double getKwhTotaliErogati() {
     // ----------- << method.body@AAAAADDV0000056= >>
+        return kwhTotaliErogati;
     // ----------- >>
     }
     // ----------- << method.annotations@AAAAADDV0000058= >>
     // ----------- >>
     public ProfiloRicarica getProfilo() {
     // ----------- << method.body@AAAAADDV0000058= >>
+        return profilo;
     // ----------- >>
     }
     // ----------- << method.annotations@AAAAADDV0000060= >>
     // ----------- >>
     public LocalDateTime getIstanteAvvio() {
     // ----------- << method.body@AAAAADDV0000060= >>
+        return istanteAvvio;
     // ----------- >>
     }
     // ----------- << method.annotations@AAAAADDV0000062= >>
     // ----------- >>
     public int getMinutiPostCarica() {
     // ----------- << method.body@AAAAADDV0000062= >>
+        return minutiPostCarica;
     // ----------- >>
     }
     // ----------- << method.annotations@AAAAADDV0000064= >>
     // ----------- >>
     public int getMinutiOverstay() {
     // ----------- << method.body@AAAAADDV0000064= >>
+        return minutiOverstay;
     // ----------- >>
     }
 // ----------- << class.extras@AAAAADDV0000028= >>

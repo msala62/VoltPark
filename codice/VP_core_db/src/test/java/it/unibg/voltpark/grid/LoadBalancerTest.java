@@ -5,6 +5,8 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
+import java.time.LocalDateTime;
+
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Nested;
@@ -23,6 +25,7 @@ import it.unibg.voltpark.model.ProfiloRicarica;
 class LoadBalancerTest {
 
     private static final double DELTA = 1e-6;
+    private static final LocalDateTime AVVIO = LocalDateTime.of(2027, 1, 10, 9, 0);
 
     private LoadBalancer loadBalancer;
 
@@ -111,17 +114,17 @@ class LoadBalancerTest {
             loadBalancer.registraColonnina(c2);
             loadBalancer.registraColonnina(c3);
 
-            c1.configuraEAvviaSessione(50.0, 20.0, ProfiloRicarica.ECO);
+            c1.configuraEAvviaSessione(50.0, 20.0, ProfiloRicarica.ECO, AVVIO);
             assertEquals(22.0, c1.getPotenzaAllocataKw(), DELTA);
 
-            c2.configuraEAvviaSessione(50.0, 20.0, ProfiloRicarica.FAST);
+            c2.configuraEAvviaSessione(50.0, 20.0, ProfiloRicarica.FAST, AVVIO);
             assertAll(
                     () -> assertEquals(22.0, c1.getPotenzaAllocataKw(), DELTA),
                     () -> assertEquals(22.0, c2.getPotenzaAllocataKw(), DELTA),
                     () -> assertEquals(44.0, loadBalancer.getPotenzaTotaleAllocataKw(), DELTA),
                     () -> assertEquals(16.0, loadBalancer.getPotenzaDisponibileKw(), DELTA));
 
-            c3.configuraEAvviaSessione(50.0, 20.0, ProfiloRicarica.ECO);
+            c3.configuraEAvviaSessione(50.0, 20.0, ProfiloRicarica.ECO, AVVIO);
             assertAll(
                     () -> assertEquals(20.0, c1.getPotenzaAllocataKw(), DELTA),
                     () -> assertEquals(20.0, c2.getPotenzaAllocataKw(), DELTA),
@@ -142,10 +145,10 @@ class LoadBalancerTest {
                 loadBalancer.registraColonnina(c);
             }
 
-            f1.configuraEAvviaSessione(50.0, 10.0, ProfiloRicarica.FAST);
-            f2.configuraEAvviaSessione(50.0, 10.0, ProfiloRicarica.FAST);
-            f3.configuraEAvviaSessione(50.0, 10.0, ProfiloRicarica.FAST);
-            e1.configuraEAvviaSessione(50.0, 10.0, ProfiloRicarica.ECO);
+            f1.configuraEAvviaSessione(50.0, 10.0, ProfiloRicarica.FAST, AVVIO);
+            f2.configuraEAvviaSessione(50.0, 10.0, ProfiloRicarica.FAST, AVVIO);
+            f3.configuraEAvviaSessione(50.0, 10.0, ProfiloRicarica.FAST, AVVIO);
+            e1.configuraEAvviaSessione(50.0, 10.0, ProfiloRicarica.ECO, AVVIO);
 
             // EqualSplit: 4 x 15 kW = 60 kW
             assertEquals(15.0, e1.getPotenzaAllocataKw(), DELTA);
@@ -184,10 +187,10 @@ class LoadBalancerTest {
             }
 
             // f1 quasi carica (95% su 50 kWh -> servono 2.5 kWh)
-            f1.configuraEAvviaSessione(50.0, 95.0, ProfiloRicarica.FAST);
-            f2.configuraEAvviaSessione(50.0, 10.0, ProfiloRicarica.FAST);
-            f3.configuraEAvviaSessione(50.0, 10.0, ProfiloRicarica.FAST);
-            e1.configuraEAvviaSessione(50.0, 10.0, ProfiloRicarica.ECO);
+            f1.configuraEAvviaSessione(50.0, 95.0, ProfiloRicarica.FAST, AVVIO);
+            f2.configuraEAvviaSessione(50.0, 10.0, ProfiloRicarica.FAST, AVVIO);
+            f3.configuraEAvviaSessione(50.0, 10.0, ProfiloRicarica.FAST, AVVIO);
+            e1.configuraEAvviaSessione(50.0, 10.0, ProfiloRicarica.ECO, AVVIO);
 
             assertEquals("SOSPESA_PER_SOVRACCARICO", e1.getStatoCorrente().getNomeStato());
 
@@ -214,9 +217,9 @@ class LoadBalancerTest {
             loadBalancer.registraColonnina(c2);
             loadBalancer.registraColonnina(c3);
 
-            c1.configuraEAvviaSessione(50.0, 20.0, ProfiloRicarica.ECO);
-            c2.configuraEAvviaSessione(50.0, 20.0, ProfiloRicarica.ECO);
-            c3.configuraEAvviaSessione(50.0, 20.0, ProfiloRicarica.ECO);
+            c1.configuraEAvviaSessione(50.0, 20.0, ProfiloRicarica.ECO, AVVIO);
+            c2.configuraEAvviaSessione(50.0, 20.0, ProfiloRicarica.ECO, AVVIO);
+            c3.configuraEAvviaSessione(50.0, 20.0, ProfiloRicarica.ECO, AVVIO);
 
             // Abbassiamo Pmax a 15 kW -> 5 kW ciascuna (>= 3.7)
             loadBalancer.setPotenzaMassimaKw(15.0);
@@ -252,8 +255,8 @@ class LoadBalancerTest {
             loadBalancer.registraColonnina(c1);
             loadBalancer.registraColonnina(c2);
 
-            c1.configuraEAvviaSessione(50.0, 20.0, ProfiloRicarica.ECO);
-            c2.configuraEAvviaSessione(50.0, 20.0, ProfiloRicarica.ECO);
+            c1.configuraEAvviaSessione(50.0, 20.0, ProfiloRicarica.ECO, AVVIO);
+            c2.configuraEAvviaSessione(50.0, 20.0, ProfiloRicarica.ECO, AVVIO);
 
             // FCFS su 25 kW con Pmin=3.7: c1=22 kW, residuo=3.0 < 3.7 -> c2 sospesa
             assertAll(
