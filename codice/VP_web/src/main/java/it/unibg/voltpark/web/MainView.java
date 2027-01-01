@@ -5,51 +5,53 @@
 */
 package it.unibg.voltpark.web;
 
-import java.util.*;
-import java.time.*;
-
+import java.time.format.DateTimeFormatter;
 
 import it.unibg.voltpark.service.VoltParkFacade;
 // ----------- << imports@AAAAANIC0000258= >>
+import com.vaadin.flow.component.html.H1;
+import com.vaadin.flow.component.html.Span;
+import com.vaadin.flow.component.orderedlayout.VerticalLayout;
+import com.vaadin.flow.router.PageTitle;
+import com.vaadin.flow.router.Route;
 // ----------- >>
 
+/**
+ * Pagina unica della Control Room. Legge i dati solo dalla facade.
+ */
 // ----------- << class.annotations@AAAAANIC0000258= >>
+@Route("")
+@PageTitle("VoltPark Control Room")
 // ----------- >>
-public class MainView {
+public class MainView extends VerticalLayout {
+    private static final DateTimeFormatter FORMATO_ORARIO = DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm");
+
     // ----------- << attribute.annotations@AAAAANIC0000262= >>
     // ----------- >>
-    private VoltParkFacade facade;
+    private final VoltParkFacade facade;
 
-    // ----------- << attribute.annotations@AAAAANIC0000261= >>
-    // ----------- >>
-    private VoltParkFacade facade;
-
-    private VoltParkFacade getFacade() {
-        return facade;
-    }
-
-    public VoltParkFacade getFacade() {
-        return facade;
-    }
-
-    public void setFacade(VoltParkFacade facade) {
-        this.facade = facade;
-    }
+    private final Span orarioSimulato = new Span();
+    private final Span numeroStalli = new Span();
 
     /**
-    * @param facade
+    * @param facade punto di accesso alla logica di VoltPark
     */
 
     // ----------- << method.annotations@AAAAANIC0000263= >>
     // ----------- >>
     public MainView(VoltParkFacade facade) {
     // ----------- << method.body@AAAAANIC0000263= >>
+        this.facade = facade;
+        add(new H1("VoltPark Control Room"), orarioSimulato, numeroStalli);
+        aggiornaVista();
     // ----------- >>
     }
     // ----------- << method.annotations@AAAAANIC0000265= >>
     // ----------- >>
     private void aggiornaVista() {
     // ----------- << method.body@AAAAANIC0000265= >>
+        orarioSimulato.setText("Orario simulato: " + facade.getOrarioSimulato().format(FORMATO_ORARIO));
+        numeroStalli.setText("Stalli: " + facade.getStalli().size());
     // ----------- >>
     }
 // ----------- << class.extras@AAAAANIC0000258= >>

@@ -5,25 +5,32 @@
 */
 package it.unibg.voltpark.web;
 
-import java.util.*;
-import java.time.*;
-
-
-
 // ----------- << imports@AAAAANIC0000253= >>
+import it.unibg.voltpark.service.VoltParkFacade;
+import org.springframework.boot.SpringApplication;
+import org.springframework.boot.autoconfigure.SpringBootApplication;
+import org.springframework.context.annotation.Import;
 // ----------- >>
 
+/**
+ * Avvia la VoltPark Control Room su http://localhost:8080.
+ * Con {@code @Import} Spring crea un solo {@link VoltParkFacade}, usando il
+ * costruttore senza parametri, e lo passa a {@link MainView}.
+ */
 // ----------- << class.annotations@AAAAANIC0000253= >>
+@SpringBootApplication
+@Import(VoltParkFacade.class)
 // ----------- >>
 public class VoltParkWebApplication {
     /**
-    * @param args
+    * @param args argomenti da riga di comando
     */
 
     // ----------- << method.annotations@AAAAANIC0000255= >>
     // ----------- >>
     public static void main(String[] args) {
     // ----------- << method.body@AAAAANIC0000255= >>
+        SpringApplication.run(VoltParkWebApplication.class, args);
     // ----------- >>
     }
 // ----------- << class.extras@AAAAANIC0000253= >>

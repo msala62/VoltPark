@@ -17,6 +17,9 @@ logs/
 *.trace.db
 *.lock.db
 
+# Cartella che Vaadin rigenera a ogni avvio di VP_web
+codice/VP_web/frontend/
+
 # GARANZIA: Assicuriamoci che i file di progetto Eclipse NON vengano ignorati
 !.project
 !.classpath
