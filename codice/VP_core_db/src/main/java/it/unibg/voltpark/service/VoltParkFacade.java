@@ -202,7 +202,7 @@ public class VoltParkFacade {
             throw new IllegalStateException(
                     "Impossibile avviare la ricarica: lo stallo " + stalloEV.getCodice() + " non e' occupato.");
         }
-        stalloEV.getColonnina().configuraEAvviaSessione(capacitaBatteriaKwh, socIniziale, profilo);
+        stalloEV.getColonnina().configuraEAvviaSessione(capacitaBatteriaKwh, socIniziale, profilo, orarioSimulato);
         logger.info("Ricarica avviata su stallo {} (batteria={} kWh, SoC={}%, profilo={}).",
                 stalloEV.getCodice(), capacitaBatteriaKwh, socIniziale, profilo);
     // ----------- >>

@@ -9,6 +9,7 @@ import org.apache.logging.log4j.Logger;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Optional;
 
 public class Colonnina implements ColonninaContext {
     private static final Logger logger = LogManager.getLogger(Colonnina.class);
@@ -20,18 +21,11 @@ public class Colonnina implements ColonninaContext {
     private final List<GridEventListener> listeners = new ArrayList<>();
 
     private double potenzaAllocataKw;
-    private double capacitaBatteriaKwh;
-    private double socPercentuale;
-    private double kwhTotaliErogati;
-    private ProfiloRicarica profiloRicarica;
-    private LocalDateTime timestampAvvioRicarica;
-    private int minutiPostCarica;
-    private int minutiOverstay;
+    private SessioneRicarica sessioneCorrente; // null quando non c'e' nessuna ricarica
 
     public Colonnina(String idColonnina) {
         this.idColonnina = idColonnina;
         this.statoCorrente = new StatoLibera();
-        resetParametriSessione();
     }
 
     public void addGridEventListener(GridEventListener listener) {
@@ -40,18 +34,18 @@ public class Colonnina implements ColonninaContext {
         }
     }
 
-    public void configuraEAvviaSessione(double capacitaBatteriaKwh, double socIniziale, ProfiloRicarica profilo) {
-        if (capacitaBatteriaKwh <= 0 || socIniziale < 0 || socIniziale >= 100) {
-            throw new IllegalArgumentException("Parametri batteria non validi.");
+    public void configuraEAvviaSessione(double capacitaBatteriaKwh, double socIniziale, ProfiloRicarica profilo,
+            LocalDateTime istanteAvvio) {
+        SessioneRicarica sessionePrecedente = sessioneCorrente;
+        // La nuova sessione va impostata prima dell'avvio: la rete, quando viene notificata, ne legge i dati.
+        sessioneCorrente = new SessioneRicarica(capacitaBatteriaKwh, socIniziale, profilo, istanteAvvio);
+        try {
+            statoCorrente.avviaRicarica(this);
+        } catch (IllegalStateException e) {
+            // avvio rifiutato dallo stato: la sessione in corso resta com'era
+            sessioneCorrente = sessionePrecedente;
+            throw e;
         }
-        this.capacitaBatteriaKwh = capacitaBatteriaKwh;
-        this.socPercentuale = socIniziale;
-        this.kwhTotaliErogati = 0.0;
-        this.profiloRicarica = profilo;
-        this.timestampAvvioRicarica = LocalDateTime.now();
-        this.minutiPostCarica = 0;
-        this.minutiOverstay = 0;
-        this.statoCorrente.avviaRicarica(this);
     }
 
     public void avanzaSimulazione(int minuti) {
@@ -60,27 +54,17 @@ public class Colonnina implements ColonninaContext {
 
     public void chiudiSessione() {
         this.statoCorrente.terminaSessione(this);
-        resetParametriSessione();
+        this.potenzaAllocataKw = 0.0;
+        this.sessioneCorrente = null;
     }
 
-    private void resetParametriSessione() {
-        this.potenzaAllocataKw = 0.0;
-        this.capacitaBatteriaKwh = 50.0;
-        this.socPercentuale = 0.0;
-        this.kwhTotaliErogati = 0.0;
-        this.profiloRicarica = ProfiloRicarica.ECO;
-        this.timestampAvvioRicarica = null;
-        this.minutiPostCarica = 0;
-        this.minutiOverstay = 0;
+    public Optional<SessioneRicarica> getSessioneCorrente() {
+        return Optional.ofNullable(sessioneCorrente);
     }
 
     @Override
     public void incrementaEnergiaESoc(double kwhErogati) {
-        if (kwhErogati <= 0) return;
-        double kwhMancantiAl100 = capacitaBatteriaKwh * ((100.0 - socPercentuale) / 100.0);
-        double kwhEffettivi = Math.min(kwhErogati, kwhMancantiAl100);
-        this.kwhTotaliErogati += kwhEffettivi;
-        this.socPercentuale = Math.min(100.0, this.socPercentuale + (kwhEffettivi / capacitaBatteriaKwh) * 100.0);
+        getSessioneCorrente().ifPresent(s -> s.incrementaEnergia(kwhErogati));
     }
 
     @Override
@@ -98,15 +82,15 @@ public class Colonnina implements ColonninaContext {
     @Override
     public void setPotenzaAllocataKw(double kw) { this.potenzaAllocataKw = Math.max(0.0, Math.min(kw, POTENZA_MASSIMA_NOMINALE_KW)); }
     @Override
-    public double getSocPercentuale() { return socPercentuale; }
+    public double getSocPercentuale() { return getSessioneCorrente().map(SessioneRicarica::getSocPercentuale).orElse(0.0); }
     @Override
-    public int getMinutiPostCarica() { return minutiPostCarica; }
+    public int getMinutiPostCarica() { return getSessioneCorrente().map(SessioneRicarica::getMinutiPostCarica).orElse(0); }
     @Override
-    public void incrementaMinutiPostCarica(int minuti) { this.minutiPostCarica += minuti; }
+    public void incrementaMinutiPostCarica(int minuti) { getSessioneCorrente().ifPresent(s -> s.incrementaMinutiPostCarica(minuti)); }
     @Override
-    public int getMinutiOverstay() { return minutiOverstay; }
+    public int getMinutiOverstay() { return getSessioneCorrente().map(SessioneRicarica::getMinutiOverstay).orElse(0); }
     @Override
-    public void incrementaMinutiOverstay(int minuti) { this.minutiOverstay += minuti; }
+    public void incrementaMinutiOverstay(int minuti) { getSessioneCorrente().ifPresent(s -> s.incrementaMinutiOverstay(minuti)); }
 
     @Override
     public void setStatoCorrente(StatoColonnina nuovoStato) {
@@ -116,9 +100,9 @@ public class Colonnina implements ColonninaContext {
     }
 
     public StatoColonnina getStatoCorrente() { return statoCorrente; }
-    public double getKwhTotaliErogati() { return kwhTotaliErogati; }
-    public ProfiloRicarica getProfiloRicarica() { return profiloRicarica; }
-    public LocalDateTime getTimestampAvvioRicarica() { return timestampAvvioRicarica; }
+    public double getKwhTotaliErogati() { return getSessioneCorrente().map(SessioneRicarica::getKwhTotaliErogati).orElse(0.0); }
+    public ProfiloRicarica getProfiloRicarica() { return getSessioneCorrente().map(SessioneRicarica::getProfilo).orElse(ProfiloRicarica.ECO); }
+    public LocalDateTime getTimestampAvvioRicarica() { return getSessioneCorrente().map(SessioneRicarica::getIstanteAvvio).orElse(null); }
 
     public boolean richiedePotenza() {
         String nome = statoCorrente.getNomeStato();

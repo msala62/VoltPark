@@ -110,7 +110,7 @@ class StandardPricingStrategyTest {
         Colonnina colonnina = new Colonnina("COL-01");
         StalloEV stallo = new StalloEV("EV-01", colonnina);
         stallo.occupa("EV100EC");
-        colonnina.configuraEAvviaSessione(50.0, 20.0, ProfiloRicarica.ECO);
+        colonnina.configuraEAvviaSessione(50.0, 20.0, ProfiloRicarica.ECO, ADESSO);
         colonnina.setPotenzaAllocataKw(10.0);
 
         // 60 minuti a 10 kW = 10.0 kWh; ECO = 0.45 EUR/kWh -> 4.50 EUR; sosta = 2.00 EUR
@@ -138,7 +138,7 @@ class StandardPricingStrategyTest {
         StalloEV stallo = new StalloEV("EV-02", colonnina);
         stallo.occupa("EV200FA");
         // Batteria 40 kWh al 50% -> mancano 20.0 kWh; con 1 sola colonnina lb alloca 22 kW
-        colonnina.configuraEAvviaSessione(40.0, 50.0, ProfiloRicarica.FAST);
+        colonnina.configuraEAvviaSessione(40.0, 50.0, ProfiloRicarica.FAST, ADESSO);
 
         // 60 min: carica completa a 20.0 kWh (passa a CARICA_COMPLETATA)
         stallo.avanzaTempoSosta(60);
@@ -177,7 +177,7 @@ class StandardPricingStrategyTest {
         Colonnina colonnina = new Colonnina("COL-03");
         StalloEV stallo = new StalloEV("EV-03", colonnina);
         stallo.occupa("EV300AR");
-        colonnina.configuraEAvviaSessione(10.0, 90.0, ProfiloRicarica.ECO);
+        colonnina.configuraEAvviaSessione(10.0, 90.0, ProfiloRicarica.ECO, ADESSO);
         colonnina.setPotenzaAllocataKw(10.0);
 
         // 20 min di sosta EV -> 20/60 * 2.00 = 0.6666... -> 0.67 EUR

@@ -5,6 +5,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
+import java.time.LocalDateTime;
 import java.util.List;
 import java.util.Map;
 
@@ -23,11 +24,12 @@ import it.unibg.voltpark.model.ProfiloRicarica;
 class PriorityTierStrategyTest {
 
     private static final double DELTA = 1e-6;
+    private static final LocalDateTime AVVIO = LocalDateTime.of(2027, 1, 10, 9, 0);
     private final PriorityTierStrategy strategy = new PriorityTierStrategy();
 
     private static Colonnina creaColonninaAttiva(String id, ProfiloRicarica profilo) {
         Colonnina c = new Colonnina(id);
-        c.configuraEAvviaSessione(50.0, 20.0, profilo);
+        c.configuraEAvviaSessione(50.0, 20.0, profilo, AVVIO);
         return c;
     }
 

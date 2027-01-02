@@ -3,11 +3,11 @@ package it.unibg.voltpark.model;
 import static org.junit.jupiter.api.Assertions.assertAll;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
-import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
+import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -26,6 +26,7 @@ import org.junit.jupiter.params.provider.CsvSource;
 class ColonninaTest {
 
     private static final double DELTA = 1e-9;
+    private static final LocalDateTime AVVIO = LocalDateTime.of(2027, 1, 10, 9, 0);
 
     private Colonnina colonnina;
     private List<String> notifiche;
@@ -43,7 +44,7 @@ class ColonninaTest {
 
     /** Avvia una sessione da 44 kWh al 50% e assegna 22 kW. */
     private void avviaA22kW(ProfiloRicarica profilo) {
-        colonnina.configuraEAvviaSessione(44.0, 50.0, profilo);
+        colonnina.configuraEAvviaSessione(44.0, 50.0, profilo, AVVIO);
         colonnina.getStatoCorrente().riprendiErogazione(colonnina, 22.0);
     }
 
@@ -65,7 +66,7 @@ class ColonninaTest {
     @DisplayName("parametri batteria non validi: sessione rifiutata, colonnina resta libera")
     void parametriNonValidi(double capacita, double soc) {
         assertThrows(IllegalArgumentException.class,
-                () -> colonnina.configuraEAvviaSessione(capacita, soc, ProfiloRicarica.ECO));
+                () -> colonnina.configuraEAvviaSessione(capacita, soc, ProfiloRicarica.ECO, AVVIO));
         assertEquals("LIBERA", stato());
         assertTrue(notifiche.isEmpty());
     }
@@ -73,14 +74,14 @@ class ColonninaTest {
     @Test
     @DisplayName("avvio della sessione: IN_EROGAZIONE e una notifica alla rete")
     void avvioSessione() {
-        colonnina.configuraEAvviaSessione(60.0, 20.0, ProfiloRicarica.FAST);
+        colonnina.configuraEAvviaSessione(60.0, 20.0, ProfiloRicarica.FAST, AVVIO);
 
         assertAll(
                 () -> assertEquals("IN_EROGAZIONE", stato()),
                 () -> assertTrue(colonnina.richiedePotenza()),
                 () -> assertEquals(ProfiloRicarica.FAST, colonnina.getProfiloRicarica()),
                 () -> assertEquals(20.0, colonnina.getSocPercentuale(), DELTA),
-                () -> assertNotNull(colonnina.getTimestampAvvioRicarica()),
+                () -> assertEquals(AVVIO, colonnina.getTimestampAvvioRicarica()),
                 () -> assertEquals(List.of("COL-01:IN_EROGAZIONE"), notifiche));
     }
 
@@ -210,7 +211,7 @@ class ColonninaTest {
     @Test
     @DisplayName("energia nulla o negativa non cambia il SoC")
     void energiaNonPositivaIgnorata() {
-        colonnina.configuraEAvviaSessione(50.0, 40.0, ProfiloRicarica.ECO);
+        colonnina.configuraEAvviaSessione(50.0, 40.0, ProfiloRicarica.ECO, AVVIO);
 
         colonnina.incrementaEnergiaESoc(0.0);
         colonnina.incrementaEnergiaESoc(-3.0);
@@ -231,16 +232,59 @@ class ColonninaTest {
                 () -> assertEquals(0.0, colonnina.getPotenzaAllocataKw(), DELTA),
                 () -> assertEquals(List.of("COL-01:IN_EROGAZIONE", "COL-01:FUORI_SERVIZIO"), notifiche));
         assertThrows(IllegalStateException.class,
-                () -> colonnina.configuraEAvviaSessione(40.0, 10.0, ProfiloRicarica.FAST));
+                () -> colonnina.configuraEAvviaSessione(40.0, 10.0, ProfiloRicarica.FAST, AVVIO));
     }
 
     @ParameterizedTest(name = "SoC iniziale={0}%")
     @CsvSource({ "0", "99" })
     @DisplayName("SoC iniziale ai limiti dell'intervallo ammesso: la sessione parte")
     void socInizialeAiLimitiAmmessi(double soc) {
-        colonnina.configuraEAvviaSessione(50.0, soc, ProfiloRicarica.ECO);
+        colonnina.configuraEAvviaSessione(50.0, soc, ProfiloRicarica.ECO, AVVIO);
 
         assertEquals("IN_EROGAZIONE", stato());
         assertEquals(soc, colonnina.getSocPercentuale(), DELTA);
+    }
+
+    @Test
+    @DisplayName("secondo avvio rifiutato durante l'erogazione: la sessione in corso non cambia")
+    void avvioRifiutatoInErogazione() {
+        avviaA22kW(ProfiloRicarica.FAST);
+        colonnina.avanzaSimulazione(30);
+
+        assertThrows(IllegalStateException.class,
+                () -> colonnina.configuraEAvviaSessione(60.0, 10.0, ProfiloRicarica.ECO, AVVIO));
+
+        assertAll(
+                () -> assertEquals("IN_EROGAZIONE", stato()),
+                () -> assertEquals(11.0, colonnina.getKwhTotaliErogati(), DELTA),
+                () -> assertEquals(75.0, colonnina.getSocPercentuale(), DELTA),
+                () -> assertEquals(ProfiloRicarica.FAST, colonnina.getProfiloRicarica()));
+    }
+
+    @Test
+    @DisplayName("secondo avvio rifiutato in occupazione abusiva: i minuti di overstay restano")
+    void avvioRifiutatoInOccupazioneAbusiva() {
+        avviaA22kW(ProfiloRicarica.ECO);
+        colonnina.avanzaSimulazione(60); // carica completata
+        colonnina.avanzaSimulazione(45); // 15 minuti di tolleranza + 30 di overstay
+
+        assertThrows(IllegalStateException.class,
+                () -> colonnina.configuraEAvviaSessione(60.0, 10.0, ProfiloRicarica.FAST, AVVIO));
+
+        assertAll(
+                () -> assertEquals("OCCUPAZIONE_ABUSIVA", stato()),
+                () -> assertEquals(30, colonnina.getMinutiOverstay()),
+                () -> assertEquals(22.0, colonnina.getKwhTotaliErogati(), DELTA));
+    }
+
+    @Test
+    @DisplayName("quando la rete viene avvisata dell'avvio, i dati della sessione ci sono gia'")
+    void datiDisponibiliAllaNotificaDiAvvio() {
+        List<ProfiloRicarica> profiliVistiDallaRete = new ArrayList<>();
+        colonnina.addGridEventListener((id, motivo) -> profiliVistiDallaRete.add(colonnina.getProfiloRicarica()));
+
+        colonnina.configuraEAvviaSessione(60.0, 20.0, ProfiloRicarica.FAST, AVVIO);
+
+        assertEquals(List.of(ProfiloRicarica.FAST), profiliVistiDallaRete);
     }
 }

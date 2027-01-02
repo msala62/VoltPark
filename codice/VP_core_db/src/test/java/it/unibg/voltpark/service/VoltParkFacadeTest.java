@@ -225,6 +225,30 @@ class VoltParkFacadeTest {
         assertEquals(0.0, sospesa.getKwhTotaliErogati(), 1e-9);
     }
 
+    @Test
+    void ricaricaParteAllOrarioSimulato() {
+        facade.registraIngresso("AA111AA", true);
+        facade.avanzaTempoSimulato(10);
+
+        facade.avviaRicarica("EV-01", 60.0, 20.0, ProfiloRicarica.ECO);
+
+        assertEquals(facade.getOrarioSimulato(), colonnina("EV-01").getTimestampAvvioRicarica());
+    }
+
+    @Test
+    void secondoAvvioRifiutatoNonCambiaLaRicevuta() {
+        facade.registraIngresso("AA111AA", true);
+        facade.avviaRicarica("EV-01", 44.0, 50.0, ProfiloRicarica.FAST);
+        facade.avanzaTempoSimulato(30); // 22 kW per mezz'ora = 11 kWh
+
+        assertThrows(IllegalStateException.class,
+                () -> facade.avviaRicarica("EV-01", 60.0, 10.0, ProfiloRicarica.ECO));
+
+        RicevutaPagamento ricevuta = facade.effettuaCheckout("EV-01");
+        assertEquals(ProfiloRicarica.FAST, ricevuta.profiloRicarica());
+        assertEquals(7.15, ricevuta.costoEnergia(), 1e-9); // 11 kWh * 0,65
+    }
+
     private void preparaDueAutoConReteDa20Kw() {
         facade.aggiornaPotenzaMassimaRete(20.0);
         facade.registraIngresso("AA111AA", true); // EV-01
