@@ -344,7 +344,7 @@ public class VoltParkFacade {
         if (targa == null || targa.isBlank()) {
             throw new IllegalArgumentException("La targa del veicolo non puo' essere vuota.");
         }
-        return targa.trim().toUpperCase(Locale.ROOT);
+        return targa.replaceAll("\\s+", "").toUpperCase(Locale.ROOT);
     }
 
     private Stallo trovaStalloObbligatorio(String codiceStallo) {

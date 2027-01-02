@@ -249,6 +249,48 @@ class VoltParkFacadeTest {
         assertEquals(7.15, ricevuta.costoEnergia(), 1e-9); // 11 kWh * 0,65
     }
 
+    @Test
+    void targaConSpaziRiconosciutaComeLaStessaAuto() {
+        facade.prenotaStallo("STD-02", "AB 123 CD");
+
+        Stallo stallo = facade.registraIngresso("ab123cd", false);
+
+        assertEquals("STD-02", stallo.getCodice());
+        assertThrows(IllegalStateException.class, () -> facade.registraIngresso("AB 123 CD", false));
+    }
+
+    @Test
+    void checkoutDuranteLaRicaricaLiberaPotenzaPerLeAltre() {
+        preparaDueAutoConReteDa20Kw();
+        facade.avviaRicarica("EV-01", 60.0, 20.0, ProfiloRicarica.ECO);
+        facade.avviaRicarica("EV-02", 60.0, 20.0, ProfiloRicarica.ECO);
+        assertEquals(10.0, colonnina("EV-02").getPotenzaAllocataKw(), 1e-9);
+
+        facade.effettuaCheckout("EV-01");
+
+        assertEquals(20.0, colonnina("EV-02").getPotenzaAllocataKw(), 1e-9);
+    }
+
+    @Test
+    void seIlSalvataggioFallisceLoStalloRestaOccupato() {
+        H2RicevutaRepository nonSalva = new H2RicevutaRepository("jdbc:h2:mem:", "sa", "") {
+            @Override
+            public void salva(RicevutaPagamento ricevuta) {
+                throw new IllegalStateException("Database non disponibile.");
+            }
+        };
+        facade = new VoltParkFacade(new LoadBalancer(), new StandardPricingStrategy(), nonSalva, ORARIO_INIZIALE);
+        facade.registraIngresso("AA111AA", true);
+        facade.avviaRicarica("EV-01", 60.0, 20.0, ProfiloRicarica.FAST);
+        facade.avanzaTempoSimulato(30);
+
+        assertThrows(IllegalStateException.class, () -> facade.effettuaCheckout("EV-01"));
+
+        // niente ricevuta, quindi l'auto e i dati della ricarica devono restare
+        assertEquals(StatoStallo.OCCUPATO, facade.trovaStallo("EV-01").orElseThrow().getStato());
+        assertEquals(11.0, colonnina("EV-01").getKwhTotaliErogati(), 1e-9);
+    }
+
     private void preparaDueAutoConReteDa20Kw() {
         facade.aggiornaPotenzaMassimaRete(20.0);
         facade.registraIngresso("AA111AA", true); // EV-01

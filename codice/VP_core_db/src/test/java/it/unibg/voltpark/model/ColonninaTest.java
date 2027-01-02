@@ -62,7 +62,7 @@ class ColonninaTest {
     }
 
     @ParameterizedTest(name = "capacita'={0} kWh, SoC={1}%")
-    @CsvSource({ "0, 50", "-10, 50", "50, -1", "50, 100" })
+    @CsvSource({ "0, 50", "-10, 50", "50, -1", "50, 100", "NaN, 50", "50, NaN", "Infinity, 50" })
     @DisplayName("parametri batteria non validi: sessione rifiutata, colonnina resta libera")
     void parametriNonValidi(double capacita, double soc) {
         assertThrows(IllegalArgumentException.class,

@@ -54,7 +54,7 @@ public class StandardPricingStrategy implements PricingStrategy {
 
         String targa = stallo.getTargaOccupante().orElseThrow();
         int minutiSosta = stallo.getMinutiSostaAccumulati();
-        double costoSosta = arrotondaEuro((minutiSosta / 60.0) * stallo.getTariffaOrariaSosta());
+        double costoSosta = calcolaCostoSosta(minutiSosta, stallo.getTariffaOrariaSosta());
 
         double kwhErogati = 0.0;
         ProfiloRicarica profilo = null;
@@ -72,7 +72,8 @@ public class StandardPricingStrategy implements PricingStrategy {
             if (sessioneAvviata) {
                 profilo = colonnina.getProfiloRicarica();
                 if (profilo != null && kwhErogati > 0.0) {
-                    costoEnergia = arrotondaEuro(kwhErogati * profilo.getCostoPerKwh());
+                    costoEnergia = arrotondaEuro(BigDecimal.valueOf(kwhErogati)
+                            .multiply(BigDecimal.valueOf(profilo.getCostoPerKwh())));
                 }
             }
             penaleOverstay = arrotondaEuro(minutiOverstay * PENALE_OVERSTAY_PER_MINUTO);
@@ -116,8 +117,20 @@ public class StandardPricingStrategy implements PricingStrategy {
 // ----------- << class.extras@AAAAAPCL0000021= >>
     private static final Logger logger = LogManager.getLogger(StandardPricingStrategy.class);
 
+    private static double calcolaCostoSosta(int minuti, double tariffaOraria) {
+        // si moltiplica prima di dividere, cosi' l'unico arrotondamento e' quello finale al centesimo
+        return BigDecimal.valueOf(minuti)
+                .multiply(BigDecimal.valueOf(tariffaOraria))
+                .divide(BigDecimal.valueOf(60), 2, RoundingMode.HALF_UP)
+                .doubleValue();
+    }
+
     private static double arrotondaEuro(double valore) {
-        return BigDecimal.valueOf(valore).setScale(2, RoundingMode.HALF_UP).doubleValue();
+        return arrotondaEuro(BigDecimal.valueOf(valore));
+    }
+
+    private static double arrotondaEuro(BigDecimal valore) {
+        return valore.setScale(2, RoundingMode.HALF_UP).doubleValue();
     }
 // ----------- >>
 }

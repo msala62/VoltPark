@@ -164,7 +164,7 @@ cd VoltPark
 cd codice/VP_core_db
 mvn test
 ```
-* **Risultato atteso attuale:** `187/187` test JUnit 5 superati (`state`, `model`, `grid`, `billing`, `persistence`, `service`).
+* **Risultato atteso attuale:** `214/214` test JUnit 5 superati (`state`, `model`, `grid`, `billing`, `persistence`, `service`).
 * **Report di copertura JaCoCo:** generato automaticamente in `codice/VP_core_db/target/site/jacoco/index.html`.
 * **File di log:** generato in percorso relativo `codice/VP_core_db/logs/voltpark.log` (escluso da Git via `.gitignore`).
 

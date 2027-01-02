@@ -7,6 +7,8 @@ import it.unibg.voltpark.model.StalloEV;
 import it.unibg.voltpark.model.StalloStandard;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.CsvSource;
 
 import java.time.LocalDateTime;
 
@@ -206,5 +208,28 @@ class StandardPricingStrategyTest {
         RicevutaPagamento r2 = strategy.calcolaRicevuta(stallo, ADESSO.plusMinutes(1));
 
         assertNotEquals(r1.idRicevuta(), r2.idRicevuta());
+    }
+
+    @ParameterizedTest(name = "{0} minuti: {1} EUR")
+    @CsvSource({ "9, 0.23", "11, 0.28", "21, 0.53", "57, 1.43", "60, 1.50" })
+    void mezzoCentesimoArrotondatoPerEccesso(int minuti, double costoAtteso) {
+        StalloStandard stallo = new StalloStandard("STD-01");
+        stallo.occupa("AB123CD");
+        stallo.avanzaTempoSosta(minuti);
+
+        assertEquals(costoAtteso, strategy.calcolaRicevuta(stallo, ADESSO).costoSosta(), 1e-9);
+    }
+
+    @Test
+    void mezzoCentesimoDiEnergiaArrotondatoPerEccesso() {
+        Colonnina colonnina = new Colonnina("COL-01");
+        StalloEV stallo = new StalloEV("EV-01", colonnina);
+        stallo.occupa("EV001AA");
+        colonnina.configuraEAvviaSessione(50.0, 20.0, ProfiloRicarica.ECO, ADESSO);
+        colonnina.setPotenzaAllocataKw(3.3);
+        colonnina.avanzaSimulazione(60);
+
+        // 3,3 kWh * 0,45 = 1,485 EUR
+        assertEquals(1.49, strategy.calcolaRicevuta(stallo, ADESSO).costoEnergia(), 1e-9);
     }
 }
