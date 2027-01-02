@@ -128,4 +128,18 @@ class EqualSplitStrategyTest {
                 () -> assertEquals(0.0, result.get(c1), DELTA),
                 () -> assertEquals(0.0, result.get(c2), DELTA));
     }
+
+    @Test
+    @DisplayName("a parita' di istante di avvio viene servita la colonnina con l'id piu' basso")
+    void paritaRisoltaConIdColonnina() {
+        Colonnina c1 = creaColonninaAttiva("EV-01", ProfiloRicarica.ECO);
+        Colonnina c2 = creaColonninaAttiva("EV-02", ProfiloRicarica.ECO);
+
+        // 5 kW bastano per una sola colonnina; l'ordine della lista non deve contare
+        Map<Colonnina, Double> result = strategy.calcolaAllocazioni(List.of(c2, c1), 5.0, 3.7);
+
+        assertAll(
+                () -> assertEquals(5.0, result.get(c1), DELTA),
+                () -> assertEquals(0.0, result.get(c2), DELTA));
+    }
 }
