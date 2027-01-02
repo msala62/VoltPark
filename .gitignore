@@ -17,6 +17,14 @@ logs/
 *.trace.db
 *.lock.db
 
+# File che Vaadin genera all'avvio di VP_web
+codice/VP_web/frontend/
+codice/VP_web/node_modules/
+codice/VP_web/package*.json
+codice/VP_web/vite*.ts
+codice/VP_web/tsconfig.json
+codice/VP_web/types.d.ts
+
 # GARANZIA: Assicuriamoci che i file di progetto Eclipse NON vengano ignorati
 !.project
 !.classpath
