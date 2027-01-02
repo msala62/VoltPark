@@ -65557,7 +65557,7 @@
 														"$ref": "AAAAAACT0000414="
 													},
 													"edgePosition": 1,
-													"text": "onGridStateChanged(\"EV-01\", \"IN_EROGAZIONE\")"
+													"text": "onGridStateChanged(\"COL-01\", \"IN_EROGAZIONE\")"
 												},
 												{
 													"_type": "EdgeLabelView",
@@ -65745,7 +65745,7 @@
 														"$ref": "AAAAAACT0000418="
 													},
 													"edgePosition": 1,
-													"text": "onGridStateChanged(\"EV-02\", \"IN_EROGAZIONE\")"
+													"text": "onGridStateChanged(\"COL-02\", \"IN_EROGAZIONE\")"
 												},
 												{
 													"_type": "EdgeLabelView",
@@ -66309,7 +66309,7 @@
 														"$ref": "AAAAAACT0000430="
 													},
 													"edgePosition": 1,
-													"text": "onGridStateChanged(\"EV-02\", \"CARICA_COMPLETATA\")"
+													"text": "onGridStateChanged(\"COL-02\", \"CARICA_COMPLETATA\")"
 												},
 												{
 													"_type": "EdgeLabelView",
@@ -66940,7 +66940,7 @@
 									"_parent": {
 										"$ref": "AAAAAACT0000312="
 									},
-									"name": "onGridStateChanged(\"EV-01\", \"IN_EROGAZIONE\")",
+									"name": "onGridStateChanged(\"COL-01\", \"IN_EROGAZIONE\")",
 									"ownedElements": [
 										{
 											"_type": "UMLTimeConstraint",
@@ -66980,7 +66980,7 @@
 									"_parent": {
 										"$ref": "AAAAAACT0000312="
 									},
-									"name": "onGridStateChanged(\"EV-02\", \"IN_EROGAZIONE\")",
+									"name": "onGridStateChanged(\"COL-02\", \"IN_EROGAZIONE\")",
 									"source": {
 										"$ref": "AAAAAACT0000348="
 									},
@@ -67064,7 +67064,7 @@
 									"_parent": {
 										"$ref": "AAAAAACT0000312="
 									},
-									"name": "onGridStateChanged(\"EV-02\", \"CARICA_COMPLETATA\")",
+									"name": "onGridStateChanged(\"COL-02\", \"CARICA_COMPLETATA\")",
 									"source": {
 										"$ref": "AAAAAACT0000348="
 									},
