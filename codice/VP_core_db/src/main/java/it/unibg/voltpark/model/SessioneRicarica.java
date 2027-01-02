@@ -56,7 +56,8 @@ public class SessioneRicarica {
     // ----------- >>
     public SessioneRicarica(double capacitaBatteriaKwh, double socIniziale, ProfiloRicarica profilo, LocalDateTime istanteAvvio) {
     // ----------- << method.body@AAAAADDV0000036= >>
-        if (capacitaBatteriaKwh <= 0 || socIniziale < 0 || socIniziale >= 100) {
+        if (!Double.isFinite(capacitaBatteriaKwh) || !Double.isFinite(socIniziale)
+                || capacitaBatteriaKwh <= 0 || socIniziale < 0 || socIniziale >= 100) {
             throw new IllegalArgumentException("Parametri batteria non validi.");
         }
         if (profilo == null || istanteAvvio == null) {
@@ -80,9 +81,14 @@ public class SessioneRicarica {
             return;
         }
         double kwhMancantiAl100 = capacitaBatteriaKwh * ((100.0 - socPercentuale) / 100.0);
-        double kwhEffettivi = Math.min(kwhErogati, kwhMancantiAl100);
-        kwhTotaliErogati += kwhEffettivi;
-        socPercentuale = Math.min(100.0, socPercentuale + (kwhEffettivi / capacitaBatteriaKwh) * 100.0);
+        if (kwhErogati >= kwhMancantiAl100 - EPSILON_KWH) {
+            // batteria piena: il SoC va a 100 esatto, senza residui di arrotondamento
+            kwhTotaliErogati += kwhMancantiAl100;
+            socPercentuale = 100.0;
+            return;
+        }
+        kwhTotaliErogati += kwhErogati;
+        socPercentuale += (kwhErogati / capacitaBatteriaKwh) * 100.0;
     // ----------- >>
     }
     /**
@@ -164,5 +170,6 @@ public class SessioneRicarica {
     // ----------- >>
     }
 // ----------- << class.extras@AAAAADDV0000028= >>
+    private static final double EPSILON_KWH = 1e-9;
 // ----------- >>
 }

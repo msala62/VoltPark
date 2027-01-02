@@ -10,6 +10,8 @@ import java.time.LocalDateTime;
 
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.CsvSource;
 
 /**
  * Test di unita' per {@link SessioneRicarica}. I limiti di capacita' e SoC
@@ -59,5 +61,23 @@ class SessioneRicaricaTest {
                 () -> assertEquals(20.0, sessione.getKwhTotaliErogati(), DELTA),
                 () -> assertEquals(100.0, sessione.getSocPercentuale(), DELTA),
                 () -> assertTrue(sessione.isCompletata()));
+    }
+
+    @ParameterizedTest(name = "{0} kWh dal {1}%: pieno dopo {2} incrementi da {3} kWh")
+    @CsvSource({ "60, 45, 3, 11", "10, 6, 1, 11", "55, 0, 30, 1.8333333333333333" })
+    @DisplayName("quando l'energia basta a riempire la batteria il SoC e' esattamente 100")
+    void nessunResiduoDiArrotondamento(double capacita, double soc, int incrementi, double kwh) {
+        SessioneRicarica ricarica = new SessioneRicarica(capacita, soc, ProfiloRicarica.ECO, AVVIO);
+        for (int i = 0; i < incrementi; i++) {
+            ricarica.incrementaEnergia(kwh);
+        }
+        assertTrue(ricarica.isCompletata(), "SoC = " + ricarica.getSocPercentuale());
+    }
+
+    @Test
+    @DisplayName("se manca ancora energia la ricarica non risulta completata")
+    void quasiPienaNonCompletata() {
+        sessione.incrementaEnergia(19.999);
+        assertFalse(sessione.isCompletata());
     }
 }

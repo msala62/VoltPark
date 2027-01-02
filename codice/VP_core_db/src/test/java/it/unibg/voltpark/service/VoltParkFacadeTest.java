@@ -249,6 +249,16 @@ class VoltParkFacadeTest {
         assertEquals(7.15, ricevuta.costoEnergia(), 1e-9); // 11 kWh * 0,65
     }
 
+    @Test
+    void targaConSpaziRiconosciutaComeLaStessaAuto() {
+        facade.prenotaStallo("STD-02", "AB 123 CD");
+
+        Stallo stallo = facade.registraIngresso("ab123cd", false);
+
+        assertEquals("STD-02", stallo.getCodice());
+        assertThrows(IllegalStateException.class, () -> facade.registraIngresso("AB 123 CD", false));
+    }
+
     private void preparaDueAutoConReteDa20Kw() {
         facade.aggiornaPotenzaMassimaRete(20.0);
         facade.registraIngresso("AA111AA", true); // EV-01
