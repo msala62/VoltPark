@@ -195,7 +195,7 @@ Tutti i documenti e il modello StarUML sono organizzati in [`documenti/`](docume
 | **Use Case Diagram** | [`VoltPark_UseCaseDiagram.png`](documenti/diagrammi/VoltPark_UseCaseDiagram.png) | Completato |
 | **Sequence Diagram** | [`VoltPark_SequenceDiagram.png`](documenti/diagrammi/VoltPark_SequenceDiagram.png) | Completato |
 | **Activity Diagram** | [`VoltPark_ActivityDiagram.png`](documenti/diagrammi/VoltPark_ActivityDiagram.png), [`VoltPark_ActivityDiagram_BilanciaCarico.png`](documenti/diagrammi/VoltPark_ActivityDiagram_BilanciaCarico.png) | Completato |
-| **Package Diagram** | [`VoltPark Package Diagram.png`](documenti/diagrammi/VoltPark%20Package%20Diagram.png) | Completato |
+| **Package Diagram** | [`VoltPark_PackageDiagram.png`](documenti/diagrammi/VoltPark_PackageDiagram.png) | Completato |
 | **Component Diagram** | [`VoltPark_ComponentDiagram.png`](documenti/diagrammi/VoltPark_ComponentDiagram.png) | Completato |
 | **State Machine Diagram** | [`VoltPark_StateMachineDiagram.png`](documenti/diagrammi/VoltPark_StateMachineDiagram.png) | Completato |
 | **Timing Diagram** | [`VoltPark_TimingDiagram.png`](documenti/diagrammi/VoltPark_TimingDiagram.png) | Completato |
